@@ -4,7 +4,7 @@
 
 ### Learn accounting principles and journal entries — from zero to Ind AS and fund NAV.
 
-Free · no login · works offline · installable on your phone · **Built by Pranay**
+**[▶ Open the live app](https://journal-lab-by-pranay.vercel.app)** — free · no login · works offline · installable on your phone · **Built by Pranay**
 
 </div>
 
