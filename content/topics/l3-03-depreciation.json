@@ -1,0 +1,59 @@
+{
+  "id": "l3-depreciation",
+  "level": 3,
+  "order": 3,
+  "title": "Depreciation: SLM and WDV",
+  "summary": "Depreciation spreads an asset's cost over its useful life. SLM = equal charge each year; WDV = fixed rate on the falling book value.",
+  "cheats": [
+    "SLM: (Cost − Residual value) ÷ Useful life",
+    "WDV: Rate × Opening written down value",
+    "Charge: Depreciation A/c Dr / To Accumulated Depreciation A/c (or To Asset A/c in the traditional method)",
+    "Asset bought mid-year: charge only for the months used (Schedule II: pro rata)",
+    "Sale of asset: Bank Dr + Accumulated Depreciation Dr (+ Loss Dr) / To Asset (+ To Profit on Sale)",
+    "Book value = Cost − Accumulated depreciation"
+  ],
+  "concepts": [
+    {
+      "id": "c-depreciation",
+      "title": "Spreading the cost of a fixed asset",
+      "simple": "A machine helps you earn money for many years, so its cost should not hit profit in one year. Depreciation charges a part of the cost every year. Straight line charges the same amount each year; written down value charges more in early years and less later.",
+      "hinglish": "Machine ka kharcha uski poori life mein baanto — SLM mein har saal barabar, WDV mein shuru mein zyada.",
+      "technical": "Depreciation is the systematic allocation of the depreciable amount (cost less residual value) of an asset over its useful life (Ind AS 16; AS 10). It begins when the asset is available for use. The straight-line method (SLM) charges (cost − residual value) ÷ useful life each year. The written-down-value method (WDV) applies a fixed percentage to the opening carrying amount. The method should reflect the pattern in which benefits are consumed and is reviewed at least annually; a change is a change in accounting estimate (applied prospectively). Schedule II to the Companies Act, 2013 prescribes indicative useful lives. Accumulated depreciation is credited and shown as a deduction from gross block.",
+      "example": "Vedant Industries Ltd buys a CNC machine for ₹12,00,000 on 1 April 2025 (useful life 10 years, residual ₹2,00,000). SLM depreciation = (12,00,000 − 2,00,000) ÷ 10 = ₹1,00,000 per year.",
+      "entry": {
+        "lines": ["dr depreciation 100000", "cr accumulated_depreciation 100000"],
+        "narration": "Being depreciation on CNC machine for FY 2025-26 on straight-line basis."
+      },
+      "why": "Depreciation is an expense in the P&L (depreciation and amortisation expense); the asset appears at net block (cost − accumulated depreciation). It is non-cash, so it is added back in the cash flow statement and excluded from EBITDA.",
+      "usgaap": "US GAAP (ASC 360) also allows SLM and declining balance; it does not require component depreciation, which Ind AS 16 does.",
+      "interview": [
+        {
+          "q": "SLM or WDV — which would you choose and why?",
+          "point": "Choose the method that matches how the asset's benefits are used up.",
+          "explanation": "SLM suits assets that give even benefits over time, such as buildings and furniture. WDV suits assets that are most productive early and lose value fast, such as vehicles and computers. Ind AS 16 requires the method to reflect the expected consumption pattern, not tax or profit smoothing.",
+          "example": "A ₹10,00,000 laptop fleet at 40% WDV: year 1 ₹4,00,000, year 2 ₹2,40,000. Under 3-year SLM (no residual): ₹3,33,333 each year.",
+          "conclusion": "So the method is a judgment about economic reality; once chosen it is applied consistently and reviewed annually.",
+          "cross": [
+            { "q": "Is a change from WDV to SLM a change in policy or estimate?", "a": "Under Ind AS 16 it is a change in accounting estimate, applied prospectively from the date of change." },
+            { "q": "Is depreciation a source of funds?", "a": "No. It is a non-cash expense; it only appears to add cash because it is added back to profit in the indirect cash flow method. The tax saving on it is the only real cash effect." },
+            { "q": "Is land depreciated?", "a": "No, freehold land usually has an unlimited useful life. Buildings on it are depreciated." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l3-dp-01", "type": "entry", "q": "A machine costing ₹{C} has a residual value of ₹{R} and a useful life of {N} years. Pass the entry for one year's straight-line depreciation using an accumulated depreciation account.", "vars": { "C": [200000, 1000000, 10000], "R": [0, 50000, 10000], "N": { "pick": [5, 10] } }, "lines": ["dr depreciation (C-R)/N", "cr accumulated_depreciation (C-R)/N"], "alts": [["dr depreciation (C-R)/N", "cr machinery (C-R)/N"]], "narration": "Being depreciation charged for the year on SLM basis.", "explain": "SLM = (₹{C} − ₹{R}) ÷ {N} = ₹{=(C-R)/N}. Depreciation (expense) Dr; Accumulated Depreciation Cr. (Crediting the asset directly — the traditional method — is also accepted.)" },
+    { "id": "l3-dp-02", "type": "entry", "q": "Furniture costing ₹{C} is depreciated at {r}% p.a. on the written down value. Pass the depreciation entry for the SECOND year (use accumulated depreciation).", "vars": { "C": [100000, 500000, 10000], "r": { "pick": [10, 15, 20] } }, "lines": ["dr depreciation C*(1-r/100)*r/100", "cr accumulated_depreciation C*(1-r/100)*r/100"], "alts": [["dr depreciation C*(1-r/100)*r/100", "cr furniture C*(1-r/100)*r/100"]], "narration": "Being depreciation for year 2 @ {r}% on WDV.", "explain": "Year 1: ₹{C} × {r}% = ₹{=C*r/100}; WDV = ₹{=C*(1-r/100)}. Year 2: ₹{=C*(1-r/100)} × {r}% = ₹{=C*(1-r/100)*r/100}." },
+    { "id": "l3-dp-03", "type": "numeric", "q": "A vehicle costs ₹{C}, residual value ₹{R}, useful life {N} years. What is the annual SLM depreciation?", "vars": { "C": [300000, 1500000, 10000], "R": [20000, 100000, 10000], "N": { "pick": [5, 10] } }, "answer": "(C-R)/N", "explain": "(₹{C} − ₹{R}) ÷ {N} = ₹{=(C-R)/N} per year." },
+    { "id": "l3-dp-04", "type": "numeric", "q": "A computer costing ₹{C} is depreciated at {r}% WDV. What is its book value at the end of year 2?", "vars": { "C": [100000, 500000, 10000], "r": { "pick": [20, 25, 40] } }, "answer": "C*(1-r/100)*(1-r/100)", "explain": "End of year 1: ₹{=C*(1-r/100)}. End of year 2: ₹{=C*(1-r/100)} × (1 − {r}%) = ₹{=C*(1-r/100)*(1-r/100)}." },
+    { "id": "l3-dp-05", "type": "entry", "q": "A machine costing ₹{C} was bought on 1 October. Depreciation is 10% p.a. on cost (SLM). Pass the depreciation entry for the year ending 31 March (accumulated depreciation method).", "vars": { "C": [100000, 1000000, 20000] }, "lines": ["dr depreciation C*0.1*6/12", "cr accumulated_depreciation C*0.1*6/12"], "alts": [["dr depreciation C*0.1*6/12", "cr machinery C*0.1*6/12"]], "narration": "Being depreciation for 6 months @ 10% p.a.", "explain": "Used for 6 months (October–March): ₹{C} × 10% × 6/12 = ₹{=C*0.1*6/12}." },
+    { "id": "l3-dp-06", "type": "entry", "q": "A machine costing ₹{C} with accumulated depreciation of ₹{D} was sold for ₹{S}, received by bank. Record the sale.", "vars": { "C": [200000, 600000, 10000], "D": "C*0.4", "L": [5000, 30000, 1000], "S": "C-D-L" }, "lines": ["dr bank S", "dr accumulated_depreciation D", "dr loss_on_sale L", "cr machinery C"], "narration": "Being machine sold at a loss.", "explain": "Book value = ₹{C} − ₹{D} = ₹{=C-D}. Sold for ₹{S}, so loss = ₹{L}. Remove the asset at cost (Cr ₹{C}) and its accumulated depreciation (Dr ₹{D})." },
+    { "id": "l3-dp-07", "type": "entry", "q": "Office equipment costing ₹{C} with accumulated depreciation of ₹{D} was sold for ₹{S} by bank. Record the sale.", "vars": { "C": [100000, 400000, 10000], "D": "C*0.5", "G": [2000, 20000, 1000], "S": "C-D+G" }, "lines": ["dr bank S", "dr accumulated_depreciation D", "cr office_equipment C", "cr gain_on_sale G"], "narration": "Being office equipment sold at a profit.", "explain": "Book value ₹{=C-D}; sold for ₹{S} → profit ₹{G}, credited to Profit on Sale of Asset (other income)." },
+    { "id": "l3-dp-08", "type": "mcq", "q": "Under which method is the depreciation charge the same every year?", "options": ["Straight line method", "Written down value method", "Both", "Neither"], "answer": 0, "explain": "SLM charges a fixed amount; WDV charges a fixed rate on a falling balance, so the amount reduces." },
+    { "id": "l3-dp-09", "type": "mcq", "q": "Under Ind AS 16, depreciation of an asset begins when…", "options": ["It is available for use", "It is purchased", "It is paid for", "It starts producing profit"], "answer": 0, "explain": "Depreciation starts when the asset is in the location and condition necessary for it to operate as intended." },
+    { "id": "l3-dp-10", "type": "impact", "q": "Depreciation of ₹{A} is charged for the year using an accumulated depreciation account. Show the effect.", "vars": { "A": [10000, 200000, 5000] }, "lines": ["dr depreciation A", "cr accumulated_depreciation A"], "explain": "Expense ↑; net assets ↓ (accumulated depreciation reduces the asset's carrying amount)." },
+    { "id": "l3-dp-11", "type": "mcq", "q": "A company changes from WDV to SLM because the usage pattern of its machines has changed. Under Ind AS 8/16 this is…", "options": ["A change in accounting estimate, applied prospectively", "A change in accounting policy, applied retrospectively", "An error requiring restatement", "Not permitted"], "answer": 0, "explain": "Ind AS 16 treats the depreciation method as an estimate of the consumption pattern, so a change is accounted for prospectively." },
+    { "id": "l3-dp-12", "type": "taccount", "q": "Post to the Accumulated Depreciation A/c and find the closing balance.", "account": "accumulated_depreciation", "vars": { "A": [100000, 300000, 10000], "B": [20000, 60000, 5000], "C": [10000, 40000, 5000] }, "opening": ["cr", "A"], "postings": [["cr", "By Depreciation A/c (charge for the year)", "B"], ["dr", "To Machinery A/c (on asset sold)", "C"]], "explain": "Credits = ₹{=A+B}; debits = ₹{C}. Credit balance = ₹{=A+B-C}, shown as a deduction from gross block." }
+  ]
+}

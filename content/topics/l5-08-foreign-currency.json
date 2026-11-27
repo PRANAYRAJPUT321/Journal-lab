@@ -1,0 +1,52 @@
+{
+  "id": "l5-fx",
+  "level": 5,
+  "order": 8,
+  "title": "Foreign currency transactions (Ind AS 21)",
+  "summary": "Record at the spot rate on the transaction date. At year end, restate monetary items (receivables, payables, loans) at the closing rate; non-monetary items stay at historical rate. Differences go to P&L.",
+  "cheats": [
+    "Initial: spot rate on transaction date",
+    "Year end: monetary items (cash, debtors, creditors, loans) → closing rate",
+    "Non-monetary items at cost (inventory, PPE, advances paid for goods) → historical rate, not restated",
+    "Payable in USD, rupee weakens (₹ per $ rises) → loss: FX Difference Dr / To Creditor",
+    "Receivable in USD, rupee weakens → gain: Debtor Dr / To FX Difference",
+    "Settlement: difference between last recorded rate and settlement rate → P&L"
+  ],
+  "concepts": [
+    {
+      "id": "c-ind-as-21",
+      "title": "Exchange differences",
+      "simple": "If you owe dollars, every time the rupee gets weaker you owe more rupees. Accounting records the transaction at that day's rate, then updates what you still owe or are owed at each year end, and books the difference as a gain or loss.",
+      "hinglish": "Dollar mein udhaar hai aur rupaya gira, to zyada rupaye dene padenge — woh FX loss hai.",
+      "technical": "Under Ind AS 21, a foreign currency transaction is initially recorded in the functional currency at the spot exchange rate on the transaction date (an average rate may be used if rates do not fluctuate significantly). At each reporting date, monetary items are translated at the closing rate; non-monetary items measured at historical cost use the transaction-date rate; those at fair value use the rate at the date fair value was measured. Exchange differences on settlement or retranslation of monetary items are recognised in profit or loss. Advance consideration is non-monetary; the transaction date for the related revenue/expense is the date of the advance (Appendix B, Ind AS 21).",
+      "example": "Pillai Exports imports machinery parts worth $10,000 on credit on 10 February when $1 = ₹86. At 31 March $1 = ₹87.5. Purchases ₹8,60,000; payable restated to ₹8,75,000; FX loss ₹15,000.",
+      "entry": {
+        "lines": ["dr fx_difference 15000", "cr creditors 15000"],
+        "narration": "Being foreign currency payable of $10,000 restated at closing rate ₹87.50 (Ind AS 21)."
+      },
+      "why": "Exchange gains and losses hit profit; for exporters and importers they can swing results significantly, which is why companies hedge. Analysts often strip them out to see operating performance.",
+      "usgaap": "US GAAP (ASC 830) treats foreign currency transactions the same way: monetary items remeasured at the current rate, differences in net income.",
+      "interview": [
+        {
+          "q": "An importer owes $50,000 at year end. The rupee has weakened. What entry is passed?",
+          "point": "Restate the payable at the closing rate and recognise an exchange loss.",
+          "explanation": "The payable is a monetary item, so it is translated at the closing rate. A weaker rupee means more rupees are needed to settle it, increasing the liability; the increase is a loss in profit or loss.",
+          "example": "Recorded at ₹85 = ₹42,50,000; closing rate ₹87 = ₹43,50,000 → FX Difference Dr ₹1,00,000 / To Creditor ₹1,00,000.",
+          "conclusion": "So exchange losses on payables show up even before payment, as required by Ind AS 21.",
+          "cross": [
+            { "q": "Is inventory bought from abroad restated?", "a": "No. Inventory is non-monetary and stays at the historical rate; only the payable is restated." },
+            { "q": "What is the functional currency?", "a": "The currency of the primary economic environment in which the entity operates — usually INR for an Indian company." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-fx-01", "type": "entry", "q": "Imported goods worth ${U} on credit from {supplier} when $1 = ₹{R1}.", "vars": { "U": [1000, 20000, 1000], "R1": { "pick": [84, 85, 86, 87] } }, "lines": ["dr purchases U*R1", "cr creditors U*R1"], "narration": "Being goods imported on credit, ${U} @ ₹{R1}.", "explain": "Record at the spot rate on the transaction date: ${U} × ₹{R1} = ₹{=U*R1}." },
+    { "id": "l5-fx-02", "type": "entry", "q": "A payable of ${U} was recorded at ₹{R1}. At year end the closing rate is ₹{R2}. Restate the payable.", "vars": { "U": [1000, 20000, 1000], "R1": { "pick": [84, 85, 86] }, "D": { "pick": [1, 2] }, "R2": "R1+D" }, "lines": ["dr fx_difference U*D", "cr creditors U*D"], "narration": "Being foreign currency payable restated at closing rate.", "explain": "The rupee weakened by ₹{D} per $, so the liability rises by ${U} × ₹{D} = ₹{=U*D} — an exchange loss." },
+    { "id": "l5-fx-03", "type": "entry", "q": "A receivable of ${U} from an overseas customer was recorded at ₹{R1}. At year end the closing rate is ₹{R2}. Restate the receivable.", "vars": { "U": [1000, 20000, 1000], "R1": { "pick": [84, 85, 86] }, "D": { "pick": [1, 2] }, "R2": "R1+D" }, "lines": ["dr debtors U*D", "cr fx_difference U*D"], "narration": "Being foreign currency receivable restated at closing rate.", "explain": "More rupees will be received: ${U} × ₹{D} = ₹{=U*D} exchange gain." },
+    { "id": "l5-fx-04", "type": "entry", "q": "A payable of ${U}, last restated at ₹{R2}, is settled by bank when the rate is ₹{R3}.", "vars": { "U": [1000, 20000, 1000], "R2": { "pick": [85, 86, 87] }, "D": { "pick": [1, 2] }, "R3": "R2-D" }, "lines": ["dr creditors U*R2", "cr bank U*R3", "cr fx_difference U*D"], "narration": "Being foreign currency payable settled; exchange gain recognised.", "explain": "Clear the payable at its carrying amount ₹{=U*R2}. Paid ₹{=U*R3}. The rupee strengthened, so ₹{=U*D} is an exchange gain." },
+    { "id": "l5-fx-05", "type": "mcq", "q": "Which item is NOT restated at the closing rate at year end?", "options": ["Machinery imported last year (at cost)", "Trade payable in USD", "Foreign currency bank balance", "Loan taken in EUR"], "answer": 0, "explain": "PPE at cost is non-monetary and stays at the historical rate. Payables, bank balances and loans are monetary items." },
+    { "id": "l5-fx-06", "type": "numeric", "q": "Exported goods for ${U} on credit when $1 = ₹{R1}. At year end the rate is ₹{R2}. What exchange gain/(loss) is recognised at year end? (Enter a loss as negative.)", "vars": { "U": [1000, 20000, 1000], "R1": { "pick": [85, 86, 87] }, "D": { "pick": [-1, 1, 2] }, "R2": "R1+D" }, "answer": "U*D", "explain": "Receivable changes by ${U} × (₹{R2} − ₹{R1}) = ₹{=U*D}. Positive = gain, negative = loss." }
+  ]
+}

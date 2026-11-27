@@ -1,0 +1,79 @@
+{
+  "id": "l1-jltb",
+  "level": 1,
+  "order": 4,
+  "title": "Journal → Ledger → Trial balance",
+  "summary": "Record in the journal, post to the ledger, list ledger balances in the trial balance.",
+  "cheats": [
+    "Journal = book of original entry (date, particulars, L.F., Dr ₹, Cr ₹, narration)",
+    "Posting = transferring journal entries to ledger accounts",
+    "Debit account in journal → 'To <credit account>' on the debit side of its ledger",
+    "Credit account in journal → 'By <debit account>' on the credit side of its ledger",
+    "Trial balance checks arithmetical accuracy only — not errors of omission, commission, principle or compensating errors"
+  ],
+  "concepts": [
+    {
+      "id": "c-journal",
+      "title": "The journal and narration",
+      "simple": "The journal is the diary of the business. Every transaction is written here first, in date order, with the account debited, the account credited, the amounts and a one-line explanation called the narration.",
+      "hinglish": "Journal = business ki daily diary; har entry ke neeche 'Being…' wali line narration hai.",
+      "technical": "The journal is the book of original (prime) entry in which transactions are recorded chronologically using double entry. Each journal entry shows the date, the account(s) debited (with 'Dr'), the account(s) credited (prefixed 'To'), the ledger folio, the amounts and a narration beginning with 'Being…'. An entry with more than one debit or credit is a compound entry.",
+      "example": "1 April: Started business with cash ₹3,00,000. 3 April: Bought goods for ₹40,000 cash. Each is a separate journal entry with its own narration.",
+      "entry": {
+        "lines": ["dr purchases 40000", "cr cash 40000"],
+        "narration": "Being goods purchased for cash."
+      },
+      "why": "Every number in the financial statements traces back to a journal entry. Auditors vouch journal entries to invoices and bank statements — that is the audit trail.",
+      "interview": [
+        {
+          "q": "Walk me through the accounting cycle from transaction to financial statements.",
+          "point": "Source document → journal → ledger → trial balance → adjustments → financial statements → closing entries.",
+          "explanation": "Each transaction is evidenced by a voucher, recorded in the journal, posted to ledger accounts and balanced. The trial balance checks that debits equal credits. Adjusting entries bring in accruals and depreciation, then the P&L and balance sheet are prepared and nominal accounts are closed.",
+          "example": "A ₹50,000 credit sale: tax invoice → Debtors Dr / To Sales in the journal → posted to the Debtors and Sales ledgers → appears in the trial balance → Sales goes to the P&L and Debtors to the balance sheet.",
+          "conclusion": "So the cycle turns raw transactions into reliable statements, and each stage has its own check.",
+          "cross": [
+            { "q": "In an ERP, do you still have a journal?", "a": "Yes. Sub-ledgers (AR, AP, fixed assets) create journal entries automatically; manual journals are used for adjustments. The general ledger is updated in real time." },
+            { "q": "What is a ledger folio?", "a": "The page or account number in the ledger where the entry was posted. It links the journal to the ledger for cross-reference." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-tb",
+      "title": "Ledger and trial balance",
+      "simple": "The ledger collects all entries for one account in one place, so you can see its balance. The trial balance lists every ledger balance; total debits should equal total credits.",
+      "hinglish": "Ledger = har account ka alag khata; Trial balance = sab khaton ke balance ki list jisme Dr aur Cr total barabar hone chahiye.",
+      "technical": "A ledger is the principal book containing all accounts. Posting transfers each journal debit to the debit side of the named account ('To' the other account) and each credit to the credit side ('By' the other account). A trial balance is a statement of ledger balances on a date, prepared to check arithmetical accuracy of posting. Agreement does not prove the absence of errors of omission, commission, principle or compensating errors.",
+      "example": "Cash ledger: debits total ₹3,50,000, credits ₹1,20,000 → debit balance ₹2,30,000 shown in the debit column of the trial balance.",
+      "why": "The trial balance is the starting point for preparing final accounts and the first schedule an auditor asks for.",
+      "interview": [
+        {
+          "q": "If the trial balance agrees, are the books correct?",
+          "point": "No — agreement only proves debits equal credits.",
+          "explanation": "Errors that affect both sides equally are not revealed: complete omission, recording the wrong amount in the journal, posting to the wrong account of the same side, errors of principle and compensating errors.",
+          "example": "Buying a ₹80,000 machine and debiting Purchases instead of Machinery still balances, but profit is understated and assets are understated by ₹80,000.",
+          "conclusion": "So the trial balance is an arithmetic check, not an audit; reviews and reconciliations are still needed.",
+          "cross": [
+            { "q": "Name an error the trial balance does reveal.", "a": "Posting only one side of an entry, posting to the wrong side, a wrong total or balance in an account, or omitting a balance from the trial balance." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l1-jl-01", "type": "mcq", "q": "Which is called the book of original (prime) entry?", "options": ["Journal", "Ledger", "Trial balance", "Balance sheet"], "answer": 0, "explain": "Transactions are first recorded in the journal; the ledger is the book of final entry." },
+    { "id": "l1-jl-02", "type": "mcq", "q": "Transferring journal entries to the ledger accounts is called…", "options": ["Posting", "Casting", "Balancing", "Vouching"], "answer": 0, "explain": "Posting moves each debit and credit to the respective ledger account. Casting is totalling; vouching is checking entries against documents." },
+    { "id": "l1-jl-03", "type": "mcq", "q": "A trial balance is mainly prepared to…", "options": ["Check the arithmetical accuracy of the books", "Find the net profit", "Show the financial position", "Detect fraud"], "answer": 0, "explain": "It checks that total debit balances equal total credit balances. Profit comes from the P&L; position from the balance sheet." },
+    { "id": "l1-jl-04", "type": "mcq", "q": "Which error is NOT disclosed by a trial balance?", "options": ["A transaction omitted completely from the books", "Posting an amount to the wrong side of an account", "Wrong totalling of an account", "Posting only the debit side of an entry"], "answer": 0, "explain": "If a transaction is omitted entirely, neither debit nor credit is recorded, so the trial balance still agrees." },
+    { "id": "l1-jl-05", "type": "mcq", "q": "Which of these appears in the CREDIT column of a trial balance?", "options": ["Bank overdraft", "Drawings", "Carriage inward", "Sales returns"], "answer": 0, "explain": "An overdraft is money owed to the bank — a liability with a credit balance. The other three carry debit balances." },
+    { "id": "l1-jl-06", "type": "numeric", "q": "A trial balance has debit balances of Cash ₹{A}, Furniture ₹{B} and Rent ₹{C}. The only credit balance is Capital. What must Capital be for the trial balance to agree?", "vars": { "A": [20000, 90000, 1000], "B": [30000, 150000, 5000], "C": [5000, 30000, 1000] }, "answer": "A+B+C", "explain": "Total debits = ₹{A} + ₹{B} + ₹{C} = ₹{=A+B+C}, so Capital must be ₹{=A+B+C}." },
+    { "id": "l1-jl-07", "type": "mcq", "q": "The journal entry 'Cash A/c Dr / To Capital A/c' is posted in the Cash account as…", "options": ["'To Capital A/c' on the debit side", "'By Capital A/c' on the credit side", "'To Cash A/c' on the debit side", "'By Cash A/c' on the debit side"], "answer": 0, "explain": "The account debited records the entry on its debit side with 'To' followed by the name of the account credited." },
+    { "id": "l1-jl-08", "type": "mcq", "q": "A narration is…", "options": ["A short explanation written below a journal entry", "The total of the debit column", "The page number in the ledger", "The name of the account credited"], "answer": 0, "explain": "The narration (usually 'Being…') explains the transaction so a reviewer understands the entry." },
+    { "id": "l1-jl-09", "type": "entry", "q": "Bought goods for resale for ₹{A} in cash.", "vars": { "A": [5000, 80000, 1000] }, "lines": ["dr purchases A", "cr cash A"], "narration": "Being goods purchased for cash.", "explain": "Goods bought for resale go to Purchases (expense) → debit. Cash decreases → credit." },
+    { "id": "l1-jl-10", "type": "entry", "q": "Sold goods for ₹{A} in cash.", "vars": { "A": [5000, 90000, 1000] }, "lines": ["dr cash A", "cr sales A"], "narration": "Being goods sold for cash.", "explain": "Cash increases → debit. Sales (income) increases → credit." },
+    { "id": "l1-jl-11", "type": "mcq", "q": "True or false: a trial balance that agrees proves the books are free from errors.", "options": ["True", "False"], "answer": 1, "explain": "False. Errors of omission, commission, principle and compensating errors do not disturb the agreement." },
+    { "id": "l1-jl-12", "type": "error", "q": "Rent of ₹{A} paid in cash was journalised as shown. Write the entry that should have been passed.", "vars": { "A": [5000, 40000, 1000] }, "wrong": ["dr cash A", "cr rent A"], "lines": ["dr rent A", "cr cash A"], "narration": "Being rent paid in cash.", "explain": "The sides were reversed. Rent is an expense (debit) and cash decreased (credit)." },
+    { "id": "l1-jl-13", "type": "mcq", "q": "Buying machinery for ₹{A} was debited to Purchases A/c. This is an error of…", "vars": { "A": [50000, 300000, 5000] }, "options": ["Principle", "Omission", "Commission", "Compensating error"], "answer": 0, "explain": "Treating a capital item (machinery) as revenue (purchases) breaks an accounting principle. The trial balance still agrees." },
+    { "id": "l1-jl-14", "type": "entry", "q": "Sold goods on credit to {customer} for ₹{A}.", "vars": { "A": [10000, 150000, 1000] }, "lines": ["dr debtors A", "cr sales A"], "narration": "Being goods sold on credit to {customer}.", "explain": "{customer} becomes a debtor (asset ↑) → debit. Sales ↑ → credit." }
+  ]
+}

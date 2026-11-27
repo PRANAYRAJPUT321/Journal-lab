@@ -1,0 +1,1553 @@
+{
+ "accounts": [
+  {
+   "id": "cash",
+   "name": "Cash A/c",
+   "type": "asset",
+   "group": "Current assets – Cash and cash equivalents",
+   "golden": "real",
+   "syn": [
+    "Cash",
+    "Cash in hand",
+    "Cash book"
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Bank A/c",
+   "type": "asset",
+   "group": "Current assets – Cash and cash equivalents",
+   "golden": "personal",
+   "syn": [
+    "Bank",
+    "Bank current account",
+    "HDFC Bank",
+    "SBI",
+    "ICICI Bank",
+    "Axis Bank",
+    "Bank balance"
+   ]
+  },
+  {
+   "id": "petty_cash",
+   "name": "Petty Cash A/c",
+   "type": "asset",
+   "group": "Current assets – Cash and cash equivalents",
+   "golden": "real",
+   "syn": [
+    "Petty cash"
+   ]
+  },
+  {
+   "id": "debtors",
+   "name": "Debtors A/c (Trade Receivables)",
+   "type": "asset",
+   "group": "Current assets – Trade receivables",
+   "golden": "personal",
+   "syn": [
+    "Debtor",
+    "Customer",
+    "Customer A/c",
+    "Trade receivables",
+    "Accounts receivable",
+    "Sundry debtors",
+    "Party A/c (customer)"
+   ]
+  },
+  {
+   "id": "bills_receivable",
+   "name": "Bills Receivable A/c",
+   "type": "asset",
+   "group": "Current assets – Trade receivables",
+   "golden": "real",
+   "syn": [
+    "B/R",
+    "Bills receivable"
+   ]
+  },
+  {
+   "id": "inventory",
+   "name": "Inventory / Stock A/c",
+   "type": "asset",
+   "group": "Current assets – Inventories",
+   "golden": "real",
+   "syn": [
+    "Stock",
+    "Merchandise",
+    "Stock-in-trade",
+    "Goods"
+   ]
+  },
+  {
+   "id": "closing_stock",
+   "name": "Closing Stock A/c",
+   "type": "asset",
+   "group": "Current assets – Inventories",
+   "golden": "real",
+   "syn": [
+    "Closing inventory",
+    "Stock at end"
+   ]
+  },
+  {
+   "id": "opening_stock",
+   "name": "Opening Stock A/c",
+   "type": "asset",
+   "group": "Current assets – Inventories",
+   "golden": "real",
+   "syn": [
+    "Opening inventory",
+    "Stock at beginning"
+   ],
+   "note": "Transferred to the Trading A/c at year end."
+  },
+  {
+   "id": "prepaid",
+   "name": "Prepaid Expenses A/c",
+   "type": "asset",
+   "group": "Current assets – Other current assets",
+   "golden": "personal",
+   "syn": [
+    "Prepaid rent",
+    "Prepaid insurance",
+    "Prepaid salary",
+    "Expenses paid in advance",
+    "Unexpired insurance"
+   ]
+  },
+  {
+   "id": "accrued_income",
+   "name": "Accrued Income A/c",
+   "type": "asset",
+   "group": "Current assets – Other current assets",
+   "golden": "personal",
+   "syn": [
+    "Income accrued",
+    "Accrued commission",
+    "Commission receivable",
+    "Rent receivable",
+    "Income receivable",
+    "Accrued interest"
+   ]
+  },
+  {
+   "id": "interest_receivable",
+   "name": "Interest Receivable A/c",
+   "type": "asset",
+   "group": "Current assets – Other current assets",
+   "golden": "personal",
+   "syn": [
+    "Interest accrued but not received",
+    "Accrued interest income"
+   ],
+   "same": "accrued_income"
+  },
+  {
+   "id": "dividend_receivable",
+   "name": "Dividend Receivable A/c",
+   "type": "asset",
+   "group": "Current assets – Other current assets",
+   "golden": "personal",
+   "syn": [
+    "Dividends receivable"
+   ]
+  },
+  {
+   "id": "input_cgst",
+   "name": "Input CGST A/c",
+   "type": "asset",
+   "group": "Current assets – Balances with government authorities",
+   "golden": "personal",
+   "syn": [
+    "CGST input",
+    "Input tax credit CGST",
+    "ITC CGST"
+   ]
+  },
+  {
+   "id": "input_sgst",
+   "name": "Input SGST A/c",
+   "type": "asset",
+   "group": "Current assets – Balances with government authorities",
+   "golden": "personal",
+   "syn": [
+    "SGST input",
+    "Input tax credit SGST",
+    "ITC SGST"
+   ]
+  },
+  {
+   "id": "input_igst",
+   "name": "Input IGST A/c",
+   "type": "asset",
+   "group": "Current assets – Balances with government authorities",
+   "golden": "personal",
+   "syn": [
+    "IGST input",
+    "Input tax credit IGST",
+    "ITC IGST"
+   ]
+  },
+  {
+   "id": "tds_receivable",
+   "name": "TDS Receivable A/c",
+   "type": "asset",
+   "group": "Current assets – Balances with government authorities",
+   "golden": "personal",
+   "syn": [
+    "TDS deducted by customer",
+    "Advance tax – TDS",
+    "TDS recoverable"
+   ]
+  },
+  {
+   "id": "advance_to_supplier",
+   "name": "Advance to Supplier A/c",
+   "type": "asset",
+   "group": "Current assets – Other current assets",
+   "golden": "personal",
+   "syn": [
+    "Advance paid to supplier",
+    "Supplier advance"
+   ]
+  },
+  {
+   "id": "insurance_claim",
+   "name": "Insurance Claim Receivable A/c",
+   "type": "asset",
+   "group": "Current assets – Other current assets",
+   "golden": "personal",
+   "syn": [
+    "Insurance company A/c",
+    "Claim receivable"
+   ]
+  },
+  {
+   "id": "investments",
+   "name": "Investments A/c",
+   "type": "asset",
+   "group": "Investments",
+   "golden": "real",
+   "syn": [
+    "Investments at cost",
+    "Shares",
+    "Securities",
+    "Bonds held",
+    "Mutual fund units"
+   ]
+  },
+  {
+   "id": "investments_fv",
+   "name": "Investments – Fair Value Adjustment A/c",
+   "type": "asset",
+   "group": "Investments",
+   "golden": "real",
+   "syn": [
+    "Unrealised appreciation on investments",
+    "Fair value adjustment",
+    "Mark-to-market adjustment"
+   ]
+  },
+  {
+   "id": "investment_in_sub",
+   "name": "Investment in Subsidiary A/c",
+   "type": "asset",
+   "group": "Non-current investments",
+   "golden": "real",
+   "syn": [
+    "Investment in subsidiary",
+    "Investment in S Ltd"
+   ]
+  },
+  {
+   "id": "capital_call_receivable",
+   "name": "Capital Call Receivable A/c",
+   "type": "asset",
+   "group": "Current assets – Receivables",
+   "golden": "personal",
+   "syn": [
+    "Capital contributions receivable",
+    "Called capital receivable"
+   ]
+  },
+  {
+   "id": "receivable_for_investments",
+   "name": "Receivable for Investments Sold A/c",
+   "type": "asset",
+   "group": "Current assets – Receivables",
+   "golden": "personal",
+   "syn": [
+    "Sale proceeds receivable",
+    "Due from broker"
+   ]
+  },
+  {
+   "id": "land",
+   "name": "Land A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Land"
+   ]
+  },
+  {
+   "id": "building",
+   "name": "Building A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Buildings",
+    "Office building",
+    "Premises"
+   ]
+  },
+  {
+   "id": "machinery",
+   "name": "Plant and Machinery A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Machinery",
+    "Machine",
+    "Plant",
+    "Plant & machinery"
+   ]
+  },
+  {
+   "id": "furniture",
+   "name": "Furniture and Fixtures A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Furniture",
+    "Fixtures",
+    "Furniture & fittings"
+   ]
+  },
+  {
+   "id": "computers",
+   "name": "Computers A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Computer",
+    "Laptop",
+    "IT equipment"
+   ]
+  },
+  {
+   "id": "vehicles",
+   "name": "Motor Vehicles A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Vehicle",
+    "Car",
+    "Motor car",
+    "Van",
+    "Delivery van"
+   ]
+  },
+  {
+   "id": "office_equipment",
+   "name": "Office Equipment A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment",
+   "golden": "real",
+   "syn": [
+    "Equipment",
+    "Office equipment"
+   ]
+  },
+  {
+   "id": "accumulated_depreciation",
+   "name": "Accumulated Depreciation A/c",
+   "type": "asset",
+   "group": "Property, plant and equipment (contra – deducted from asset)",
+   "golden": "real",
+   "syn": [
+    "Provision for depreciation",
+    "Accumulated depreciation"
+   ],
+   "note": "Contra-asset: normal credit balance, shown as a deduction from the asset."
+  },
+  {
+   "id": "right_of_use",
+   "name": "Right-of-Use Asset A/c",
+   "type": "asset",
+   "group": "Right-of-use assets",
+   "golden": "real",
+   "syn": [
+    "ROU asset",
+    "Right of use asset",
+    "Leased asset"
+   ]
+  },
+  {
+   "id": "goodwill",
+   "name": "Goodwill A/c",
+   "type": "asset",
+   "group": "Intangible assets – Goodwill",
+   "golden": "real",
+   "syn": [
+    "Goodwill"
+   ]
+  },
+  {
+   "id": "dta",
+   "name": "Deferred Tax Asset A/c",
+   "type": "asset",
+   "group": "Deferred tax assets (net)",
+   "golden": "real",
+   "syn": [
+    "DTA",
+    "Deferred tax asset"
+   ]
+  },
+  {
+   "id": "provision_doubtful",
+   "name": "Provision for Doubtful Debts A/c",
+   "type": "asset",
+   "group": "Current assets – Trade receivables (contra)",
+   "golden": "real",
+   "syn": [
+    "Provision for bad debts",
+    "Allowance for doubtful debts",
+    "PDD",
+    "Provision for bad and doubtful debts",
+    "Expected credit loss allowance"
+   ],
+   "note": "Contra-asset: normal credit balance, deducted from debtors."
+  },
+  {
+   "id": "discount_on_debentures",
+   "name": "Discount on Issue of Debentures A/c",
+   "type": "asset",
+   "group": "Other assets (to be written off)",
+   "golden": "nominal",
+   "syn": [
+    "Discount on debentures",
+    "Loss on issue of debentures"
+   ]
+  },
+  {
+   "id": "share_allotment",
+   "name": "Share Allotment A/c",
+   "type": "asset",
+   "group": "Temporary – amount due from shareholders",
+   "golden": "personal",
+   "syn": [
+    "Equity share allotment",
+    "Allotment A/c"
+   ]
+  },
+  {
+   "id": "share_first_call",
+   "name": "Share First Call A/c",
+   "type": "asset",
+   "group": "Temporary – amount due from shareholders",
+   "golden": "personal",
+   "syn": [
+    "First call",
+    "Share first and final call",
+    "First call A/c"
+   ]
+  },
+  {
+   "id": "share_final_call",
+   "name": "Share Final Call A/c",
+   "type": "asset",
+   "group": "Temporary – amount due from shareholders",
+   "golden": "personal",
+   "syn": [
+    "Final call",
+    "Second and final call",
+    "Final call A/c"
+   ]
+  },
+  {
+   "id": "advance_tax",
+   "name": "Advance Tax A/c",
+   "type": "asset",
+   "group": "Current tax assets",
+   "golden": "personal",
+   "syn": [
+    "Advance income tax"
+   ]
+  },
+  {
+   "id": "creditors",
+   "name": "Creditors A/c (Trade Payables)",
+   "type": "liability",
+   "group": "Current liabilities – Trade payables",
+   "golden": "personal",
+   "syn": [
+    "Creditor",
+    "Supplier",
+    "Supplier A/c",
+    "Trade payables",
+    "Accounts payable",
+    "Sundry creditors",
+    "Party A/c (supplier)"
+   ]
+  },
+  {
+   "id": "bills_payable",
+   "name": "Bills Payable A/c",
+   "type": "liability",
+   "group": "Current liabilities – Trade payables",
+   "golden": "real",
+   "syn": [
+    "B/P",
+    "Bills payable"
+   ]
+  },
+  {
+   "id": "outstanding_expenses",
+   "name": "Outstanding Expenses A/c",
+   "type": "liability",
+   "group": "Current liabilities – Other current liabilities",
+   "golden": "personal",
+   "syn": [
+    "Expenses payable",
+    "Accrued expenses",
+    "Outstanding salary",
+    "Salary payable",
+    "Outstanding rent",
+    "Rent payable",
+    "Outstanding wages",
+    "Interest payable",
+    "Outstanding interest",
+    "Audit fee payable"
+   ]
+  },
+  {
+   "id": "mgmt_fee_payable",
+   "name": "Management Fee Payable A/c",
+   "type": "liability",
+   "group": "Current liabilities – Accrued expenses",
+   "golden": "personal",
+   "syn": [
+    "Management fees payable",
+    "Accrued management fee"
+   ],
+   "same": "outstanding_expenses"
+  },
+  {
+   "id": "perf_fee_payable",
+   "name": "Performance Fee Payable A/c",
+   "type": "liability",
+   "group": "Current liabilities – Accrued expenses",
+   "golden": "personal",
+   "syn": [
+    "Incentive fee payable",
+    "Carried interest payable",
+    "Accrued performance fee"
+   ]
+  },
+  {
+   "id": "income_received_in_advance",
+   "name": "Income Received in Advance A/c",
+   "type": "liability",
+   "group": "Current liabilities – Other current liabilities",
+   "golden": "personal",
+   "syn": [
+    "Unearned income",
+    "Rent received in advance",
+    "Commission received in advance",
+    "Advance income",
+    "Unearned revenue",
+    "Fees received in advance"
+   ]
+  },
+  {
+   "id": "contract_liability",
+   "name": "Contract Liability (Deferred Revenue) A/c",
+   "type": "liability",
+   "group": "Current liabilities – Other current liabilities",
+   "golden": "personal",
+   "syn": [
+    "Deferred revenue",
+    "Contract liability",
+    "Customer advance (Ind AS 115)",
+    "Unearned subscription revenue"
+   ],
+   "same": "income_received_in_advance"
+  },
+  {
+   "id": "advance_from_customer",
+   "name": "Advance from Customer A/c",
+   "type": "liability",
+   "group": "Current liabilities – Other current liabilities",
+   "golden": "personal",
+   "syn": [
+    "Customer advance",
+    "Advance received from customer"
+   ]
+  },
+  {
+   "id": "output_cgst",
+   "name": "Output CGST A/c",
+   "type": "liability",
+   "group": "Current liabilities – Duties and taxes",
+   "golden": "personal",
+   "syn": [
+    "CGST output",
+    "CGST payable",
+    "Output tax CGST"
+   ]
+  },
+  {
+   "id": "output_sgst",
+   "name": "Output SGST A/c",
+   "type": "liability",
+   "group": "Current liabilities – Duties and taxes",
+   "golden": "personal",
+   "syn": [
+    "SGST output",
+    "SGST payable",
+    "Output tax SGST"
+   ]
+  },
+  {
+   "id": "output_igst",
+   "name": "Output IGST A/c",
+   "type": "liability",
+   "group": "Current liabilities – Duties and taxes",
+   "golden": "personal",
+   "syn": [
+    "IGST output",
+    "IGST payable",
+    "Output tax IGST"
+   ]
+  },
+  {
+   "id": "tds_payable",
+   "name": "TDS Payable A/c",
+   "type": "liability",
+   "group": "Current liabilities – Duties and taxes",
+   "golden": "personal",
+   "syn": [
+    "TDS deducted",
+    "Tax deducted at source payable",
+    "TDS on salary payable",
+    "TDS on rent payable"
+   ]
+  },
+  {
+   "id": "loan",
+   "name": "Loan A/c",
+   "type": "liability",
+   "group": "Borrowings",
+   "golden": "personal",
+   "syn": [
+    "Bank loan",
+    "Term loan",
+    "Borrowings",
+    "Loan from bank",
+    "Loan payable"
+   ]
+  },
+  {
+   "id": "lease_liability",
+   "name": "Lease Liability A/c",
+   "type": "liability",
+   "group": "Lease liabilities",
+   "golden": "personal",
+   "syn": [
+    "Lease liability",
+    "Finance lease obligation"
+   ]
+  },
+  {
+   "id": "provision",
+   "name": "Provision A/c (Ind AS 37)",
+   "type": "liability",
+   "group": "Provisions",
+   "golden": "personal",
+   "syn": [
+    "Provision for warranty",
+    "Warranty provision",
+    "Provision for litigation",
+    "Provision for restructuring",
+    "Provision for legal claim"
+   ]
+  },
+  {
+   "id": "provision_for_tax",
+   "name": "Current Tax Payable A/c",
+   "type": "liability",
+   "group": "Current tax liabilities",
+   "golden": "personal",
+   "syn": [
+    "Provision for tax",
+    "Income tax payable",
+    "Provision for income tax"
+   ]
+  },
+  {
+   "id": "dtl",
+   "name": "Deferred Tax Liability A/c",
+   "type": "liability",
+   "group": "Deferred tax liabilities (net)",
+   "golden": "real",
+   "syn": [
+    "DTL",
+    "Deferred tax liability"
+   ]
+  },
+  {
+   "id": "debentures",
+   "name": "Debentures / Bonds Payable A/c",
+   "type": "liability",
+   "group": "Borrowings – Debentures and bonds",
+   "golden": "personal",
+   "syn": [
+    "Debentures",
+    "10% Debentures",
+    "Bonds payable",
+    "Bonds",
+    "Non-convertible debentures",
+    "NCDs"
+   ]
+  },
+  {
+   "id": "debenture_application",
+   "name": "Debenture Application & Allotment A/c",
+   "type": "liability",
+   "group": "Temporary – debenture money received",
+   "golden": "personal",
+   "syn": [
+    "Debenture application",
+    "Debenture application and allotment"
+   ]
+  },
+  {
+   "id": "premium_on_redemption",
+   "name": "Premium on Redemption of Debentures A/c",
+   "type": "liability",
+   "group": "Borrowings (added to debentures)",
+   "golden": "personal",
+   "syn": [
+    "Premium payable on redemption"
+   ]
+  },
+  {
+   "id": "share_application",
+   "name": "Share Application A/c",
+   "type": "liability",
+   "group": "Temporary – application money received",
+   "golden": "personal",
+   "syn": [
+    "Equity share application",
+    "Share application money",
+    "Application A/c"
+   ]
+  },
+  {
+   "id": "redemptions_payable",
+   "name": "Redemptions Payable A/c",
+   "type": "liability",
+   "group": "Current liabilities – Payable to unitholders",
+   "golden": "personal",
+   "syn": [
+    "Redemption payable",
+    "Payable on redemption of units"
+   ]
+  },
+  {
+   "id": "distributions_payable",
+   "name": "Distributions Payable A/c",
+   "type": "liability",
+   "group": "Current liabilities – Payable to investors",
+   "golden": "personal",
+   "syn": [
+    "Distribution payable",
+    "Dividend payable to unitholders"
+   ]
+  },
+  {
+   "id": "payable_for_investments",
+   "name": "Payable for Investments Purchased A/c",
+   "type": "liability",
+   "group": "Current liabilities – Payables",
+   "golden": "personal",
+   "syn": [
+    "Due to broker",
+    "Purchase consideration payable"
+   ]
+  },
+  {
+   "id": "subscriptions_in_advance",
+   "name": "Subscriptions Received in Advance A/c",
+   "type": "liability",
+   "group": "Current liabilities – Payable to investors",
+   "golden": "personal",
+   "syn": [
+    "Subscription received in advance",
+    "Pending allotment of units"
+   ]
+  },
+  {
+   "id": "gst_payable_bank",
+   "name": "Electronic Cash Ledger (GST) A/c",
+   "type": "asset",
+   "group": "Current assets – Balances with government authorities",
+   "golden": "personal",
+   "syn": [
+    "GST electronic cash ledger",
+    "GST cash ledger"
+   ]
+  },
+  {
+   "id": "capital",
+   "name": "Capital A/c",
+   "type": "capital",
+   "group": "Owner's equity",
+   "golden": "personal",
+   "syn": [
+    "Owner's capital",
+    "Proprietor's capital",
+    "Capital introduced"
+   ]
+  },
+  {
+   "id": "drawings",
+   "name": "Drawings A/c",
+   "type": "capital",
+   "group": "Owner's equity (deducted from capital)",
+   "golden": "personal",
+   "syn": [
+    "Drawing",
+    "Withdrawals by owner",
+    "Personal use"
+   ]
+  },
+  {
+   "id": "share_capital",
+   "name": "Equity Share Capital A/c",
+   "type": "capital",
+   "group": "Equity – Equity share capital",
+   "golden": "personal",
+   "syn": [
+    "Share capital",
+    "Equity share capital",
+    "Equity capital"
+   ]
+  },
+  {
+   "id": "securities_premium",
+   "name": "Securities Premium A/c",
+   "type": "capital",
+   "group": "Equity – Other equity (Securities premium)",
+   "golden": "personal",
+   "syn": [
+    "Share premium",
+    "Securities premium reserve",
+    "Premium on shares"
+   ]
+  },
+  {
+   "id": "calls_in_arrears",
+   "name": "Calls in Arrears A/c",
+   "type": "capital",
+   "group": "Equity – deducted from share capital",
+   "golden": "personal",
+   "syn": [
+    "Calls unpaid",
+    "Unpaid calls"
+   ]
+  },
+  {
+   "id": "share_forfeiture",
+   "name": "Share Forfeiture A/c",
+   "type": "capital",
+   "group": "Equity – Share capital (forfeited shares)",
+   "golden": "personal",
+   "syn": [
+    "Forfeited shares",
+    "Shares forfeited A/c"
+   ]
+  },
+  {
+   "id": "capital_reserve",
+   "name": "Capital Reserve A/c",
+   "type": "capital",
+   "group": "Equity – Other equity (Capital reserve)",
+   "golden": "personal",
+   "syn": [
+    "Capital reserve"
+   ]
+  },
+  {
+   "id": "general_reserve",
+   "name": "General Reserve A/c",
+   "type": "capital",
+   "group": "Equity – Other equity (General reserve)",
+   "golden": "personal",
+   "syn": [
+    "General reserve",
+    "Reserves"
+   ]
+  },
+  {
+   "id": "partners_capital",
+   "name": "Investors' Capital A/c (Fund)",
+   "type": "capital",
+   "group": "Fund – Net assets attributable to investors",
+   "golden": "personal",
+   "syn": [
+    "Partners' capital",
+    "LP capital",
+    "Unitholders' capital",
+    "Unit capital",
+    "Contributed capital",
+    "Capital contributions",
+    "Net assets"
+   ]
+  },
+  {
+   "id": "nci",
+   "name": "Non-controlling Interest A/c",
+   "type": "capital",
+   "group": "Equity – Non-controlling interest",
+   "golden": "personal",
+   "syn": [
+    "NCI",
+    "Minority interest"
+   ]
+  },
+  {
+   "id": "retained_earnings",
+   "name": "Retained Earnings A/c",
+   "type": "capital",
+   "group": "Equity – Other equity (Retained earnings)",
+   "golden": "personal",
+   "syn": [
+    "Surplus in P&L",
+    "Retained earnings",
+    "Surplus"
+   ]
+  },
+  {
+   "id": "trading_ac",
+   "name": "Trading A/c",
+   "type": "summary",
+   "group": "Final accounts – summary account",
+   "golden": "nominal",
+   "syn": [
+    "Trading account"
+   ]
+  },
+  {
+   "id": "pnl",
+   "name": "Profit and Loss A/c",
+   "type": "summary",
+   "group": "Final accounts – summary account",
+   "golden": "nominal",
+   "syn": [
+    "P&L A/c",
+    "Profit & loss account",
+    "Statement of profit and loss"
+   ]
+  },
+  {
+   "id": "suspense",
+   "name": "Suspense A/c",
+   "type": "suspense",
+   "group": "Temporary – difference in trial balance",
+   "golden": "real",
+   "syn": [
+    "Suspense"
+   ],
+   "note": "Temporary account opened when the trial balance does not tally."
+  },
+  {
+   "id": "sales",
+   "name": "Sales A/c",
+   "type": "income",
+   "group": "Revenue from operations",
+   "golden": "nominal",
+   "syn": [
+    "Sales",
+    "Revenue",
+    "Sales revenue",
+    "Revenue from operations",
+    "Sale of goods",
+    "Turnover"
+   ]
+  },
+  {
+   "id": "sales_returns",
+   "name": "Sales Returns A/c",
+   "type": "income",
+   "group": "Revenue from operations (deducted)",
+   "golden": "nominal",
+   "syn": [
+    "Returns inward",
+    "Sales return"
+   ],
+   "note": "Contra-income: debit balance, deducted from sales."
+  },
+  {
+   "id": "service_income",
+   "name": "Service Income A/c",
+   "type": "income",
+   "group": "Revenue from operations",
+   "golden": "nominal",
+   "syn": [
+    "Fees earned",
+    "Consultancy income",
+    "Service revenue",
+    "Professional fees received",
+    "Fees received"
+   ]
+  },
+  {
+   "id": "discount_received",
+   "name": "Discount Received A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Discount received",
+    "Cash discount received"
+   ]
+  },
+  {
+   "id": "commission_received",
+   "name": "Commission Received A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Commission income",
+    "Commission earned"
+   ]
+  },
+  {
+   "id": "rent_received",
+   "name": "Rent Received A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Rent income",
+    "Rental income"
+   ]
+  },
+  {
+   "id": "interest_income",
+   "name": "Interest Income A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Interest received",
+    "Interest earned",
+    "Interest on investments",
+    "Interest on deposits"
+   ]
+  },
+  {
+   "id": "dividend_income",
+   "name": "Dividend Income A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Dividend received",
+    "Dividends"
+   ]
+  },
+  {
+   "id": "bad_debts_recovered",
+   "name": "Bad Debts Recovered A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Bad debts recovered",
+    "Recovery of bad debts"
+   ]
+  },
+  {
+   "id": "gain_on_sale",
+   "name": "Profit on Sale of Asset A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Gain on sale of asset",
+    "Profit on sale of machinery",
+    "Profit on sale of fixed asset",
+    "Gain on disposal"
+   ]
+  },
+  {
+   "id": "realised_gain",
+   "name": "Realised Gain/Loss on Investments A/c",
+   "type": "income",
+   "group": "Fund income – Net realised gain/(loss)",
+   "golden": "nominal",
+   "syn": [
+    "Realised gain",
+    "Realised loss",
+    "Profit on sale of investments",
+    "Loss on sale of investments"
+   ],
+   "note": "Credit = gain, debit = loss."
+  },
+  {
+   "id": "unrealised_gain",
+   "name": "Net Change in Unrealised Gain/Loss A/c",
+   "type": "income",
+   "group": "Fund income – Net change in unrealised appreciation/(depreciation)",
+   "golden": "nominal",
+   "syn": [
+    "Unrealised gain",
+    "Unrealised loss",
+    "Change in unrealised appreciation",
+    "Fair value gain on investments"
+   ],
+   "note": "Credit = gain, debit = loss."
+  },
+  {
+   "id": "fx_difference",
+   "name": "Foreign Exchange Difference A/c",
+   "type": "income",
+   "group": "Other income / (expense) – Exchange differences",
+   "golden": "nominal",
+   "syn": [
+    "Foreign exchange gain",
+    "Foreign exchange loss",
+    "Exchange gain",
+    "Exchange loss",
+    "Forex gain/loss"
+   ],
+   "note": "Credit = gain, debit = loss (Ind AS 21)."
+  },
+  {
+   "id": "provision_written_back",
+   "name": "Provision Written Back A/c",
+   "type": "income",
+   "group": "Other income",
+   "golden": "nominal",
+   "syn": [
+    "Excess provision written back"
+   ]
+  },
+  {
+   "id": "purchases",
+   "name": "Purchases A/c",
+   "type": "expense",
+   "group": "Purchases of stock-in-trade",
+   "golden": "nominal",
+   "syn": [
+    "Purchase",
+    "Goods purchased",
+    "Purchases of goods"
+   ]
+  },
+  {
+   "id": "purchase_returns",
+   "name": "Purchase Returns A/c",
+   "type": "expense",
+   "group": "Purchases (deducted)",
+   "golden": "nominal",
+   "syn": [
+    "Returns outward",
+    "Purchase return"
+   ],
+   "note": "Contra-expense: credit balance, deducted from purchases."
+  },
+  {
+   "id": "cogs",
+   "name": "Cost of Goods Sold A/c",
+   "type": "expense",
+   "group": "Cost of materials consumed / COGS",
+   "golden": "nominal",
+   "syn": [
+    "COGS",
+    "Cost of sales",
+    "Cost of revenue"
+   ]
+  },
+  {
+   "id": "wages",
+   "name": "Wages A/c",
+   "type": "expense",
+   "group": "Direct expenses",
+   "golden": "nominal",
+   "syn": [
+    "Wages",
+    "Factory wages"
+   ]
+  },
+  {
+   "id": "carriage_inward",
+   "name": "Carriage Inward A/c",
+   "type": "expense",
+   "group": "Direct expenses",
+   "golden": "nominal",
+   "syn": [
+    "Freight inward",
+    "Cartage on purchases",
+    "Carriage on purchases"
+   ]
+  },
+  {
+   "id": "carriage_outward",
+   "name": "Carriage Outward A/c",
+   "type": "expense",
+   "group": "Other expenses – Selling",
+   "golden": "nominal",
+   "syn": [
+    "Freight outward",
+    "Carriage on sales",
+    "Delivery charges"
+   ]
+  },
+  {
+   "id": "salary",
+   "name": "Salaries A/c",
+   "type": "expense",
+   "group": "Employee benefits expense",
+   "golden": "nominal",
+   "syn": [
+    "Salary",
+    "Salaries",
+    "Staff salary",
+    "Salary expense"
+   ]
+  },
+  {
+   "id": "rent",
+   "name": "Rent A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Rent",
+    "Rent paid",
+    "Rent expense",
+    "Office rent"
+   ]
+  },
+  {
+   "id": "electricity",
+   "name": "Electricity Expenses A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Electricity",
+    "Power and fuel",
+    "Electricity bill"
+   ]
+  },
+  {
+   "id": "telephone",
+   "name": "Telephone and Internet A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Telephone",
+    "Mobile bill",
+    "Internet charges"
+   ]
+  },
+  {
+   "id": "insurance",
+   "name": "Insurance A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Insurance premium",
+    "Insurance expense"
+   ]
+  },
+  {
+   "id": "advertisement",
+   "name": "Advertisement A/c",
+   "type": "expense",
+   "group": "Other expenses – Selling",
+   "golden": "nominal",
+   "syn": [
+    "Advertising",
+    "Marketing expense",
+    "Free samples",
+    "Publicity"
+   ]
+  },
+  {
+   "id": "printing",
+   "name": "Printing and Stationery A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Stationery",
+    "Printing"
+   ]
+  },
+  {
+   "id": "repairs",
+   "name": "Repairs and Maintenance A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Repairs",
+    "Maintenance",
+    "Repairs to machinery"
+   ]
+  },
+  {
+   "id": "office_expenses",
+   "name": "Office Expenses A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "General expenses",
+    "Sundry expenses",
+    "Miscellaneous expenses",
+    "Admin expenses",
+    "Administration expenses"
+   ]
+  },
+  {
+   "id": "depreciation",
+   "name": "Depreciation A/c",
+   "type": "expense",
+   "group": "Depreciation and amortisation expense",
+   "golden": "nominal",
+   "syn": [
+    "Depreciation",
+    "Depreciation expense",
+    "Amortisation"
+   ]
+  },
+  {
+   "id": "bad_debts",
+   "name": "Bad Debts A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Bad debts",
+    "Bad debt written off",
+    "Irrecoverable debts",
+    "Impairment of receivables"
+   ]
+  },
+  {
+   "id": "interest_expense",
+   "name": "Interest Expense A/c",
+   "type": "expense",
+   "group": "Finance costs",
+   "golden": "nominal",
+   "syn": [
+    "Interest on loan",
+    "Interest paid",
+    "Finance cost",
+    "Interest on debentures",
+    "Interest on lease liability"
+   ]
+  },
+  {
+   "id": "bank_charges",
+   "name": "Bank Charges A/c",
+   "type": "expense",
+   "group": "Finance costs / Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Bank charges",
+    "Bank commission"
+   ]
+  },
+  {
+   "id": "discount_allowed",
+   "name": "Discount Allowed A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Discount allowed",
+    "Cash discount allowed"
+   ]
+  },
+  {
+   "id": "audit_fee",
+   "name": "Audit Fees A/c",
+   "type": "expense",
+   "group": "Other expenses – Payment to auditors",
+   "golden": "nominal",
+   "syn": [
+    "Audit fee",
+    "Auditor's remuneration"
+   ]
+  },
+  {
+   "id": "legal_fees",
+   "name": "Legal and Professional Fees A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Legal fees",
+    "Professional fees",
+    "Consultancy charges"
+   ]
+  },
+  {
+   "id": "warranty_expense",
+   "name": "Warranty Expense A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Warranty cost",
+    "Provision for warranty expense"
+   ]
+  },
+  {
+   "id": "legal_claim_expense",
+   "name": "Litigation Expense A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Legal claim expense",
+    "Litigation loss"
+   ]
+  },
+  {
+   "id": "impairment_loss",
+   "name": "Impairment Loss A/c",
+   "type": "expense",
+   "group": "Other expenses – Impairment",
+   "golden": "nominal",
+   "syn": [
+    "Impairment",
+    "Impairment of asset",
+    "Write-down of asset"
+   ]
+  },
+  {
+   "id": "loss_on_sale",
+   "name": "Loss on Sale of Asset A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Loss on sale of machinery",
+    "Loss on disposal",
+    "Loss on sale of fixed asset"
+   ]
+  },
+  {
+   "id": "loss_by_fire",
+   "name": "Loss by Fire A/c",
+   "type": "expense",
+   "group": "Exceptional items",
+   "golden": "nominal",
+   "syn": [
+    "Loss by fire",
+    "Goods destroyed by fire",
+    "Loss by theft"
+   ]
+  },
+  {
+   "id": "charity",
+   "name": "Charity and Donation A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Donation",
+    "Charity",
+    "CSR expense"
+   ]
+  },
+  {
+   "id": "tax_expense",
+   "name": "Tax Expense A/c",
+   "type": "expense",
+   "group": "Tax expense (current and deferred)",
+   "golden": "nominal",
+   "syn": [
+    "Income tax expense",
+    "Deferred tax expense",
+    "Current tax expense",
+    "Provision for tax expense"
+   ]
+  },
+  {
+   "id": "mgmt_fee_exp",
+   "name": "Management Fee Expense A/c",
+   "type": "expense",
+   "group": "Fund expenses",
+   "golden": "nominal",
+   "syn": [
+    "Management fee",
+    "Management fees"
+   ]
+  },
+  {
+   "id": "perf_fee_exp",
+   "name": "Performance Fee Expense A/c",
+   "type": "expense",
+   "group": "Fund expenses",
+   "golden": "nominal",
+   "syn": [
+    "Performance fee",
+    "Incentive fee"
+   ]
+  },
+  {
+   "id": "fund_admin_exp",
+   "name": "Fund Administration Expense A/c",
+   "type": "expense",
+   "group": "Fund expenses",
+   "golden": "nominal",
+   "syn": [
+    "Administration fee",
+    "Custody fee",
+    "Fund admin fee",
+    "Fund expenses"
+   ]
+  },
+  {
+   "id": "interest_on_capital",
+   "name": "Interest on Capital A/c",
+   "type": "expense",
+   "group": "Appropriation",
+   "golden": "nominal",
+   "syn": [
+    "Interest on capital"
+   ]
+  },
+  {
+   "id": "brokerage",
+   "name": "Brokerage and Commission Paid A/c",
+   "type": "expense",
+   "group": "Other expenses",
+   "golden": "nominal",
+   "syn": [
+    "Commission paid",
+    "Brokerage",
+    "Commission expense"
+   ]
+  }
+ ]
+}

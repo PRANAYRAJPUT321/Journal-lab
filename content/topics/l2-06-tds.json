@@ -1,0 +1,55 @@
+{
+  "id": "l2-tds",
+  "level": 2,
+  "order": 6,
+  "title": "TDS: deducted, paid and suffered",
+  "summary": "When you pay: credit TDS Payable (liability) and deposit it later. When a customer deducts TDS from you: debit TDS Receivable (asset) and claim it in your return.",
+  "cheats": [
+    "Paying an expense with TDS: Expense Dr (gross) / To Party or Bank (net) + To TDS Payable",
+    "Depositing TDS with government: TDS Payable Dr / To Bank (by the 7th of next month; 30 April for March)",
+    "Customer deducts TDS from us: Bank Dr (net) + TDS Receivable Dr / To Debtor (gross)",
+    "TDS is on the amount excluding GST when GST is shown separately (CBDT Circular 23/2017)",
+    "Common rates: 194C contractors 1%/2%, 194J professional 10% (technical 2%), 194-I rent of building 10%, 194H commission 2%"
+  ],
+  "concepts": [
+    {
+      "id": "c-tds",
+      "title": "TDS from both sides",
+      "simple": "TDS means the payer cuts a small part of the payment as income tax and deposits it with the government on behalf of the person being paid. If you deduct it, you owe it to the government. If your customer deducts it, the government owes it to you as a credit against your tax.",
+      "hinglish": "Payment karte waqt tax kaata → TDS Payable (sarkar ko dena); customer ne humse kaata → TDS Receivable (tax mein adjust hoga).",
+      "technical": "Tax Deducted at Source under Chapter XVII-B of the Income-tax Act, 1961 (Income-tax Act, 2025 from 1 April 2026, with renumbered sections) requires specified payers to deduct tax at prescribed rates from payments such as salary (s.192), contractor payments (s.194C), commission (s.194H), rent (s.194-I) and professional or technical fees (s.194J). The expense is booked at the gross amount; the deducted portion is a liability (TDS Payable) until deposited and reported in quarterly TDS returns (Form 24Q/26Q). The payee records the TDS as an asset (TDS Receivable / advance tax), visible in Form 26AS/AIS, and adjusts it against its tax liability.",
+      "example": "Sunrise Ltd pays monthly office rent of ₹1,00,000 to its landlord in Mumbai and deducts 10% TDS under s.194-I. Rent expense ₹1,00,000; landlord receives ₹90,000; TDS payable ₹10,000, deposited by the 7th of next month.",
+      "entry": {
+        "lines": ["dr rent 100000", "cr bank 90000", "cr tds_payable 10000"],
+        "narration": "Being rent for the month paid to landlord after deducting TDS @ 10% u/s 194-I."
+      },
+      "why": "The expense is shown at gross in the P&L. TDS payable sits in current liabilities until paid; late deposit attracts interest and disallowance of the expense (s.40(a)(ia)). TDS receivable is shown as a current tax asset.",
+      "usgaap": "The US equivalent is withholding (e.g. federal income tax withheld from wages on Form W-2, or backup withholding on 1099 payments); accounting is the same — a liability until remitted.",
+      "interview": [
+        {
+          "q": "Explain the accounting entries for TDS from the deductor's and deductee's side.",
+          "point": "The deductor records TDS as a liability; the deductee records it as an asset.",
+          "explanation": "The deductor books the full expense, pays the net amount and credits TDS Payable, then clears it when the tax is deposited. The deductee clears the full receivable, receiving net cash and debiting TDS Receivable, which it later sets off against its income tax.",
+          "example": "Professional fees of ₹50,000 with 10% TDS: payer — Legal Fees Dr ₹50,000 / To Bank ₹45,000, To TDS Payable ₹5,000. Consultant — Bank Dr ₹45,000, TDS Receivable Dr ₹5,000 / To Debtor ₹50,000.",
+          "conclusion": "So TDS does not change the expense or income; it only splits the cash between the payee and the government.",
+          "cross": [
+            { "q": "Is TDS deducted on the GST portion?", "a": "No, if GST is shown separately on the invoice, TDS is deducted on the amount excluding GST (CBDT Circular 23/2017)." },
+            { "q": "What if TDS is not deposited on time?", "a": "Interest is payable (1% per month for late deduction, 1.5% per month for late deposit) and 30% of the expense may be disallowed under s.40(a)(ia)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l2-td-01", "type": "entry", "q": "Paid office rent of ₹{A} by bank after deducting TDS @ 10%.", "vars": { "A": [50000, 300000, 5000] }, "lines": ["dr rent A", "cr bank A*0.9", "cr tds_payable A*0.1"], "narration": "Being rent paid after deducting TDS @ 10% u/s 194-I.", "explain": "Rent expense is the gross ₹{A}. The landlord gets ₹{=A*0.9}; ₹{=A*0.1} is owed to the government (TDS Payable)." },
+    { "id": "l2-td-02", "type": "entry", "q": "Deposited TDS of ₹{A} deducted last month with the government through the bank.", "vars": { "A": [1000, 50000, 500] }, "lines": ["dr tds_payable A", "cr bank A"], "narration": "Being TDS for last month deposited via challan ITNS 281.", "explain": "Paying clears the liability: TDS Payable Dr, Bank Cr." },
+    { "id": "l2-td-03", "type": "entry", "q": "Paid professional fees of ₹{A} to a chartered accountant by bank, deducting TDS @ 10% under s.194J.", "vars": { "A": [20000, 200000, 1000] }, "lines": ["dr legal_fees A", "cr bank A*0.9", "cr tds_payable A*0.1"], "narration": "Being professional fees paid after TDS @ 10% u/s 194J.", "explain": "Expense ₹{A} at gross; Bank ₹{=A*0.9}; TDS Payable ₹{=A*0.1}." },
+    { "id": "l2-td-04", "type": "entry", "q": "We billed {customer} ₹{A} for consultancy (ignore GST). They paid by bank after deducting TDS @ 10%.", "vars": { "A": [20000, 300000, 1000] }, "lines": ["dr bank A*0.9", "dr tds_receivable A*0.1", "cr debtors A"], "narration": "Being amount received from {customer} net of TDS @ 10%.", "explain": "The debtor's full ₹{A} is cleared. We receive ₹{=A*0.9} and ₹{=A*0.1} becomes TDS Receivable, an asset we claim in our tax return." },
+    { "id": "l2-td-05", "type": "entry", "q": "A contractor's bill for ₹{A} (ignore GST) was paid by bank after TDS @ 2% under s.194C.", "vars": { "A": [50000, 500000, 5000] }, "lines": ["dr repairs A", "cr bank A*0.98", "cr tds_payable A*0.02"], "narration": "Being contractor paid for building repairs after TDS @ 2% u/s 194C.", "explain": "Repairs ₹{A} at gross; contractor gets ₹{=A*0.98}; TDS Payable ₹{=A*0.02}." },
+    { "id": "l2-td-06", "type": "mcq", "q": "TDS deducted by our customers from payments to us is shown as…", "options": ["An asset (TDS receivable / current tax asset)", "A liability", "An expense", "A reduction in sales"], "answer": 0, "explain": "It is tax already paid on our behalf and can be set off against our income tax, so it is an asset." },
+    { "id": "l2-td-07", "type": "mcq", "q": "A rent invoice shows rent ₹1,00,000 and GST ₹18,000 separately. TDS @ 10% under s.194-I is…", "options": ["₹10,000", "₹11,800", "₹1,800", "Nil"], "answer": 0, "explain": "When GST is shown separately, TDS is on the amount excluding GST (CBDT Circular 23/2017): 10% × ₹1,00,000 = ₹10,000." },
+    { "id": "l2-td-08", "type": "numeric", "q": "Commission of ₹{A} is paid to an agent with TDS @ 2% under s.194H. How much does the agent receive?", "vars": { "A": [20000, 200000, 1000] }, "answer": "A*0.98", "explain": "TDS = 2% × ₹{A} = ₹{=A*0.02}. Net paid = ₹{=A*0.98}." },
+    { "id": "l2-td-09", "type": "entry", "q": "Paid rent of ₹{A} plus 18% GST (same state, ITC available) to a landlord, deducting TDS @ 10% on the rent excluding GST.", "vars": { "A": [50000, 200000, 5000] }, "lines": ["dr rent A", "dr input_cgst A*0.09", "dr input_sgst A*0.09", "cr bank A*1.18-A*0.1", "cr tds_payable A*0.1"], "narration": "Being rent paid with GST @ 18%, TDS @ 10% deducted on the base amount.", "explain": "Rent ₹{A}; CGST and SGST ₹{=A*0.09} each; TDS 10% of ₹{A} = ₹{=A*0.1}; Bank = ₹{=A*1.18} − ₹{=A*0.1} = ₹{=A*1.18-A*0.1}." },
+    { "id": "l2-td-10", "type": "error", "q": "Professional fees of ₹{A} paid with 10% TDS were recorded as shown. Write the correct entry.", "vars": { "A": [20000, 100000, 1000] }, "wrong": ["dr legal_fees A*0.9", "cr bank A*0.9"], "lines": ["dr legal_fees A", "cr bank A*0.9", "cr tds_payable A*0.1"], "narration": "Being professional fees paid after TDS @ 10%.", "explain": "The expense must be the gross ₹{A}, and the ₹{=A*0.1} deducted is a liability. Recording only the net amount hides the TDS liability and understates the expense." }
+  ]
+}

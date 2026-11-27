@@ -1,0 +1,54 @@
+{
+  "id": "l6-close",
+  "level": 6,
+  "order": 3,
+  "title": "Month-end close: accruals, reconciliations, TB review",
+  "summary": "Close the books in a fixed order: cut-off → accruals and prepayments → depreciation and provisions → reconciliations (bank, sub-ledgers, intercompany, GST/TDS) → trial balance review and flux analysis → reporting.",
+  "cheats": [
+    "Accruals checklist: salaries, bonus, rent, utilities, professional fees, interest, unbilled revenue",
+    "Prepayments: insurance, AMC, subscriptions, advance rent — amortise monthly",
+    "Fixed assets: capitalise CWIP put to use, run depreciation",
+    "Reconcile: bank, AR/AP sub-ledger to GL control, intercompany, GST (books vs GSTR-2B/3B), TDS (books vs 26AS/26Q)",
+    "TB review: unusual balances (debit balance in creditors, credit in debtors), suspense, flux vs last month/budget",
+    "Reverse last month's accruals if the reversing method is used"
+  ],
+  "concepts": [
+    {
+      "id": "c-close",
+      "title": "A disciplined month-end close",
+      "simple": "Month-end close means making sure the month's numbers are complete and correct before reporting. You book what's owed but not billed, spread prepaid costs, check every balance against an outside record, and question anything that moved oddly.",
+      "hinglish": "Mahine ke ant mein: jo baaki hai woh book karo, har balance ko bahar ke record se milao, aur ajeeb movement pe sawal karo.",
+      "technical": "The record-to-report (R2R) close follows a calendar (e.g. working day 1 to 5). Key steps: ensure sub-ledger cut-off (AP, AR, inventory, payroll); post accruals and deferrals; run depreciation and amortisation; assess provisions (ECL, inventory obsolescence, warranty); perform balance sheet reconciliations with ageing and support for reconciling items; eliminate intercompany balances; reconcile statutory ledgers (GST, TDS); review the trial balance for abnormal balances; perform flux (variance) analysis against prior month and budget with explanations above thresholds; and obtain review and sign-off. Controls over manual journals (maker-checker) are central to ICFR.",
+      "example": "At 31 October, Lotus Technologies Ltd has not received the October legal bill (estimate ₹1,20,000) and the internet bill (₹18,000). Both are accrued so October expenses are complete.",
+      "entry": {
+        "lines": ["dr legal_fees 120000", "dr telephone 18000", "cr outstanding_expenses 138000"],
+        "narration": "Being October legal fees (estimate) and internet charges accrued at month end."
+      },
+      "why": "Late or incomplete accruals distort monthly profit, budgets and management decisions. FP&A relies on clean month-end numbers for variance analysis; auditors rely on reconciliations at year end.",
+      "interview": [
+        {
+          "q": "What are the key steps in a month-end close?",
+          "point": "Cut-off, accruals/deferrals, depreciation and provisions, reconciliations, TB review and flux analysis, then reporting and sign-off.",
+          "explanation": "Each step makes the ledger complete, accurate and supported. Reconciliations prove balances against independent sources; flux analysis catches errors that reconciliations miss, such as misclassifications or missing accruals.",
+          "example": "Rent expense is ₹0 this month versus ₹3 lakh every month — flux review reveals the invoice was not received and an accrual is needed.",
+          "conclusion": "So a good close is a repeatable checklist with evidence and review, not just posting entries.",
+          "cross": [
+            { "q": "What is an auto-reversing accrual?", "a": "An accrual posted with an automatic reversal on day 1 of the next month, so the actual invoice can be booked normally without double counting." },
+            { "q": "What does a debit balance in a creditor account indicate?", "a": "An advance paid, a duplicate payment or a missed invoice — it must be investigated and reclassified to advances if valid." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l6-mc-01", "type": "entry", "q": "Month end: the electricity bill for the month (estimate ₹{A}) has not been received. Post the accrual.", "vars": { "A": [10000, 150000, 5000] }, "lines": ["dr electricity A", "cr outstanding_expenses A"], "narration": "Being electricity accrued for the month (estimate).", "explain": "Accrue the expense for the month even without an invoice: Electricity Dr / To Accrued Expenses ₹{A}." },
+    { "id": "l6-mc-02", "type": "entry", "q": "First day of next month: reverse last month's electricity accrual of ₹{A} (auto-reversing method).", "vars": { "A": [10000, 150000, 5000] }, "lines": ["dr outstanding_expenses A", "cr electricity A"], "narration": "Being reversal of last month's electricity accrual.", "explain": "The reversal cancels the accrual so the actual bill, when booked to Electricity, does not double count the expense." },
+    { "id": "l6-mc-03", "type": "entry", "q": "An annual maintenance contract of ₹{A} was paid in advance and recorded as prepaid. Amortise one month.", "vars": { "A": [120000, 1200000, 12000] }, "lines": ["dr repairs A/12", "cr prepaid A/12"], "narration": "Being one month of AMC amortised.", "explain": "₹{A} ÷ 12 = ₹{=A/12} moves from prepaid to expense each month." },
+    { "id": "l6-mc-04", "type": "entry", "q": "Staff bonus is estimated at ₹{A} for the year, payable after year end. Accrue one month's share.", "vars": { "A": [120000, 2400000, 12000] }, "lines": ["dr salary A/12", "cr outstanding_expenses A/12"], "narration": "Being bonus accrued for the month.", "explain": "Employee benefits are accrued as service is rendered: ₹{=A/12} per month." },
+    { "id": "l6-mc-05", "type": "mcq", "q": "During TB review you see a CREDIT balance of ₹45,000 in a customer's account. The most likely explanation is…", "options": ["An advance received from the customer or a duplicate receipt — investigate and reclassify", "Normal — debtors always have credit balances", "Depreciation was charged twice", "A GST input credit"], "answer": 0, "explain": "Debtors normally have debit balances. A credit balance is a liability (advance/refund due) and should be investigated and reclassified." },
+    { "id": "l6-mc-06", "type": "mcq", "q": "Books show input GST of ₹8,40,000 for the month but GSTR-2B shows ₹7,90,000. What is the first step?", "options": ["Reconcile invoice-wise and follow up with suppliers on the missing ₹50,000", "Claim ₹8,40,000 anyway", "Write off ₹50,000 to the P&L immediately", "Ignore it until year end"], "answer": 0, "explain": "Credit can generally be claimed only if it appears in GSTR-2B (Section 16(2)(aa)). Reconcile, chase suppliers to file, and hold or reverse the unmatched credit as required." },
+    { "id": "l6-mc-07", "type": "numeric", "q": "Flux review: rent expense was ₹{A} every month, but this month it is ₹0 because the invoice was not received. How much should be accrued?", "vars": { "A": [50000, 500000, 10000] }, "answer": "A", "explain": "Accrue the normal monthly rent ₹{A}: Rent Dr / To Accrued Expenses." },
+    { "id": "l6-mc-08", "type": "mcq", "q": "The AR sub-ledger total is ₹52.4 lakh but the Debtors control account in the GL is ₹53.1 lakh. This is found by…", "options": ["Sub-ledger to GL reconciliation", "Bank reconciliation", "Flux analysis of revenue", "Physical verification"], "answer": 0, "explain": "Comparing the sub-ledger with the GL control account reveals manual GL entries or posting failures (₹70,000 difference here)." },
+    { "id": "l6-mc-09", "type": "mcq", "q": "Which control best reduces the risk of fraudulent manual journal entries at month end?", "options": ["Maker-checker review and approval of manual journals with support", "Posting all journals on the last day", "Allowing any user to post journals", "Deleting rejected journals"], "answer": 0, "explain": "Segregation of duties and documented review over manual journals is a key ICFR control (and a focus of SA 240 testing)." }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "l2-purchases-sales",
+  "level": 2,
+  "order": 1,
+  "title": "Purchases, sales and returns",
+  "summary": "Goods bought for resale → Purchases; goods sold → Sales; returns go to separate contra accounts.",
+  "cheats": [
+    "Cash purchase: Purchases A/c Dr / To Cash A/c",
+    "Credit purchase: Purchases A/c Dr / To Creditor (supplier) A/c",
+    "Cash sale: Cash A/c Dr / To Sales A/c",
+    "Credit sale: Debtor (customer) A/c Dr / To Sales A/c",
+    "Purchase return: Creditor A/c Dr / To Purchase Returns A/c",
+    "Sales return: Sales Returns A/c Dr / To Debtor A/c",
+    "Goods as free samples: Advertisement A/c Dr / To Purchases A/c (at cost)",
+    "Goods given as charity: Charity A/c Dr / To Purchases A/c (at cost)"
+  ],
+  "concepts": [
+    {
+      "id": "c-purchase-sale",
+      "title": "Recording purchases and sales",
+      "simple": "Goods you buy to resell are recorded in Purchases. Goods you sell are recorded in Sales. If you buy or sell on credit, the supplier or customer is named in the entry instead of Cash.",
+      "hinglish": "Maal kharida bechne ke liye → Purchases; maal becha → Sales; udhaar ho to party ka naam aayega.",
+      "technical": "Under the periodic inventory system, goods acquired for resale are debited to the Purchases account (a nominal/expense account) and goods sold are credited to the Sales account (revenue) at the transaction value. Credit transactions create a trade receivable or trade payable in the personal account of the counterparty. Purchases of assets for use (furniture, machinery) are capitalised in asset accounts, not Purchases.",
+      "example": "Gupta Stores, Jaipur buys 200 shirts at ₹400 each on credit from Malhotra Fabrics (₹80,000) and sells 150 of them for cash at ₹700 each (₹1,05,000).",
+      "entry": {
+        "lines": ["dr purchases 80000", "cr creditors 80000"],
+        "narration": "Being 200 shirts purchased on credit from Malhotra Fabrics @ ₹400 each."
+      },
+      "why": "Purchases flow into cost of goods sold (purchases of stock-in-trade under Schedule III) and Sales into revenue from operations in the P&L. Debtors and creditors appear as trade receivables and trade payables on the balance sheet.",
+      "interview": [
+        {
+          "q": "What is the difference between Purchases A/c and the Inventory A/c?",
+          "point": "Purchases records goods bought during the period (periodic system); Inventory records the stock on hand.",
+          "explanation": "In a periodic system, all purchases are debited to Purchases and inventory is counted at period end; cost of goods sold = opening stock + purchases − closing stock. In a perpetual system (most ERPs), purchases are debited directly to Inventory and each sale also records Cost of Goods Sold Dr / To Inventory.",
+          "example": "Opening stock ₹50,000, purchases ₹3,00,000, closing stock ₹70,000 → COGS ₹2,80,000.",
+          "conclusion": "So both systems give the same COGS by year end; the perpetual system just tracks it continuously.",
+          "cross": [
+            { "q": "Is GST paid on purchases part of Purchases?", "a": "Only if the input tax credit cannot be claimed. Eligible GST goes to Input CGST/SGST/IGST (an asset), not to Purchases." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-returns",
+      "title": "Purchase returns and sales returns",
+      "simple": "When you send goods back to a supplier, you owe them less. When a customer sends goods back to you, they owe you less. Returns are kept in their own accounts so you can see how much went back.",
+      "hinglish": "Maal wapas bheja → Returns outward; customer ne wapas kiya → Returns inward.",
+      "technical": "Purchase returns (returns outward) reduce the liability to the supplier and are credited to a Purchase Returns account, which is deducted from purchases. Sales returns (returns inward) reduce the receivable and are debited to a Sales Returns account, deducted from sales. A debit note is issued for purchase returns and a credit note for sales returns.",
+      "example": "Reddy Agencies returned goods worth ₹6,000 sold to them on credit because of damage. A credit note for ₹6,000 is issued.",
+      "entry": {
+        "lines": ["dr sales_returns 6000", "cr debtors 6000"],
+        "narration": "Being goods returned by Reddy Agencies; credit note issued."
+      },
+      "why": "Net sales (sales − returns) is the revenue figure in the P&L; a high return rate is an early warning on quality, and auditors test returns after year end for cut-off.",
+      "interview": [
+        {
+          "q": "Why not debit Sales directly when goods are returned?",
+          "point": "Keeping a separate Sales Returns account preserves information.",
+          "explanation": "Debiting Sales directly gives the same net figure but hides how much was returned. Management and auditors track returns separately to spot quality problems and revenue manipulation.",
+          "example": "Sales ₹10,00,000 and returns ₹1,50,000 (15%) tells a very different story from net sales of ₹8,50,000 alone.",
+          "conclusion": "So the contra account improves analysis without changing net revenue.",
+          "cross": [
+            { "q": "Which document supports a sales return?", "a": "A credit note issued to the customer (under GST, a credit note also reduces output tax)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l2-ps-01", "type": "entry", "q": "Purchased goods on credit from {supplier} for ₹{A}.", "vars": { "A": [10000, 200000, 1000] }, "lines": ["dr purchases A", "cr creditors A"], "narration": "Being goods purchased on credit from {supplier}.", "explain": "Purchases (expense) ↑ → debit. {supplier} becomes a creditor (liability ↑) → credit." },
+    { "id": "l2-ps-02", "type": "entry", "q": "Sold goods to {customer} for ₹{A}; received ₹{B} in cash and the balance is due.", "vars": { "A": [40000, 150000, 1000], "B": [10000, 30000, 1000] }, "lines": ["dr cash B", "dr debtors A-B", "cr sales A"], "narration": "Being goods sold to {customer}, part payment received in cash.", "explain": "Total sale ₹{A} is credited to Sales. Cash received ₹{B} is debited to Cash and the unpaid ₹{=A-B} to the debtor." },
+    { "id": "l2-ps-03", "type": "entry", "q": "Returned goods worth ₹{A} to {supplier} (bought on credit earlier).", "vars": { "A": [1000, 20000, 500] }, "lines": ["dr creditors A", "cr purchase_returns A"], "narration": "Being goods returned to {supplier}; debit note issued.", "explain": "We owe {supplier} less → debit the creditor. Purchase returns ↑ → credit (it reduces purchases)." },
+    { "id": "l2-ps-04", "type": "entry", "q": "{customer} returned goods worth ₹{A} that were sold to them on credit.", "vars": { "A": [1000, 20000, 500] }, "lines": ["dr sales_returns A", "cr debtors A"], "narration": "Being goods returned by {customer}; credit note issued.", "explain": "Sales returns ↑ → debit (it reduces sales). {customer} owes less → credit the debtor." },
+    { "id": "l2-ps-05", "type": "entry", "q": "Goods costing ₹{A} were distributed as free samples to promote a new product.", "vars": { "A": [2000, 25000, 500] }, "lines": ["dr advertisement A", "cr purchases A"], "narration": "Being goods distributed as free samples.", "explain": "Free samples are a promotion cost → debit Advertisement. The goods leave at cost → credit Purchases (not Sales, because nothing was sold)." },
+    { "id": "l2-ps-06", "type": "entry", "q": "Goods costing ₹{A} were donated to a flood relief camp.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr charity A", "cr purchases A"], "narration": "Being goods given as charity.", "explain": "Charity is an expense → debit Charity and Donation. Goods go out at cost → credit Purchases." },
+    { "id": "l2-ps-07", "type": "entry", "q": "Bought goods for ₹{A}; paid ₹{B} in cash immediately and the rest is owed to {supplier}.", "vars": { "A": [50000, 200000, 5000], "B": [10000, 40000, 1000] }, "lines": ["dr purchases A", "cr cash B", "cr creditors A-B"], "narration": "Being goods purchased from {supplier}, part paid in cash.", "explain": "Purchases ₹{A} → debit. Credit Cash for ₹{B} paid and {supplier} for the unpaid ₹{=A-B}." },
+    { "id": "l2-ps-08", "type": "entry", "q": "Paid carriage (freight) of ₹{A} in cash on goods purchased.", "vars": { "A": [500, 8000, 100] }, "lines": ["dr carriage_inward A", "cr cash A"], "narration": "Being freight paid on purchases.", "explain": "Carriage on purchases is a direct expense (part of the cost of goods) → debit Carriage Inward. Freight on sales would be Carriage Outward, a selling expense." },
+    { "id": "l2-ps-09", "type": "mcq", "q": "A furniture dealer buys 10 tables for resale. Which account is debited?", "options": ["Purchases A/c", "Furniture and Fixtures A/c", "Inventory / Stock A/c only at year end", "Capital A/c"], "answer": 0, "explain": "For a furniture dealer, tables are stock-in-trade, so they go to Purchases. Furniture A/c is only for furniture the business uses itself." },
+    { "id": "l2-ps-10", "type": "impact", "q": "Sold goods on credit to {customer} for ₹{A}. Show the effect (ignore cost of goods sold).", "vars": { "A": [10000, 100000, 1000] }, "lines": ["dr debtors A", "cr sales A"], "explain": "Debtors (asset) ↑ and Sales (income) ↑." },
+    { "id": "l2-ps-11", "type": "entry", "q": "Goods costing ₹{A} were destroyed by fire. The insurance company admitted a claim of ₹{B}.", "vars": { "A": [50000, 100000, 5000], "B": [20000, 45000, 1000] }, "lines": ["dr insurance_claim B", "dr loss_by_fire A-B", "cr purchases A"], "narration": "Being goods destroyed by fire; claim of ₹{B} admitted by the insurer.", "explain": "Goods out at cost → credit Purchases ₹{A}. The insurer now owes ₹{B} (asset) and the uncovered ₹{=A-B} is a loss." },
+    { "id": "l2-ps-12", "type": "error", "q": "Goods sold for cash ₹{A} were recorded as shown. Write the correct entry.", "vars": { "A": [5000, 60000, 1000] }, "wrong": ["dr cash A", "cr purchases A"], "lines": ["dr cash A", "cr sales A"], "narration": "Being goods sold for cash.", "explain": "A sale must be credited to Sales, not Purchases. Crediting Purchases understates both purchases and sales; gross profit is the same but turnover is wrong." },
+    { "id": "l2-ps-13", "type": "mcq", "q": "Which document is issued to a customer when they return goods?", "options": ["Credit note", "Debit note", "Delivery challan", "Purchase order"], "answer": 0, "explain": "A credit note tells the customer their account has been credited (reduced). A debit note is issued to a supplier for purchase returns." }
+  ]
+}

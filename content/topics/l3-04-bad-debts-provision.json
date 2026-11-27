@@ -1,0 +1,58 @@
+{
+  "id": "l3-bad-debts",
+  "level": 3,
+  "order": 4,
+  "title": "Bad debts and provision for doubtful debts",
+  "summary": "Write off what is lost (Bad Debts Dr / To Debtor). Provide for what may be lost (Bad Debts or P&L Dr / To Provision for Doubtful Debts). Recoveries are income.",
+  "cheats": [
+    "Bad debt written off: Bad Debts A/c Dr / To Debtor A/c",
+    "Debtor insolvent, part paid: Bank Dr + Bad Debts Dr / To Debtor",
+    "Bad debt recovered later: Bank A/c Dr / To Bad Debts Recovered A/c",
+    "Create / increase provision: Bad Debts (or P&L) A/c Dr / To Provision for Doubtful Debts A/c",
+    "Reduce provision: Provision for Doubtful Debts A/c Dr / To P&L (or Provision Written Back)",
+    "New provision is calculated on debtors AFTER writing off further bad debts"
+  ],
+  "concepts": [
+    {
+      "id": "c-bad-debts",
+      "title": "Bad debts vs provision for doubtful debts",
+      "simple": "A bad debt is money a customer will definitely never pay — you remove it from debtors. A provision is your estimate of money that may not be paid — you keep the debtor but reduce its value with a provision. Both are charged to profit.",
+      "hinglish": "Pakka doob gaya → bad debt likh do; shayad doobe → provision banao.",
+      "technical": "A bad debt is a receivable confirmed as irrecoverable; it is written off by debiting Bad Debts (an expense) and crediting the debtor. A provision for doubtful debts (allowance) recognises the estimated loss on receivables still outstanding, following prudence (AS) or the expected credit loss model (Ind AS 109, often via a provision matrix for trade receivables). The provision is a contra-asset deducted from trade receivables; only the change in the required provision is charged or credited to profit each year. Bad debts recovered after write-off are income.",
+      "example": "Banerjee Distributors has debtors of ₹5,00,000. ₹20,000 is irrecoverable from a customer who closed shop. A provision of 5% is needed on the remaining debtors: 5% × ₹4,80,000 = ₹24,000 (no existing provision).",
+      "entry": {
+        "lines": ["dr bad_debts 44000", "cr debtors 20000", "cr provision_doubtful 24000"],
+        "narration": "Being bad debts of ₹20,000 written off and a 5% provision for doubtful debts created on the balance."
+      },
+      "why": "Both reduce profit. On the balance sheet, trade receivables are shown net of the provision (allowance for expected credit loss), so assets are not overstated.",
+      "usgaap": "US GAAP uses the CECL model (ASC 326) — lifetime expected losses from day one for receivables, similar in spirit to Ind AS 109's simplified approach.",
+      "interview": [
+        {
+          "q": "How does Ind AS 109 change the provision for doubtful debts?",
+          "point": "It moves from an incurred-loss or percentage estimate to an expected credit loss (ECL) model.",
+          "explanation": "For trade receivables without a significant financing component, Ind AS 109 requires the simplified approach: lifetime ECL from initial recognition, usually through a provision matrix based on historical default rates by ageing bucket, adjusted for forward-looking information.",
+          "example": "Ageing: 0–30 days ₹10 lakh at 1%, 31–90 days ₹4 lakh at 5%, over 90 days ₹1 lakh at 40% → ECL = 10,000 + 20,000 + 40,000 = ₹70,000.",
+          "conclusion": "So the allowance is forward-looking and evidence-based rather than a flat percentage.",
+          "cross": [
+            { "q": "Is the provision a liability?", "a": "No. It is a contra-asset that reduces trade receivables; it is not an amount owed to anyone." },
+            { "q": "What if the required provision falls?", "a": "The excess is written back: Provision Dr / To P&L (or Provision Written Back). Under Ind AS it is a reversal of impairment loss." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l3-bd-01", "type": "entry", "q": "₹{A} due from {customer} is irrecoverable and is written off.", "vars": { "A": [2000, 50000, 500] }, "lines": ["dr bad_debts A", "cr debtors A"], "narration": "Being amount due from {customer} written off as bad debt.", "explain": "Bad Debts (expense) Dr; the debtor is removed (Cr)." },
+    { "id": "l3-bd-02", "type": "entry", "q": "{customer}, who owed ₹{A}, became insolvent. Their estate paid {P} paise in the rupee by bank; the balance is written off.", "vars": { "A": [10000, 100000, 1000], "P": { "pick": [25, 40, 50, 60] } }, "lines": ["dr bank A*P/100", "dr bad_debts A*(100-P)/100", "cr debtors A"], "narration": "Being {P} paise in the rupee received from the estate of {customer}; balance written off.", "explain": "Received ₹{=A*P/100} ({P}%). The unrecovered ₹{=A*(100-P)/100} is a bad debt. The full ₹{A} is cleared from debtors." },
+    { "id": "l3-bd-03", "type": "entry", "q": "A debt of ₹{A} written off two years ago was unexpectedly recovered in cash.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr cash A", "cr bad_debts_recovered A"], "narration": "Being bad debt written off earlier now recovered.", "explain": "The debtor account was closed when written off, so the recovery is income — credit Bad Debts Recovered, not the debtor." },
+    { "id": "l3-bd-04", "type": "entry", "q": "Debtors stand at ₹{D}. Create a provision for doubtful debts of {r}% (no existing provision).", "vars": { "D": [100000, 1000000, 20000], "r": { "pick": [2, 5, 10] } }, "lines": ["dr bad_debts D*r/100", "cr provision_doubtful D*r/100"], "alts": [["dr pnl D*r/100", "cr provision_doubtful D*r/100"]], "narration": "Being provision for doubtful debts created @ {r}% on debtors.", "explain": "Provision = {r}% × ₹{D} = ₹{=D*r/100}. Debit the P&L charge (Bad Debts/impairment, or P&L A/c directly) and credit the provision (contra-asset)." },
+    { "id": "l3-bd-05", "type": "entry", "q": "Debtors are ₹{D} after writing off bad debts. The existing provision is ₹{E}. The required provision is {r}% of debtors. Pass the adjusting entry.", "vars": { "D": [200000, 1000000, 20000], "r": { "pick": [5, 10] }, "Y": [1000, 6000, 500], "E": "D*r/100-Y" }, "lines": ["dr bad_debts D*r/100-E", "cr provision_doubtful D*r/100-E"], "alts": [["dr pnl D*r/100-E", "cr provision_doubtful D*r/100-E"]], "narration": "Being provision for doubtful debts increased to {r}% of debtors.", "explain": "Required ₹{=D*r/100} − existing ₹{E} = ₹{=D*r/100-E} increase. Only the increase is charged." },
+    { "id": "l3-bd-06", "type": "entry", "q": "The existing provision for doubtful debts is ₹{E}. The required provision at year end is only ₹{N}. Pass the entry.", "vars": { "N": [5000, 30000, 1000], "X": [1000, 8000, 500], "E": "N+X" }, "lines": ["dr provision_doubtful E-N", "cr pnl E-N"], "alts": [["dr provision_doubtful E-N", "cr provision_written_back E-N"], ["dr provision_doubtful E-N", "cr bad_debts E-N"]], "narration": "Being excess provision for doubtful debts written back.", "explain": "Excess = ₹{E} − ₹{N} = ₹{=E-N}. The provision is reduced (Dr) and the excess is credited to profit." },
+    { "id": "l3-bd-07", "type": "numeric", "q": "Debtors before adjustments ₹{D}. Further bad debts ₹{B}. A {r}% provision is required. What is the new provision?", "vars": { "D": [200000, 800000, 10000], "B": [2000, 10000, 1000], "r": { "pick": [5, 10] } }, "answer": "(D-B)*r/100", "explain": "Provision is on debtors after the further bad debts: (₹{D} − ₹{B}) × {r}% = ₹{=(D-B)*r/100}." },
+    { "id": "l3-bd-08", "type": "mcq", "q": "In the balance sheet, the provision for doubtful debts is…", "options": ["Deducted from trade receivables", "Shown as a current liability", "Shown under reserves", "Added to trade receivables"], "answer": 0, "explain": "It is a contra-asset (allowance for expected credit loss) that reduces receivables to their expected recoverable amount." },
+    { "id": "l3-bd-09", "type": "mcq", "q": "Which concept is the main basis for creating a provision for doubtful debts under traditional accounting?", "options": ["Prudence (conservatism)", "Money measurement", "Business entity", "Going concern"], "answer": 0, "explain": "Prudence requires expected losses to be provided for. Under Ind AS 109 the basis is the expected credit loss model." },
+    { "id": "l3-bd-10", "type": "impact", "q": "A debt of ₹{A} is written off as bad. Show the effect.", "vars": { "A": [2000, 40000, 500] }, "lines": ["dr bad_debts A", "cr debtors A"], "explain": "Expense ↑ and asset (debtors) ↓." },
+    { "id": "l3-bd-11", "type": "numeric", "q": "Ageing of receivables: 0–30 days ₹{A} at 1%, 31–90 days ₹{B} at 5%, over 90 days ₹{C} at 40%. What is the expected credit loss allowance?", "vars": { "A": [500000, 2000000, 100000], "B": [100000, 500000, 50000], "C": [20000, 100000, 10000] }, "answer": "A*0.01+B*0.05+C*0.4", "explain": "₹{=A*0.01} + ₹{=B*0.05} + ₹{=C*0.4} = ₹{=A*0.01+B*0.05+C*0.4}." },
+    { "id": "l3-bd-12", "type": "error", "q": "A bad debt of ₹{A} recovered (written off last year) was recorded as shown. Write the correct entry.", "vars": { "A": [2000, 20000, 500] }, "wrong": ["dr bank A", "cr debtors A"], "lines": ["dr bank A", "cr bad_debts_recovered A"], "narration": "Being bad debt previously written off now recovered.", "explain": "The debtor's account was already closed. Crediting it would create a false credit balance; the recovery is income." }
+  ]
+}

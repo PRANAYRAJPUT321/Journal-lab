@@ -1,0 +1,55 @@
+{
+  "id": "l5-revenue",
+  "level": 5,
+  "order": 4,
+  "title": "Revenue recognition: 5 steps and deferred revenue (Ind AS 115)",
+  "summary": "Identify the contract → identify performance obligations → determine the price → allocate the price → recognise revenue when (or as) each obligation is satisfied.",
+  "cheats": [
+    "Step 1: Identify the contract",
+    "Step 2: Identify performance obligations (distinct goods/services)",
+    "Step 3: Determine transaction price (incl. variable consideration, excl. GST)",
+    "Step 4: Allocate price to obligations by relative standalone selling price",
+    "Step 5: Recognise revenue at a point in time or over time as control transfers",
+    "Advance received: Bank Dr / To Contract Liability; earned: Contract Liability Dr / To Revenue",
+    "Bundle: Bank Dr / To Sales (goods share) + To Contract Liability (service share)"
+  ],
+  "concepts": [
+    {
+      "id": "c-ind-as-115",
+      "title": "The five-step model",
+      "simple": "Revenue is recorded when you deliver what you promised, not when cash arrives. If one price covers several things — a phone and a year of service — you split the price and record each part when it is delivered.",
+      "hinglish": "Jo vaada kiya woh pura kiya tabhi revenue; ek price mein do cheezein ho to price baanto.",
+      "technical": "Ind AS 115 (converged with IFRS 15; ASC 606 in US GAAP) applies a five-step model. A performance obligation is a promise to transfer a distinct good or service. The transaction price, including estimates of variable consideration constrained to the amount highly probable not to reverse, is allocated to obligations on the basis of relative standalone selling prices. Revenue is recognised over time if the customer simultaneously receives and consumes the benefits, the entity's performance creates an asset the customer controls, or it creates an asset with no alternative use and an enforceable right to payment; otherwise at the point in time when control transfers. Consideration received before performance is a contract liability; an unconditional right to consideration is a receivable.",
+      "example": "Lotus Technologies Ltd sells a laptop with a 12-month support plan for ₹90,000. Standalone prices: laptop ₹80,000, support ₹20,000 (total ₹1,00,000). Allocate: laptop ₹72,000 (now), support ₹18,000 (₹1,500 per month).",
+      "entry": {
+        "lines": ["dr bank 90000", "cr sales 72000", "cr contract_liability 18000"],
+        "narration": "Being bundle sold; revenue for laptop recognised; support deferred as contract liability (Ind AS 115)."
+      },
+      "why": "Revenue is the top line, so timing errors are high risk. Contract liabilities and contract assets appear separately on the balance sheet, and auditors treat revenue recognition as a presumed fraud risk (SA 240).",
+      "usgaap": "ASC 606 is substantially the same five-step model; minor differences include practical expedients (e.g. shipping and handling election) and some collectability thresholds.",
+      "interview": [
+        {
+          "q": "Walk me through the five steps of Ind AS 115 with an example.",
+          "point": "Contract, performance obligations, transaction price, allocation, recognition.",
+          "explanation": "Each step answers one question: is there an enforceable contract; what distinct promises are in it; how much will we get; how is that split across promises; and when does control of each pass to the customer.",
+          "example": "Gym membership ₹12,000 for a year paid upfront: one obligation (access over time), price ₹12,000, recognised ₹1,000 per month; on day one the full amount is a contract liability.",
+          "conclusion": "So revenue tracks performance, not billing or cash.",
+          "cross": [
+            { "q": "What is variable consideration?", "a": "Amounts that can change — discounts, rebates, refunds, penalties, performance bonuses. Estimate using expected value or most likely amount, limited by the constraint." },
+            { "q": "Principal or agent — why does it matter?", "a": "A principal controls the good before transfer and reports gross revenue; an agent arranges for another party to provide it and reports only the commission (net)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-rv-01", "type": "entry", "q": "On 1 {month}, a SaaS company receives ₹{A} by bank for a 12-month subscription starting that day. Record the receipt.", "vars": { "A": [12000, 240000, 12000] }, "lines": ["dr bank A", "cr contract_liability A"], "narration": "Being annual subscription received in advance.", "explain": "No service has been provided yet, so the whole ₹{A} is a contract liability (deferred revenue)." },
+    { "id": "l5-rv-02", "type": "entry", "q": "One month of the ₹{A} annual subscription received in advance has now been delivered. Recognise the revenue.", "vars": { "A": [12000, 240000, 12000] }, "lines": ["dr contract_liability A/12", "cr service_income A/12"], "narration": "Being one month's subscription revenue recognised.", "explain": "Revenue is earned over time: ₹{A} ÷ 12 = ₹{=A/12} moves from the contract liability to revenue." },
+    { "id": "l5-rv-03", "type": "entry", "q": "A phone (standalone price ₹{P}) and a 12-month service plan (standalone price ₹{S}) are sold together for ₹{T}, received by bank. Record the sale on day one.", "vars": { "P": [20000, 60000, 1000], "S": [5000, 20000, 1000], "T": "(P+S)*0.9" }, "lines": ["dr bank T", "cr sales P*0.9", "cr contract_liability S*0.9"], "narration": "Being bundle sold; price allocated on relative standalone selling prices.", "explain": "The bundle is priced at 90% of total standalone prices (₹{=P+S}), so each part gets 90%: phone ₹{=P*0.9} now; service ₹{=S*0.9} deferred and recognised monthly." },
+    { "id": "l5-rv-04", "type": "mcq", "q": "What is step 2 of the Ind AS 115 model?", "options": ["Identify the performance obligations", "Determine the transaction price", "Allocate the transaction price", "Recognise revenue"], "answer": 0, "explain": "Contract → performance obligations → transaction price → allocation → recognition." },
+    { "id": "l5-rv-05", "type": "mcq", "q": "An online marketplace sells a seller's products and earns 15% commission; it never controls the goods. It reports revenue of…", "options": ["Only the commission (agent — net)", "The full sale price (principal — gross)", "Nothing until the seller is paid", "The sale price less GST"], "answer": 0, "explain": "Without control of the goods before transfer, the platform is an agent and reports only its commission." },
+    { "id": "l5-rv-06", "type": "numeric", "q": "Goods are sold for ₹{A} with a volume rebate. The company expects (highly probable) a rebate of {r}%. What transaction price is recognised as revenue?", "vars": { "A": [100000, 1000000, 10000], "r": { "pick": [2, 3, 5] } }, "answer": "A*(100-r)/100", "explain": "Expected rebates are variable consideration and reduce revenue: ₹{A} × (100 − {r})% = ₹{=A*(100-r)/100}. The expected rebate is a refund liability." },
+    { "id": "l5-rv-07", "type": "mcq", "q": "A builder constructs a specialised plant on the customer's land; the customer controls the work in progress. Revenue is recognised…", "options": ["Over time, as construction progresses", "Only on completion", "When cash is received", "When the contract is signed"], "answer": 0, "explain": "The customer controls the asset as it is created, so the obligation is satisfied over time (e.g. measured by cost-to-cost progress)." },
+    { "id": "l5-rv-08", "type": "mcq", "q": "A standard 1-year warranty that only assures the product works as specified is accounted for as…", "options": ["A cost provision under Ind AS 37 (assurance-type)", "A separate performance obligation with deferred revenue", "Revenue when claimed", "A contingent liability only"], "answer": 0, "explain": "Assurance-type warranties are provisions under Ind AS 37. Extended or service-type warranties are separate performance obligations." }
+  ]
+}

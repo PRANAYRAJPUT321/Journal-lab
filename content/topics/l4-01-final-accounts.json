@@ -1,0 +1,75 @@
+{
+  "id": "l4-final-accounts",
+  "level": 4,
+  "order": 1,
+  "title": "Final accounts from a trial balance with adjustments",
+  "summary": "Trading account → gross profit; P&L → net profit; balance sheet → position. Every adjustment outside the trial balance has two effects.",
+  "cheats": [
+    "Gross profit = Net sales − (Opening stock + Net purchases + Direct expenses − Closing stock)",
+    "Net profit = Gross profit + Other income − Indirect expenses (after adjustments)",
+    "Item INSIDE the trial balance → appears once. Adjustment OUTSIDE → appears twice",
+    "Closing stock (adjustment): Trading Cr + Balance sheet asset",
+    "Outstanding expense: add to expense in P&L + current liability",
+    "Prepaid expense: deduct from expense in P&L + current asset",
+    "Depreciation: P&L debit + deduct from the asset",
+    "New provision for doubtful debts: P&L (new + bad debts − old) + deduct from debtors",
+    "Closing capital = Opening capital + Net profit − Drawings"
+  ],
+  "concepts": [
+    {
+      "id": "c-final-accounts",
+      "title": "Two effects of every adjustment",
+      "simple": "The trial balance has the raw year-end balances. Adjustments are things that happened but are not yet in the books — like unpaid salary or depreciation. Each adjustment changes the profit and the balance sheet at the same time, so it is written in two places.",
+      "hinglish": "Trial balance ke andar wali cheez ek baar, bahar wali adjustment do jagah — P&L aur Balance sheet.",
+      "technical": "Final accounts of a sole proprietor comprise the Trading account (gross profit), the Profit and Loss account (net profit) and the Balance Sheet. Items given in the trial balance are posted once, according to their nature. Adjustments given outside the trial balance are first journalised (adjusting entries) and so affect two accounts: usually one nominal (P&L) and one real or personal (balance sheet), keeping the balance sheet in agreement.",
+      "example": "Kulkarni Retail's trial balance shows salaries ₹2,40,000. Adjustment: March salary ₹20,000 outstanding. P&L shows salaries ₹2,60,000 and the balance sheet shows outstanding salaries ₹20,000 under current liabilities.",
+      "entry": {
+        "lines": ["dr salary 20000", "cr outstanding_expenses 20000"],
+        "narration": "Being salary for March outstanding — adjustment while preparing final accounts."
+      },
+      "why": "This is the most common university exam question and the core of every month-end close: the adjusted trial balance becomes the P&L and the balance sheet.",
+      "interview": [
+        {
+          "q": "How do you prepare final accounts from a trial balance with adjustments?",
+          "point": "Pass the adjusting entries, then classify each balance into the trading account, P&L or balance sheet.",
+          "explanation": "Direct items go to the trading account to get gross profit; indirect items go to the P&L for net profit; assets, liabilities and capital go to the balance sheet. Each adjustment is entered twice so the balance sheet still agrees.",
+          "example": "Depreciation of ₹50,000 on machinery: debit in the P&L, and machinery shown at cost less ₹50,000 in the balance sheet.",
+          "conclusion": "So the trial balance plus adjustments gives a complete, matched set of statements.",
+          "cross": [
+            { "q": "Why does closing stock not appear in the trial balance usually?", "a": "It is counted after the books are closed; when it is given inside the trial balance, purchases have already been adjusted, so it goes only to the balance sheet." },
+            { "q": "What if the balance sheet does not tally?", "a": "Check that every adjustment was taken twice, closing capital was computed correctly, and contra items (provisions, depreciation) were deducted rather than added." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l4-fa-01", "type": "numeric", "q": "Sales ₹{S}, sales returns ₹{SR}, opening stock ₹{O}, purchases ₹{P}, wages ₹{W}, closing stock ₹{K}. What is the gross profit?", "vars": { "S": [800000, 1500000, 10000], "SR": [5000, 30000, 1000], "O": [50000, 150000, 5000], "P": [400000, 600000, 10000], "W": [20000, 60000, 5000], "K": [60000, 180000, 5000] }, "answer": "(S-SR)-(O+P+W-K)", "explain": "Net sales ₹{=S-SR}. Cost of goods sold = ₹{O} + ₹{P} + ₹{W} − ₹{K} = ₹{=O+P+W-K}. Gross profit = ₹{=(S-SR)-(O+P+W-K)}." },
+    { "id": "l4-fa-02", "type": "numeric", "q": "Gross profit ₹{G}. Salaries in the trial balance ₹{SA}; salaries outstanding ₹{SO}. Insurance ₹{I} of which ₹{IP} is prepaid. Depreciation ₹{D}. Commission received ₹{CR}. What is the net profit?", "vars": { "G": [400000, 800000, 10000], "SA": [120000, 200000, 10000], "SO": [5000, 20000, 1000], "I": [12000, 36000, 1200], "IP": [1000, 6000, 500], "D": [20000, 60000, 5000], "CR": [5000, 30000, 1000] }, "answer": "G+CR-(SA+SO)-(I-IP)-D", "explain": "Net profit = ₹{G} + ₹{CR} − salaries (₹{SA} + ₹{SO}) − insurance (₹{I} − ₹{IP}) − depreciation ₹{D} = ₹{=G+CR-(SA+SO)-(I-IP)-D}." },
+    { "id": "l4-fa-03", "type": "numeric", "q": "Opening capital ₹{C}, net profit ₹{N}, drawings ₹{D}, interest on drawings ₹{ID} charged. Additional capital introduced ₹{A}. What is closing capital?", "vars": { "C": [500000, 1000000, 10000], "N": [100000, 300000, 5000], "D": [30000, 80000, 2000], "ID": [500, 3000, 100], "A": [0, 100000, 10000] }, "answer": "C+A+N-D-ID", "explain": "Closing capital = ₹{C} + ₹{A} + ₹{N} − ₹{D} − ₹{ID} = ₹{=C+A+N-D-ID}. (Interest on drawings is income in the P&L and a deduction from capital; here net profit already includes it.)" },
+    { "id": "l4-fa-04", "type": "mcq", "q": "Adjustment: 'Salaries outstanding ₹15,000'. Where does it appear in the final accounts?", "options": ["Added to salaries in the P&L and shown as a current liability", "Only in the P&L", "Deducted from salaries and shown as a current asset", "Only in the balance sheet"], "answer": 0, "explain": "An adjustment outside the trial balance has two effects: expense ↑ in the P&L and a liability in the balance sheet." },
+    { "id": "l4-fa-05", "type": "mcq", "q": "Closing stock is given in the trial balance (not as an adjustment). It appears…", "options": ["Only in the balance sheet", "In the trading account and the balance sheet", "Only in the trading account", "In the P&L account"], "answer": 0, "explain": "Inside the trial balance means purchases are already adjusted for it, so it appears once — as an asset." },
+    { "id": "l4-fa-06", "type": "numeric", "q": "Debtors in the trial balance ₹{D}; existing provision for doubtful debts ₹{OP}; bad debts in the trial balance ₹{B}. Adjustments: further bad debts ₹{FB} and a new provision of 5% on debtors. What total amount is charged to the P&L for bad debts and the provision?", "vars": { "D": [200000, 600000, 20000], "OP": [5000, 15000, 1000], "B": [2000, 10000, 1000], "FB": [2000, 8000, 1000] }, "answer": "B+FB+(D-FB)*0.05-OP", "explain": "Charge = bad debts ₹{B} + further bad debts ₹{FB} + new provision 5% × (₹{D} − ₹{FB}) = ₹{=(D-FB)*0.05} − old provision ₹{OP} = ₹{=B+FB+(D-FB)*0.05-OP}." },
+    { "id": "l4-fa-07", "type": "numeric", "q": "Debtors ₹{D}, further bad debts ₹{FB}, provision 5% on the remaining debtors. At what amount are debtors shown in the balance sheet (net)?", "vars": { "D": [200000, 600000, 20000], "FB": [2000, 8000, 1000] }, "answer": "(D-FB)*0.95", "explain": "(₹{D} − ₹{FB}) − 5% provision = ₹{=(D-FB)*0.95}." },
+    { "id": "l4-fa-08", "type": "mcq", "q": "Carriage outward is shown in…", "options": ["The profit and loss account (selling expense)", "The trading account (direct expense)", "The balance sheet", "Deducted from sales"], "answer": 0, "explain": "Freight on sales is a selling and distribution expense, so it goes to the P&L. Carriage inward is a direct expense in the trading account." },
+    { "id": "l4-fa-09", "type": "case", "title": "Case chain: {owner}'s consultancy — first month", "q": "{owner} starts a consultancy in {month}. Journalise each transaction, then read your ledger and trial balance.", "vars": { "A": [300000, 600000, 50000], "F": [40000, 90000, 5000], "S1": [60000, 120000, 5000], "S2": [40000, 80000, 5000], "D": [10000, 35000, 5000], "R": [15000, 30000, 1000], "W": [30000, 50000, 5000], "X": [5000, 15000, 1000] }, "steps": [
+      { "q": "{owner} deposits ₹{A} of personal savings into the business bank account as capital.", "lines": ["dr bank A", "cr capital A"] },
+      { "q": "Bought office furniture for ₹{F}, paid by bank.", "lines": ["dr furniture F", "cr bank F"] },
+      { "q": "Received consultancy fees of ₹{S1} by bank.", "lines": ["dr bank S1", "cr service_income S1"] },
+      { "q": "Billed {customer} ₹{S2} for consultancy on credit.", "lines": ["dr debtors S2", "cr service_income S2"] },
+      { "q": "Paid office rent ₹{R} by bank.", "lines": ["dr rent R", "cr bank R"] },
+      { "q": "Paid staff salary ₹{W} by bank.", "lines": ["dr salary W", "cr bank W"] },
+      { "q": "{customer} paid ₹{D} by bank towards the bill.", "lines": ["dr bank D", "cr debtors D"] },
+      { "q": "{owner} withdrew ₹{X} from the bank for personal use.", "lines": ["dr drawings X", "cr bank X"] }
+    ], "ask": [{ "kind": "tb" }, { "kind": "profit" }, { "kind": "balance", "account": "bank" }], "explain": "Income = ₹{S1} + ₹{S2} = ₹{=S1+S2}; expenses = ₹{R} + ₹{W} = ₹{=R+W}; net profit ₹{=S1+S2-R-W}. Drawings reduce capital, not profit. Bank = {A} − {F} + {S1} − {R} − {W} + {D} − {X} = ₹{=A-F+S1-R-W+D-X}." },
+    { "id": "l4-fa-10", "type": "case", "title": "Case chain: {owner}'s trading month", "q": "{owner} runs a small trading business. All goods bought this month were sold within the month. Journalise, then read the ledger and trial balance.", "vars": { "A": [200000, 500000, 50000], "P": [100000, 200000, 10000], "M": [20000, 60000, 5000], "S": "P+M", "C": [2000, 6000, 500], "E": [2000, 8000, 500], "PS": [50000, 90000, 5000], "RC": [40000, 90000, 5000] }, "steps": [
+      { "q": "Started business with ₹{A} in the bank.", "lines": ["dr bank A", "cr capital A"] },
+      { "q": "Bought goods on credit from {supplier} for ₹{P}.", "lines": ["dr purchases P", "cr creditors P"] },
+      { "q": "Paid carriage on these purchases ₹{C} by bank.", "lines": ["dr carriage_inward C", "cr bank C"] },
+      { "q": "Sold all the goods on credit to {customer} for ₹{S}.", "lines": ["dr debtors S", "cr sales S"] },
+      { "q": "Paid {supplier} ₹{PS} by bank.", "lines": ["dr creditors PS", "cr bank PS"] },
+      { "q": "Received ₹{RC} from {customer} by bank.", "lines": ["dr bank RC", "cr debtors RC"] },
+      { "q": "Paid the shop's electricity bill ₹{E} by bank.", "lines": ["dr electricity E", "cr bank E"] }
+    ], "ask": [{ "kind": "tb" }, { "kind": "profit" }, { "kind": "balance", "account": "creditors" }], "explain": "With no closing stock: profit = sales ₹{S} − purchases ₹{P} − carriage ₹{C} − electricity ₹{E} = ₹{=S-P-C-E}. Creditors still owed = ₹{P} − ₹{PS} = ₹{=P-PS}." }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "l5-leases",
+  "level": 5,
+  "order": 5,
+  "title": "Leases: right-of-use asset and lease liability (Ind AS 116)",
+  "summary": "A lessee recognises a right-of-use asset and a lease liability (PV of lease payments) for almost every lease, then charges depreciation on the asset and interest on the liability.",
+  "cheats": [
+    "Day 1: Right-of-Use Asset Dr / To Lease Liability (PV of payments)",
+    "Initial direct costs: add to ROU asset",
+    "Payment: Interest Expense Dr (opening liability × rate) + Lease Liability Dr (balance) / To Bank",
+    "Depreciation: Depreciation Dr / To Accumulated Depreciation (ROU) — usually straight line over the lease term",
+    "Exemptions (optional): short-term leases (≤ 12 months) and low-value assets → expense on a straight-line basis",
+    "Effect: EBITDA ↑ (no rent expense); finance cost and depreciation ↑; total expense front-loaded"
+  ],
+  "concepts": [
+    {
+      "id": "c-ind-as-116",
+      "title": "Bringing leases onto the balance sheet",
+      "simple": "Renting an office for five years is like buying the right to use it with borrowed money. So the tenant records an asset (the right to use) and a liability (the rent it must pay), instead of just booking rent each month.",
+      "hinglish": "Lambe rent ko asset (use karne ka haq) aur liability (aage ka rent) dono ki tarah dikhao.",
+      "technical": "Under Ind AS 116, a lessee recognises a lease liability at the present value of lease payments not yet paid, discounted at the interest rate implicit in the lease or, if not readily determinable, the lessee's incremental borrowing rate. The right-of-use (ROU) asset is measured at the liability plus prepaid lease payments, initial direct costs and restoration costs, less incentives. Subsequently, the liability is measured at amortised cost (interest accrues, payments reduce it) and the ROU asset is depreciated (Ind AS 16 principles), typically over the shorter of the lease term and useful life. Recognition exemptions are available for short-term leases and leases of low-value assets.",
+      "example": "Aravalli Motors Ltd leases a showroom for 3 years at ₹2,00,000 per year paid at year end; incremental borrowing rate 10%. PV = 2,00,000 × 2.4869 = ₹4,97,370.",
+      "entry": {
+        "lines": ["dr right_of_use 497370", "cr lease_liability 497370"],
+        "narration": "Being showroom lease recognised at PV of lease payments @ 10% (Ind AS 116)."
+      },
+      "why": "Leases add assets and debt to the balance sheet, raise EBITDA (rent becomes depreciation and interest) and change leverage ratios — key for airlines, retail and telecom analysis.",
+      "usgaap": "Under ASC 842, lessees also recognise ROU assets and lease liabilities, but operating leases show a single straight-line lease cost in the income statement rather than separate depreciation and interest.",
+      "interview": [
+        {
+          "q": "How did Ind AS 116 change the financial statements of a lessee?",
+          "point": "Almost all leases are now on the balance sheet, and rent expense is replaced by depreciation and interest.",
+          "explanation": "The lessee recognises an ROU asset and a lease liability. In the P&L, rent disappears; depreciation (operating) and interest (finance cost) appear. Total expense is higher in early years because interest is higher on a larger liability.",
+          "example": "₹2 lakh annual rent becomes: year 1 interest ₹49,737 + depreciation ₹1,65,790 = ₹2,15,527, more than the ₹2 lakh rent.",
+          "conclusion": "So EBITDA and debt both rise; analysts must adjust ratios when comparing pre- and post-Ind AS 116 numbers.",
+          "cross": [
+            { "q": "Where do lease payments appear in the cash flow statement?", "a": "Principal portion in financing activities; interest per the entity's policy (financing or operating); short-term/low-value lease payments in operating." },
+            { "q": "What discount rate is used?", "a": "The rate implicit in the lease if readily determinable; otherwise the lessee's incremental borrowing rate." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-ls-01", "type": "entry", "q": "A 3-year lease requires ₹{P} at the end of each year. The incremental borrowing rate is 10% (annuity factor 2.4869, so PV = ₹{L}). Record the lease at commencement.", "vars": { "P": [100000, 300000, 10000], "L": "round(P*2.4869)" }, "lines": ["dr right_of_use L", "cr lease_liability L"], "narration": "Being lease recognised at present value of lease payments.", "explain": "ROU asset and lease liability are both recognised at the PV of payments, ₹{L}." },
+    { "id": "l5-ls-02", "type": "entry", "q": "Lease liability at commencement is ₹{L}. The lessee also paid initial direct costs (broker fee) of ₹{I} by bank. Record the commencement.", "vars": { "L": [300000, 900000, 10000], "I": [5000, 30000, 1000] }, "lines": ["dr right_of_use L+I", "cr lease_liability L", "cr bank I"], "narration": "Being lease recognised; initial direct costs added to ROU asset.", "explain": "Initial direct costs are part of the ROU asset: ₹{L} + ₹{I} = ₹{=L+I}." },
+    { "id": "l5-ls-03", "type": "entry", "q": "Opening lease liability ₹{L}, interest rate 10%. The annual payment of ₹{P} is made at year end by bank. Record the payment and interest.", "vars": { "P": [100000, 300000, 10000], "L": "round(P*2.4869)", "IN": "round(L*0.1)" }, "lines": ["dr interest_expense IN", "dr lease_liability P-IN", "cr bank P"], "narration": "Being lease interest @ 10% and payment for the year.", "explain": "Interest = 10% × ₹{L} = ₹{IN}. The rest of the payment, ₹{=P-IN}, reduces the liability." },
+    { "id": "l5-ls-04", "type": "entry", "q": "An ROU asset of ₹{R} is depreciated straight-line over the 3-year lease term. Record one year's depreciation.", "vars": { "R": [300000, 900000, 3000] }, "lines": ["dr depreciation R/3", "cr accumulated_depreciation R/3"], "alts": [["dr depreciation R/3", "cr right_of_use R/3"]], "narration": "Being depreciation on right-of-use asset.", "explain": "₹{R} ÷ 3 = ₹{=R/3} per year." },
+    { "id": "l5-ls-05", "type": "numeric", "q": "Opening lease liability ₹{L}, rate 10%, payment ₹{P} at year end. What is the lease liability at the end of year 1?", "vars": { "P": [100000, 300000, 10000], "L": "round(P*2.4869)" }, "answer": "L+round(L*0.1)-P", "explain": "₹{L} + interest ₹{=round(L*0.1)} − payment ₹{P} = ₹{=L+round(L*0.1)-P}." },
+    { "id": "l5-ls-06", "type": "mcq", "q": "A company rents a car for 10 months. Under Ind AS 116 it may…", "options": ["Use the short-term lease exemption and expense payments straight-line", "Must recognise an ROU asset", "Treat it as a finance lease", "Ignore it completely"], "answer": 0, "explain": "Leases of 12 months or less (with no purchase option) can be expensed under the short-term exemption." },
+    { "id": "l5-ls-07", "type": "mcq", "q": "Compared with the old rent-expense model, Ind AS 116 makes a lessee's EBITDA…", "options": ["Higher", "Lower", "Unchanged", "Negative"], "answer": 0, "explain": "Rent (an operating expense) is replaced by depreciation and interest, which sit below EBITDA." }
+  ]
+}

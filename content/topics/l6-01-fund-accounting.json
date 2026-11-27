@@ -1,0 +1,73 @@
+{
+  "id": "l6-fund",
+  "level": 6,
+  "order": 1,
+  "title": "Fund accounting and NAV",
+  "summary": "A fund records investor money as capital, carries investments at fair value, accrues income and fees daily, and computes NAV = total assets − total liabilities; NAV per unit = NAV ÷ units outstanding.",
+  "cheats": [
+    "Subscription received: Bank Dr / To Investors' Capital (or Subscriptions Received in Advance before the dealing day)",
+    "Redemption accepted: Investors' Capital Dr / To Redemptions Payable → paid: Redemptions Payable Dr / To Bank",
+    "Capital call: Capital Call Receivable Dr / To Investors' Capital → Bank Dr / To Capital Call Receivable",
+    "Distribution: Investors' Capital Dr / To Distributions Payable",
+    "Buy on trade date: Investments Dr / To Payable for Investments Purchased",
+    "Sell: Receivable for Investments Sold Dr / To Investments (cost) + To Realised Gain (or Dr Realised Loss)",
+    "Mark to market: Investments – FV Adjustment Dr / To Unrealised Gain (reverse for a fall)",
+    "Dividend on ex-date: Dividend Receivable Dr / To Dividend Income",
+    "Interest accrual: Interest Receivable Dr / To Interest Income",
+    "Fees: Management/Performance Fee Expense Dr / To Fee Payable",
+    "NAV per unit = (Total assets − Total liabilities) ÷ Units outstanding"
+  ],
+  "concepts": [
+    {
+      "id": "c-fund-basics",
+      "title": "How a fund keeps its books",
+      "simple": "A fund pools investors' money and invests it. Investors own the fund's net assets, so their money is recorded as capital. Every day the fund values its investments at market price, adds income earned, deducts fees owed, and divides the result by the units in issue — that is the NAV per unit.",
+      "hinglish": "Fund ka NAV = sab assets − sab liabilities; per unit NAV = NAV ÷ units.",
+      "technical": "Investment entities (Ind AS 110 investment-entity exception; ASC 946 for US funds) measure investments at fair value through profit or loss. Transactions are recorded on trade date. Income is accrued (dividends on ex-date, interest daily), expenses including management fees (a percentage of NAV or committed capital) and performance fees/carried interest (a share of gains above a hurdle or high-water mark) are accrued each valuation point. Net assets attributable to unitholders/partners are presented as capital (or, for puttable units under Ind AS 32, possibly as a liability). Subscriptions and redemptions are processed at the NAV of the dealing day; units issued = amount ÷ NAV per unit.",
+      "example": "Ganga Growth Fund has investments at fair value ₹50 crore, cash ₹2 crore, dividend receivable ₹0.3 crore, and liabilities (fees payable ₹0.2 crore, redemptions payable ₹1.1 crore). NAV = 52.3 − 1.3 = ₹51 crore. With 3 crore units, NAV per unit = ₹17.",
+      "entry": {
+        "lines": ["dr mgmt_fee_exp 425000", "cr mgmt_fee_payable 425000"],
+        "narration": "Being management fee accrued for the month @ 1% p.a. on NAV of ₹51 crore (51,00,00,000 × 1% ÷ 12)."
+      },
+      "why": "NAV is the price at which investors buy and sell units; a mistake in any accrual misprices every subscription and redemption. Fund accountants, administrators and auditors focus on valuation, accruals, fee calculations and investor capital activity.",
+      "usgaap": "US investment companies follow ASC 946: investments at fair value, a statement of changes in net assets, and financial highlights (total return, expense ratios).",
+      "interview": [
+        {
+          "q": "Walk me through a daily NAV calculation.",
+          "point": "Value all assets, deduct all liabilities, divide by units outstanding.",
+          "explanation": "Reconcile cash and positions with the custodian and broker; price securities at fair value; record trades on trade date; accrue dividend and interest income; accrue management, performance, admin and audit fees; process capital activity; then NAV = total assets − total liabilities and NAV per unit = NAV ÷ units.",
+          "example": "Assets ₹52.3 crore − liabilities ₹1.3 crore = ₹51 crore; 3 crore units → ₹17.00 per unit. A ₹1 crore subscription that day receives 5,88,235.29 units.",
+          "conclusion": "So NAV is an accrual-based, fair-value balance sheet struck every dealing day.",
+          "cross": [
+            { "q": "Why record trades on trade date, not settlement date?", "a": "Because the fund's exposure to price changes starts on trade date; NAV must reflect the economic position. Unsettled amounts sit in payables/receivables for investments." },
+            { "q": "What is a high-water mark?", "a": "The highest NAV per unit on which a performance fee was previously charged; no performance fee is earned until NAV exceeds it, so investors do not pay twice for the same gains." },
+            { "q": "Realised vs unrealised gains?", "a": "Realised gains arise when a position is sold (proceeds − cost); unrealised gains are changes in fair value of positions still held. On sale, previously recorded unrealised gains are reversed so they are not double counted." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l6-fd-01", "type": "entry", "q": "{fund} receives a subscription of ₹{A} by bank on the dealing day; units are issued the same day.", "vars": { "A": [1000000, 50000000, 500000] }, "lines": ["dr bank A", "cr partners_capital A"], "narration": "Being subscription received and units issued at NAV.", "explain": "Investors' money is capital of the fund: Bank Dr / To Investors' Capital ₹{A}." },
+    { "id": "l6-fd-02", "type": "entry", "q": "{fund} receives ₹{A} by bank two days BEFORE the dealing day on which units will be issued.", "vars": { "A": [1000000, 20000000, 500000] }, "lines": ["dr bank A", "cr subscriptions_in_advance A"], "narration": "Being subscription money received in advance of dealing day.", "explain": "Until units are issued, the investor is not yet a unitholder — the money is a liability (Subscriptions Received in Advance) and is excluded from NAV." },
+    { "id": "l6-fd-03", "type": "entry", "q": "An investor redeems units worth ₹{A} at today's NAV; payment will be made in 3 days.", "vars": { "A": [500000, 20000000, 500000] }, "lines": ["dr partners_capital A", "cr redemptions_payable A"], "narration": "Being redemption accepted at NAV; payable on settlement.", "explain": "The investor's capital is reduced and a liability ₹{A} is created until paid." },
+    { "id": "l6-fd-04", "type": "entry", "q": "A private equity fund issues a capital call of ₹{A} to its limited partners (due in 10 days).", "vars": { "A": [5000000, 100000000, 5000000] }, "lines": ["dr capital_call_receivable A", "cr partners_capital A"], "narration": "Being capital called from limited partners.", "explain": "The call creates a receivable from LPs and increases contributed capital: ₹{A}." },
+    { "id": "l6-fd-05", "type": "entry", "q": "The fund declares a distribution of ₹{A} to its investors, payable next week.", "vars": { "A": [1000000, 50000000, 1000000] }, "lines": ["dr partners_capital A", "cr distributions_payable A"], "narration": "Being distribution declared to investors.", "explain": "A distribution returns capital/profits to investors: reduce investors' capital and recognise the payable ₹{A}." },
+    { "id": "l6-fd-06", "type": "entry", "q": "On trade date the fund buys shares for ₹{A}; settlement is T+1.", "vars": { "A": [500000, 20000000, 100000] }, "lines": ["dr investments A", "cr payable_for_investments A"], "narration": "Being purchase of shares recorded on trade date.", "explain": "Trade-date accounting: the investment is recognised now; cash moves at settlement, so credit Payable for Investments Purchased." },
+    { "id": "l6-fd-07", "type": "entry", "q": "The fund sells shares costing ₹{C} for ₹{S} on trade date (settlement pending). No unrealised gain was previously recorded on them.", "vars": { "C": [500000, 5000000, 100000], "G": [20000, 400000, 10000], "S": "C+G" }, "lines": ["dr receivable_for_investments S", "cr investments C", "cr realised_gain S-C"], "narration": "Being sale of shares recorded on trade date; realised gain recognised.", "explain": "Remove cost ₹{C}; recognise receivable ₹{S}; realised gain ₹{=S-C}." },
+    { "id": "l6-fd-08", "type": "entry", "q": "The fund sells bonds costing ₹{C} for ₹{S} on trade date. Record the realised loss (settlement pending).", "vars": { "C": [500000, 5000000, 100000], "L": [10000, 200000, 10000], "S": "C-L" }, "lines": ["dr receivable_for_investments S", "dr realised_gain C-S", "cr investments C"], "narration": "Being sale of bonds at a loss.", "explain": "Proceeds ₹{S} < cost ₹{C}: realised loss ₹{=C-S} is a debit to Realised Gain/Loss." },
+    { "id": "l6-fd-09", "type": "entry", "q": "At valuation, the fund's holdings (cost ₹{C}) have a fair value of ₹{F}. No previous fair value adjustment exists. Record the mark-to-market.", "vars": { "C": [1000000, 10000000, 100000], "G": [10000, 500000, 10000], "F": "C+G" }, "lines": ["dr investments_fv F-C", "cr unrealised_gain F-C"], "narration": "Being investments marked to market; unrealised appreciation recognised.", "explain": "Fair value exceeds cost by ₹{=F-C}: increase the investment and credit net change in unrealised gain." },
+    { "id": "l6-fd-10", "type": "entry", "q": "Prices fell: the fair value adjustment on the portfolio must be reduced by ₹{A}.", "vars": { "A": [10000, 500000, 10000] }, "lines": ["dr unrealised_gain A", "cr investments_fv A"], "narration": "Being decline in fair value recognised.", "explain": "A fall in value is an unrealised loss (debit) and reduces the investments' carrying amount." },
+    { "id": "l6-fd-11", "type": "entry", "q": "A stock held by the fund goes ex-dividend today. The fund will receive a dividend of ₹{A} next month.", "vars": { "A": [5000, 500000, 5000] }, "lines": ["dr dividend_receivable A", "cr dividend_income A"], "narration": "Being dividend accrued on ex-dividend date.", "explain": "Dividend income is recognised on the ex-date, when the right to receive is established and the share price drops." },
+    { "id": "l6-fd-12", "type": "entry", "q": "Bonds of face value ₹{F} pay {r}% p.a. coupon. Accrue interest for {d} days (365-day basis).", "vars": { "F": [1000000, 10000000, 1000000], "r": { "pick": [7, 8, 9] }, "d": { "pick": [30, 31] } }, "lines": ["dr interest_receivable round(F*r/100*d/365)", "cr interest_income round(F*r/100*d/365)"], "narration": "Being interest accrued on bonds for {d} days.", "explain": "₹{F} × {r}% × {d}/365 = ₹{=round(F*r/100*d/365)}." },
+    { "id": "l6-fd-13", "type": "entry", "q": "Management fee is 1.5% p.a. of NAV, accrued monthly. Month-end NAV is ₹{N}. Accrue the fee for the month (NAV ÷ 12 basis).", "vars": { "N": [10000000, 500000000, 1000000] }, "lines": ["dr mgmt_fee_exp N*0.015/12", "cr mgmt_fee_payable N*0.015/12"], "narration": "Being management fee accrued for the month @ 1.5% p.a.", "explain": "₹{N} × 1.5% ÷ 12 = ₹{=N*0.015/12}." },
+    { "id": "l6-fd-14", "type": "entry", "q": "Performance fee is 20% of the gain above the high-water mark. NAV per unit rose from the HWM of ₹{H} to ₹{P}; {U} units are outstanding. Accrue the performance fee.", "vars": { "H": [100, 150, 5], "G": [2, 10, 1], "P": "H+G", "U": [100000, 1000000, 50000] }, "lines": ["dr perf_fee_exp (P-H)*U*0.2", "cr perf_fee_payable (P-H)*U*0.2"], "narration": "Being performance fee accrued @ 20% of gains above high-water mark.", "explain": "Gain above HWM = (₹{P} − ₹{H}) × {U} = ₹{=(P-H)*U}. Fee = 20% = ₹{=(P-H)*U*0.2}." },
+    { "id": "l6-fd-15", "type": "entry", "q": "Accrue the fund's annual audit fee of ₹{A} for one month.", "vars": { "A": [120000, 1200000, 12000] }, "lines": ["dr audit_fee A/12", "cr outstanding_expenses A/12"], "narration": "Being audit fee accrued for the month.", "explain": "Spread evenly: ₹{A} ÷ 12 = ₹{=A/12} each month, so every investor bears their share." },
+    { "id": "l6-fd-16", "type": "numeric", "q": "Investments at fair value ₹{I}; cash ₹{C}; receivables ₹{R}. Liabilities: fees payable ₹{F}, redemptions payable ₹{P}. Units outstanding {U}. What is the NAV per unit (₹, 2 decimals)?", "vars": { "I": [50000000, 90000000, 1000000], "C": [1000000, 5000000, 100000], "R": [100000, 800000, 50000], "F": [50000, 300000, 10000], "P": [100000, 2000000, 100000], "U": [3000000, 6000000, 100000] }, "answer": "round((I+C+R-F-P)/U,2)", "tolerance": 0.01, "unit": "₹ per unit", "explain": "NAV = ₹{=I+C+R} − ₹{=F+P} = ₹{=I+C+R-F-P}. Per unit = ÷ {U} = ₹{=round((I+C+R-F-P)/U,2)}." },
+    { "id": "l6-fd-17", "type": "numeric", "q": "NAV per unit on the dealing day is ₹{N}. An investor subscribes ₹{A}. How many units are issued (round to 3 decimals)?", "vars": { "N": [10, 50, 0.5], "A": [100000, 1000000, 50000] }, "answer": "round(A/N,3)", "tolerance": 0.001, "unit": "units", "explain": "Units = ₹{A} ÷ ₹{N} = {=round(A/N,3)}." },
+    { "id": "l6-fd-18", "type": "mcq", "q": "A fund holds a share that had an unrealised gain of ₹50,000 recorded. It is now sold at a ₹70,000 gain over cost. Over the life of the position, total gain recognised in the fund's P&L is…", "options": ["₹70,000 — the ₹50,000 unrealised gain is reversed and ₹70,000 realised gain is recognised", "₹1,20,000", "₹50,000", "₹20,000"], "answer": 0, "explain": "On sale, unrealised appreciation is reversed (−₹50,000) and the full realised gain over cost (+₹70,000) is recorded; cumulative P&L = ₹70,000." },
+    { "id": "l6-fd-19", "type": "mcq", "q": "Dividend income on an equity holding is recognised by a fund on…", "options": ["The ex-dividend date", "The record date", "The payment date", "The declaration date only if paid within 30 days"], "answer": 0, "explain": "Funds accrue dividends on the ex-date, when the security trades without the dividend and NAV must reflect the entitlement." },
+    { "id": "l6-fd-20", "type": "mcq", "q": "Which item is EXCLUDED from a fund's net assets attributable to existing investors?", "options": ["Subscriptions received in advance of the dealing day", "Accrued interest income", "Unrealised gains", "Dividend receivable"], "answer": 0, "explain": "Money for units not yet issued is a liability — those investors are not yet unitholders." },
+    { "id": "l6-fd-21", "type": "impact", "q": "The fund accrues a management fee of ₹{A}. Show the effect.", "vars": { "A": [10000, 500000, 10000] }, "lines": ["dr mgmt_fee_exp A", "cr mgmt_fee_payable A"], "explain": "Expense ↑ and liability ↑ — NAV falls by ₹{A}." }
+  ]
+}

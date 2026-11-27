@@ -1,0 +1,55 @@
+{
+  "id": "l5-provisions",
+  "level": 5,
+  "order": 6,
+  "title": "Provisions and contingent liabilities (Ind AS 37)",
+  "summary": "Recognise a provision when there is a present obligation from a past event, an outflow is probable and the amount can be reliably estimated. Possible obligations are only disclosed (contingent liabilities).",
+  "cheats": [
+    "Provision = present obligation + probable outflow (more likely than not) + reliable estimate",
+    "Recognise: Expense A/c Dr / To Provision A/c",
+    "Use: Provision A/c Dr / To Bank (or Inventory)",
+    "Reverse unused: Provision A/c Dr / To Provision Written Back (or the expense)",
+    "Contingent liability (possible, or not reliably measurable) → disclose only",
+    "Remote → nothing. Contingent asset → not recognised; disclose if probable",
+    "Discount the provision if the time value of money is material"
+  ],
+  "concepts": [
+    {
+      "id": "c-ind-as-37",
+      "title": "Provision, contingent liability or nothing?",
+      "simple": "If you will probably have to pay for something that already happened — like repairing products under warranty — and you can estimate it, record a provision now. If payment is only possible, just mention it in the notes. If it is very unlikely, ignore it.",
+      "hinglish": "Paisa jaana pakka-sa ho aur andaza lag sake → provision; sirf ho sakta hai → notes mein likho.",
+      "technical": "Ind AS 37 defines a provision as a liability of uncertain timing or amount. Recognition requires (a) a present obligation (legal or constructive) as a result of a past event, (b) a probable outflow of resources (more likely than not), and (c) a reliable estimate. Measurement is the best estimate of the expenditure required to settle the obligation at the reporting date — expected value for large populations (e.g. warranties), most likely outcome for single obligations — discounted where material. A contingent liability is a possible obligation, or a present obligation where outflow is not probable or not measurable; it is disclosed unless remote. Contingent assets are not recognised; they are disclosed when an inflow is probable.",
+      "example": "Sunrise Ltd sells ₹5 crore of appliances. Past data: 2% of sales value is spent on warranty repairs. Provision ₹10 lakh at year end.",
+      "entry": {
+        "lines": ["dr warranty_expense 1000000", "cr provision 1000000"],
+        "narration": "Being warranty provision @ 2% on sales of ₹5 crore (Ind AS 37)."
+      },
+      "why": "Provisions reduce profit and appear as liabilities (current/non-current). Contingent liabilities appear only in notes but are read closely by lenders and analysts (tax disputes, guarantees, litigation).",
+      "usgaap": "US GAAP (ASC 450) uses 'probable' meaning likely to occur (a higher threshold than more-likely-than-not) and, when a range is equally likely, accrues the minimum of the range rather than the midpoint.",
+      "interview": [
+        {
+          "q": "A customer has sued the company for ₹50 lakh. Lawyers say it is probable the company will lose and pay about ₹30 lakh. How do you account for it?",
+          "point": "Recognise a provision of ₹30 lakh, the best estimate.",
+          "explanation": "The lawsuit relates to a past event, creating a present obligation; losing is probable; and ₹30 lakh is a reliable estimate. So all three recognition criteria are met. If losing were only possible, we would disclose a contingent liability instead.",
+          "example": "Litigation Expense Dr ₹30,00,000 / To Provision for Litigation ₹30,00,000, plus disclosure of the nature and uncertainty.",
+          "conclusion": "So the probability of outflow drives the choice between provision and disclosure.",
+          "cross": [
+            { "q": "Can you provide for future operating losses?", "a": "No. There is no present obligation from a past event; Ind AS 37 prohibits it (but onerous contracts are provided for)." },
+            { "q": "What is a constructive obligation?", "a": "One created by an established pattern of past practice or published policy that gives others a valid expectation — e.g. a retailer's known policy of refunding goods beyond the legal requirement." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-pv-01", "type": "entry", "q": "Sales for the year were ₹{S}. Based on experience, warranty costs are {r}% of sales. Create the warranty provision.", "vars": { "S": [1000000, 10000000, 500000], "r": { "pick": [1, 2, 3] } }, "lines": ["dr warranty_expense S*r/100", "cr provision S*r/100"], "narration": "Being warranty provision created @ {r}% of sales.", "explain": "Provision = ₹{S} × {r}% = ₹{=S*r/100}. Expense now, liability until repairs are done." },
+    { "id": "l5-pv-02", "type": "entry", "q": "Warranty repairs costing ₹{A} were paid by bank against the existing warranty provision.", "vars": { "A": [10000, 100000, 5000] }, "lines": ["dr provision A", "cr bank A"], "narration": "Being warranty costs met out of the provision.", "explain": "The cost was already expensed when the provision was made. Using it reduces the provision, not profit." },
+    { "id": "l5-pv-03", "type": "entry", "q": "The company is likely to lose a legal case. Lawyers estimate the payment at ₹{A}. Record the obligation.", "vars": { "A": [100000, 2000000, 50000] }, "lines": ["dr legal_claim_expense A", "cr provision A"], "narration": "Being provision for probable loss in a pending legal case.", "explain": "Present obligation + probable outflow + reliable estimate → recognise a provision of ₹{A}." },
+    { "id": "l5-pv-04", "type": "entry", "q": "A litigation provision of ₹{P} was carried forward. The case was settled for ₹{S}, paid by bank. Record the settlement.", "vars": { "S": [100000, 1000000, 50000], "X": [10000, 80000, 10000], "P": "S+X" }, "lines": ["dr provision P", "cr bank S", "cr provision_written_back P-S"], "alts": [["dr provision P", "cr bank S", "cr legal_claim_expense P-S"]], "narration": "Being legal case settled; unused provision written back.", "explain": "Use ₹{S} of the provision for the payment and reverse the unused ₹{=P-S} to profit." },
+    { "id": "l5-pv-05", "type": "mcq", "q": "The company has guaranteed a supplier's bank loan. Default is possible but not probable. Under Ind AS 37 the company…", "options": ["Discloses a contingent liability", "Recognises a provision", "Does nothing", "Recognises a contingent asset"], "answer": 0, "explain": "A possible (not probable) outflow is a contingent liability: disclosed, not recognised. (The guarantee may separately be a financial guarantee contract under Ind AS 109.)" },
+    { "id": "l5-pv-06", "type": "mcq", "q": "The company has sued a competitor and lawyers say it will probably win ₹20 lakh. It should…", "options": ["Disclose a contingent asset but not recognise it", "Recognise ₹20 lakh as income", "Recognise a receivable", "Ignore it entirely"], "answer": 0, "explain": "Contingent assets are recognised only when realisation is virtually certain; when probable, they are disclosed." },
+    { "id": "l5-pv-07", "type": "mcq", "q": "Which is NOT a valid reason to recognise a provision under Ind AS 37?", "options": ["Expected operating losses next year", "Warranty obligations on goods already sold", "A probable loss in a lawsuit about a past event", "An onerous contract"], "answer": 0, "explain": "Future operating losses are not obligations arising from past events, so no provision is allowed." },
+    { "id": "l5-pv-08", "type": "impact", "q": "A warranty provision of ₹{A} is created at year end. Show the effect.", "vars": { "A": [10000, 200000, 5000] }, "lines": ["dr warranty_expense A", "cr provision A"], "explain": "Expense ↑ and liability ↑. Profit falls by ₹{A}." }
+  ]
+}

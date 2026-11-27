@@ -1,0 +1,59 @@
+{
+  "id": "l1-types",
+  "level": 1,
+  "order": 2,
+  "title": "Five account types and the modern Dr/Cr rules",
+  "summary": "Assets and expenses increase with a debit; liabilities, capital and income increase with a credit.",
+  "cheats": [
+    "Asset ↑ Dr, ↓ Cr",
+    "Expense ↑ Dr, ↓ Cr",
+    "Liability ↑ Cr, ↓ Dr",
+    "Capital ↑ Cr, ↓ Dr (drawings are a debit to capital)",
+    "Income ↑ Cr, ↓ Dr",
+    "Contra accounts: Sales returns (Dr), Purchase returns (Cr), Provision for doubtful debts (Cr), Accumulated depreciation (Cr), Drawings (Dr)"
+  ],
+  "concepts": [
+    {
+      "id": "c-five-types",
+      "title": "The five account types",
+      "simple": "Every account is one of five kinds: things you own (assets), things you owe (liabilities), the owner's stake (capital), money earned (income) and money spent to run the business (expenses). Assets and expenses grow on the left (debit). The other three grow on the right (credit).",
+      "hinglish": "Asset aur Expense badhe to Debit; Liability, Capital aur Income badhe to Credit — bas yahi yaad rakho.",
+      "technical": "Under the modern (American/accounting-equation) approach, accounts are classified as Assets, Liabilities, Capital (Equity), Revenue (Income) and Expenses. An increase in an asset or expense is debited; an increase in a liability, capital or revenue is credited. Decreases follow the opposite side. Each account's normal balance is the side on which it increases.",
+      "example": "A Bengaluru café pays salaries of ₹60,000 from its bank account. Salaries (expense) increases → debit. Bank (asset) decreases → credit.",
+      "entry": {
+        "lines": ["dr salary 60000", "cr bank 60000"],
+        "narration": "Being salaries for the month paid by bank transfer."
+      },
+      "why": "Assets, liabilities and capital go to the balance sheet. Income and expenses go to the statement of profit and loss; their net result (profit or loss) is added to capital. Classifying correctly decides which statement an amount lands in.",
+      "interview": [
+        {
+          "q": "Explain the modern rules of debit and credit.",
+          "point": "Increases in assets and expenses are debits; increases in liabilities, capital and income are credits.",
+          "explanation": "The rule follows from A + E = L + C + I. Items on the left side of this equation increase with debits; items on the right increase with credits. Decreases go to the opposite side.",
+          "example": "Paying ₹10,000 rent in cash: rent (expense) ↑ = Dr; cash (asset) ↓ = Cr. Taking a ₹5 lakh loan: bank (asset) ↑ = Dr; loan (liability) ↑ = Cr.",
+          "conclusion": "So one equation explains every debit and credit, which is why most firms and ERPs follow the modern approach.",
+          "cross": [
+            { "q": "Is drawings an expense?", "a": "No. Drawings are a withdrawal of capital by the owner. They are debited and reduce capital; they never go to the profit and loss account." },
+            { "q": "What is a contra account?", "a": "An account that offsets another, with the opposite normal balance — e.g. accumulated depreciation (credit) against machinery, or sales returns (debit) against sales." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l1-ty-01", "type": "mcq", "q": "Plant and machinery is which type of account?", "options": ["Asset", "Liability", "Expense", "Income"], "answer": 0, "explain": "Machinery is owned and used to earn income over several years, so it is an asset (property, plant and equipment)." },
+    { "id": "l1-ty-02", "type": "mcq", "q": "Outstanding salary is which type of account?", "options": ["Liability", "Expense", "Asset", "Capital"], "answer": 0, "explain": "Salary earned by staff but not yet paid is an amount the business owes — a current liability. The salary itself is the expense." },
+    { "id": "l1-ty-03", "type": "mcq", "q": "How is Drawings classified?", "options": ["Capital – it reduces the owner's equity", "Expense", "Asset", "Liability"], "answer": 0, "explain": "Drawings are withdrawals by the owner. They reduce capital directly and are not a business expense." },
+    { "id": "l1-ty-04", "type": "mcq", "q": "Under the modern rules, an increase in a liability is recorded as a…", "options": ["Credit", "Debit"], "answer": 0, "fixed": true, "explain": "Liabilities sit on the right-hand side of the equation, so they increase with a credit." },
+    { "id": "l1-ty-05", "type": "mcq", "q": "Which of these accounts normally has a DEBIT balance?", "options": ["Rent paid", "Sales", "Capital", "Creditors"], "answer": 0, "explain": "Rent paid is an expense; expenses increase with debits. Sales (income), capital and creditors (liability) normally have credit balances." },
+    { "id": "l1-ty-06", "type": "mcq", "q": "Commission received is which type of account?", "options": ["Income", "Liability", "Asset", "Expense"], "answer": 0, "explain": "Commission earned is income. It increases with a credit and goes to the profit and loss account." },
+    { "id": "l1-ty-07", "type": "mcq", "q": "Which of these accounts normally has a CREDIT balance?", "options": ["Provision for doubtful debts", "Purchases", "Drawings", "Prepaid insurance"], "answer": 0, "explain": "Provision for doubtful debts is a contra-asset: it reduces debtors, so it carries a credit balance. Purchases, drawings and prepaid insurance carry debit balances." },
+    { "id": "l1-ty-08", "type": "entry", "q": "Paid the electricity bill of ₹{A} in cash.", "vars": { "A": [1500, 15000, 100] }, "lines": ["dr electricity A", "cr cash A"], "narration": "Being electricity bill paid in cash.", "explain": "Electricity is an expense, which increases → debit. Cash is an asset, which decreases → credit." },
+    { "id": "l1-ty-09", "type": "entry", "q": "Received interest of ₹{A} directly in the bank account.", "vars": { "A": [1000, 20000, 250] }, "lines": ["dr bank A", "cr interest_income A"], "narration": "Being interest received and credited by the bank.", "explain": "Bank (asset) increases → debit. Interest income increases → credit." },
+    { "id": "l1-ty-10", "type": "entry", "q": "Bought a computer for office use for ₹{A}, paying by bank transfer.", "vars": { "A": [30000, 120000, 1000] }, "lines": ["dr computers A", "cr bank A"], "narration": "Being computer purchased for office use, paid by NEFT.", "explain": "A computer for office use is a fixed asset → debit Computers. Bank decreases → credit. Do not debit Purchases — Purchases is only for goods bought for resale." },
+    { "id": "l1-ty-11", "type": "mcq", "q": "True or false: a decrease in an expense is recorded as a debit.", "options": ["True", "False"], "answer": 1, "explain": "False. Expenses increase with debits, so a decrease (e.g. a refund of an expense) is a credit." },
+    { "id": "l1-ty-12", "type": "mcq", "q": "How is Sales Returns treated?", "options": ["As a contra to income – it has a debit balance and reduces sales", "As an expense with a credit balance", "As a liability", "As an asset"], "answer": 0, "explain": "Sales returns reverse part of sales. They carry a debit balance and are deducted from sales (revenue from operations)." },
+    { "id": "l1-ty-13", "type": "mcq", "q": "Accumulated depreciation is best described as…", "options": ["A contra-asset with a credit balance", "An expense with a debit balance", "A liability payable to the government", "A reserve forming part of capital"], "answer": 0, "explain": "Accumulated depreciation offsets the cost of the asset on the balance sheet. It has a credit balance. Depreciation for the year is the expense." },
+    { "id": "l1-ty-14", "type": "entry", "q": "The owner, {owner}, brought additional capital of ₹{A} into the business bank account.", "vars": { "A": [50000, 500000, 10000] }, "lines": ["dr bank A", "cr capital A"], "narration": "Being additional capital introduced by the proprietor.", "explain": "Bank (asset) increases → debit. Capital increases → credit." }
+  ]
+}

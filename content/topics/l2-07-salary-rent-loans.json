@@ -1,0 +1,56 @@
+{
+  "id": "l2-salary-loans",
+  "level": 2,
+  "order": 7,
+  "title": "Salary, rent, loans and interest",
+  "summary": "Salary and rent are expenses at the gross amount; a loan is a liability; each EMI splits into principal (reduces the loan) and interest (expense).",
+  "cheats": [
+    "Salary with TDS: Salaries Dr (gross) / To Bank (net) + To TDS Payable",
+    "Loan taken: Bank Dr / To Loan A/c",
+    "Interest due on loan: Interest Expense Dr / To Loan A/c (if added to the loan) or To Outstanding Expenses",
+    "EMI paid: Loan Dr (principal) + Interest Expense Dr / To Bank",
+    "Rent received: Bank Dr / To Rent Received",
+    "Advance to employee: not an expense — record as a receivable/advance"
+  ],
+  "concepts": [
+    {
+      "id": "c-loans",
+      "title": "Loans and EMIs",
+      "simple": "A loan is money you must return, so it is a liability. The interest you pay is the cost of borrowing — an expense. Each EMI is part repayment of the loan and part interest.",
+      "hinglish": "Loan = liability; EMI mein do hisse — principal (loan kam) aur interest (kharcha).",
+      "technical": "Borrowings are financial liabilities recognised when the funds are received (Bank Dr / To Loan). Interest accrues over time and is recognised as a finance cost; under Ind AS 109, borrowings are measured at amortised cost using the effective interest rate, so processing fees reduce the carrying amount and are spread over the loan term. Each instalment is split into interest (Interest Expense Dr) and principal (Loan Dr). Interest on borrowings used for a qualifying asset is capitalised under Ind AS 23.",
+      "example": "Kaveri Foods Ltd borrows ₹10,00,000 from SBI at 12% p.a. The first monthly EMI of ₹22,244 includes interest of ₹10,000 (₹10,00,000 × 1%) and principal of ₹12,244.",
+      "entry": {
+        "lines": ["dr loan 12244", "dr interest_expense 10000", "cr bank 22244"],
+        "narration": "Being first EMI paid to SBI: principal ₹12,244 and interest ₹10,000."
+      },
+      "why": "Loans appear under borrowings (non-current and current maturities separately under Schedule III). Interest goes to finance costs in the P&L, which drives interest-coverage ratios that lenders and analysts watch.",
+      "interview": [
+        {
+          "q": "How do you account for an EMI payment?",
+          "point": "Split it: the interest part is an expense, the principal part reduces the loan.",
+          "explanation": "Interest is calculated on the outstanding balance for the period; the rest of the EMI is principal. As the loan reduces, the interest component falls and the principal component rises.",
+          "example": "Outstanding ₹5,00,000 at 1% per month; EMI ₹11,122 → interest ₹5,000, principal ₹6,122: Loan Dr ₹6,122, Interest Expense Dr ₹5,000 / To Bank ₹11,122.",
+          "conclusion": "So only the interest hits the P&L; the principal is a balance sheet movement.",
+          "cross": [
+            { "q": "Where does the principal paid appear in the cash flow statement?", "a": "Under financing activities (repayment of borrowings). Interest paid is usually also financing under Ind AS 7 for non-financial companies, though it may be classified as operating." },
+            { "q": "How are loan processing fees treated under Ind AS?", "a": "They are transaction costs that reduce the initial carrying amount and are amortised through the effective interest rate, not expensed upfront." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l2-sl-01", "type": "entry", "q": "Paid salaries of ₹{A} by bank after deducting TDS of ₹{T}.", "vars": { "A": [100000, 500000, 5000], "T": [5000, 25000, 500] }, "lines": ["dr salary A", "cr bank A-T", "cr tds_payable T"], "narration": "Being salaries for the month paid after deducting TDS u/s 192.", "explain": "Salary expense is the gross ₹{A}. Staff receive ₹{=A-T}; ₹{T} is TDS Payable." },
+    { "id": "l2-sl-02", "type": "entry", "q": "Took a term loan of ₹{A} from {bank}; the amount was credited to the current account.", "vars": { "A": [500000, 5000000, 100000] }, "lines": ["dr bank A", "cr loan A"], "narration": "Being term loan received from {bank}.", "explain": "Bank ↑ → debit. Loan (liability) ↑ → credit." },
+    { "id": "l2-sl-03", "type": "entry", "q": "Paid an EMI of ₹{E} on a bank loan. It includes interest of ₹{I}.", "vars": { "I": [2000, 20000, 500], "P": [5000, 30000, 500], "E": "I+P" }, "lines": ["dr loan E-I", "dr interest_expense I", "cr bank E"], "narration": "Being EMI paid: principal ₹{=E-I} and interest ₹{I}.", "explain": "Interest ₹{I} is an expense. The principal ₹{=E-I} reduces the loan. Bank pays the full EMI ₹{E}." },
+    { "id": "l2-sl-04", "type": "entry", "q": "Interest of ₹{A} on a loan from {bank} became due and was added to the loan account (not yet paid).", "vars": { "A": [5000, 60000, 500] }, "lines": ["dr interest_expense A", "cr loan A"], "narration": "Being interest due on loan debited to loan account.", "explain": "Interest expense is recognised when it accrues. Because the bank adds it to the loan, credit Loan." },
+    { "id": "l2-sl-05", "type": "entry", "q": "Received rent of ₹{A} by bank for a portion of the building let out.", "vars": { "A": [10000, 100000, 1000] }, "lines": ["dr bank A", "cr rent_received A"], "narration": "Being rent received for the portion let out.", "explain": "Bank ↑ → debit; Rent Received (income) ↑ → credit." },
+    { "id": "l2-sl-06", "type": "entry", "q": "Paid wages of ₹{A} and salaries of ₹{B} in cash.", "vars": { "A": [5000, 40000, 1000], "B": [20000, 80000, 1000] }, "lines": ["dr wages A", "dr salary B", "cr cash A+B"], "narration": "Being wages and salaries paid in cash.", "explain": "Two expenses debited; Cash credited with the total ₹{=A+B}." },
+    { "id": "l2-sl-07", "type": "mcq", "q": "In an EMI, which part is recorded as an expense in the P&L?", "options": ["Only the interest portion", "The whole EMI", "Only the principal portion", "Neither — both go to the balance sheet"], "answer": 0, "explain": "Interest is the cost of borrowing (finance cost). The principal portion reduces the loan liability." },
+    { "id": "l2-sl-08", "type": "numeric", "q": "A loan of ₹{L} carries interest at {R}% per annum. What is the interest for one month (simple interest)?", "vars": { "L": [600000, 3000000, 100000], "R": { "pick": [9, 10, 12] } }, "answer": "L*R/100/12", "explain": "Monthly interest = ₹{L} × {R}% ÷ 12 = ₹{=L*R/100/12}." },
+    { "id": "l2-sl-09", "type": "impact", "q": "Repaid ₹{A} of loan principal by bank. Show the effect.", "vars": { "A": [10000, 200000, 5000] }, "lines": ["dr loan A", "cr bank A"], "explain": "Liability ↓ and asset ↓. Principal repayment does not touch income or expenses." },
+    { "id": "l2-sl-10", "type": "impact", "q": "Paid interest of ₹{A} on a loan by bank. Show the effect.", "vars": { "A": [2000, 50000, 500] }, "lines": ["dr interest_expense A", "cr bank A"], "explain": "Expense ↑ and asset ↓. Unlike principal, interest reduces profit." },
+    { "id": "l2-sl-11", "type": "error", "q": "An EMI of ₹{E} (interest ₹{I}) was recorded as shown. Write the correct entry.", "vars": { "I": [2000, 15000, 500], "P": [5000, 20000, 500], "E": "I+P" }, "wrong": ["dr interest_expense E", "cr bank E"], "lines": ["dr loan E-I", "dr interest_expense I", "cr bank E"], "narration": "Being EMI paid, split into principal and interest.", "explain": "Booking the whole EMI as interest overstates expenses by ₹{=E-I} and leaves the loan overstated by the same amount." }
+  ]
+}

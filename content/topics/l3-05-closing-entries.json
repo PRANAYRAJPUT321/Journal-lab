@@ -1,0 +1,59 @@
+{
+  "id": "l3-closing",
+  "level": 3,
+  "order": 5,
+  "title": "Closing stock and closing entries",
+  "summary": "At year end, bring closing stock into the books and close every income and expense account to the Trading and P&L accounts; transfer net profit and drawings to capital.",
+  "cheats": [
+    "Closing stock: Closing Stock A/c Dr / To Trading A/c",
+    "Opening stock, purchases, direct expenses: Trading A/c Dr / To each account",
+    "Sales (and purchase returns): each account Dr / To Trading A/c",
+    "Gross profit: Trading A/c Dr / To P&L A/c",
+    "Indirect expenses: P&L A/c Dr / To each expense; indirect incomes: each income Dr / To P&L A/c",
+    "Net profit: P&L A/c Dr / To Capital A/c (loss: reverse)",
+    "Drawings: Capital A/c Dr / To Drawings A/c",
+    "Closing stock is valued at lower of cost and net realisable value (Ind AS 2 / AS 2)"
+  ],
+  "concepts": [
+    {
+      "id": "c-closing",
+      "title": "Closing the books",
+      "simple": "Income and expense accounts only collect one year's figures. At year end, their balances are moved into the Trading and Profit and Loss accounts to work out profit, so they start the next year at zero. Unsold goods at year end are recorded as closing stock, an asset.",
+      "hinglish": "Saal ke ant mein saare kharche-kamaai ke khate Trading/P&L mein band karo; bacha maal = closing stock.",
+      "technical": "Closing entries transfer the balances of nominal accounts to summary accounts. Direct items (opening stock, purchases net of returns, wages, carriage inward) and sales (net of returns) are closed to the Trading account; closing stock, valued at the lower of cost and NRV, is credited to the Trading account and debited to a Closing Stock (asset) account. The gross profit is transferred to the P&L, where indirect expenses and incomes are closed. Net profit is then transferred to Capital (or to retained earnings for a company), and Drawings are closed to Capital.",
+      "example": "Joshi Pharma's unsold medicines at 31 March cost ₹1,80,000 and can be sold for ₹2,10,000. Closing stock is valued at ₹1,80,000 (lower of cost and NRV).",
+      "entry": {
+        "lines": ["dr closing_stock 180000", "cr trading_ac 180000"],
+        "narration": "Being closing stock valued at cost (lower of cost and NRV) brought into the books."
+      },
+      "why": "Closing stock reduces cost of goods sold (raising gross profit) and appears as inventories in current assets. A ₹1 overstatement of closing stock overstates profit by ₹1 — a key audit risk.",
+      "interview": [
+        {
+          "q": "Why does closing stock appear in both the trading account and the balance sheet?",
+          "point": "Because it has two effects: it reduces this year's cost of goods sold and it is an asset carried into next year.",
+          "explanation": "Purchases include goods not yet sold. Crediting closing stock to the trading account removes their cost from this year's COGS (matching), and debiting the Closing Stock account records them as an asset. If closing stock is already adjusted in purchases (given inside the trial balance), it appears only in the balance sheet.",
+          "example": "Purchases ₹10,00,000, opening stock nil, closing stock ₹2,00,000 → COGS ₹8,00,000, and inventories ₹2,00,000 on the balance sheet.",
+          "conclusion": "So closing stock is the bridge between the P&L and the balance sheet for inventory.",
+          "cross": [
+            { "q": "At what value is closing stock shown?", "a": "At the lower of cost and net realisable value, item by item (Ind AS 2 / AS 2)." },
+            { "q": "If closing stock is overstated by ₹50,000 this year, what happens next year?", "a": "This year's profit is overstated by ₹50,000; next year's opening stock is overstated, so next year's profit is understated by ₹50,000 — the error reverses." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l3-cl-01", "type": "entry", "q": "Closing stock at cost is ₹{C}; its net realisable value is ₹{N}. Pass the entry to bring closing stock into the books.", "vars": { "C": [50000, 300000, 5000], "X": [5000, 40000, 1000], "N": "C+X" }, "lines": ["dr closing_stock C", "cr trading_ac C"], "alts": [["dr closing_stock C", "cr pnl C"]], "narration": "Being closing stock valued at cost, being lower than NRV.", "explain": "Lower of cost (₹{C}) and NRV (₹{N}) is ₹{C}. Closing Stock Dr / To Trading A/c." },
+    { "id": "l3-cl-02", "type": "entry", "q": "Closing stock costs ₹{C} but, because of damage, can be sold for only ₹{N}. Pass the entry to bring closing stock into the books.", "vars": { "C": [50000, 300000, 5000], "X": [5000, 30000, 1000], "N": "C-X" }, "lines": ["dr closing_stock N", "cr trading_ac N"], "alts": [["dr closing_stock N", "cr pnl N"]], "narration": "Being closing stock valued at net realisable value, being lower than cost.", "explain": "NRV ₹{N} is lower than cost ₹{C}, so stock is valued at ₹{N}." },
+    { "id": "l3-cl-03", "type": "entry", "q": "Close the Purchases account (balance ₹{P}) and the Wages account (balance ₹{W}) to the Trading account.", "vars": { "P": [200000, 900000, 10000], "W": [20000, 100000, 5000] }, "lines": ["dr trading_ac P+W", "cr purchases P", "cr wages W"], "narration": "Being purchases and wages transferred to the Trading account.", "explain": "Debit balances are closed by crediting each account; the Trading account is debited with the total ₹{=P+W}." },
+    { "id": "l3-cl-04", "type": "entry", "q": "Close the Sales account (balance ₹{S}) to the Trading account.", "vars": { "S": [300000, 1500000, 10000] }, "lines": ["dr sales S", "cr trading_ac S"], "narration": "Being sales transferred to the Trading account.", "explain": "Sales has a credit balance, so it is debited to close it; the Trading account is credited." },
+    { "id": "l3-cl-05", "type": "entry", "q": "Close Rent (₹{R}), Salaries (₹{S}) and Depreciation (₹{D}) to the Profit and Loss account.", "vars": { "R": [20000, 120000, 5000], "S": [50000, 300000, 10000], "D": [10000, 80000, 5000] }, "lines": ["dr pnl R+S+D", "cr rent R", "cr salary S", "cr depreciation D"], "narration": "Being indirect expenses transferred to the P&L account.", "explain": "P&L A/c Dr ₹{=R+S+D}; each expense account is credited to bring it to zero." },
+    { "id": "l3-cl-06", "type": "entry", "q": "Close Commission Received (₹{C}) and Interest Income (₹{I}) to the P&L account.", "vars": { "C": [5000, 50000, 1000], "I": [2000, 30000, 1000] }, "lines": ["dr commission_received C", "dr interest_income I", "cr pnl C+I"], "narration": "Being indirect incomes transferred to the P&L account.", "explain": "Income accounts have credit balances, so they are debited; P&L is credited ₹{=C+I}." },
+    { "id": "l3-cl-07", "type": "entry", "q": "The P&L account shows a net profit of ₹{N}. Transfer it to {owner}'s capital account.", "vars": { "N": [50000, 500000, 5000] }, "lines": ["dr pnl N", "cr capital N"], "narration": "Being net profit for the year transferred to capital account.", "explain": "Profit belongs to the owner and increases capital: P&L Dr / To Capital." },
+    { "id": "l3-cl-08", "type": "entry", "q": "The P&L account shows a net LOSS of ₹{N}. Transfer it to capital.", "vars": { "N": [10000, 100000, 5000] }, "lines": ["dr capital N", "cr pnl N"], "narration": "Being net loss for the year transferred to capital account.", "explain": "A loss reduces capital: Capital Dr / To P&L." },
+    { "id": "l3-cl-09", "type": "entry", "q": "Drawings for the year of ₹{D} are to be closed.", "vars": { "D": [10000, 120000, 1000] }, "lines": ["dr capital D", "cr drawings D"], "narration": "Being drawings transferred to capital account.", "explain": "Drawings reduce capital; they are closed to Capital, never to the P&L." },
+    { "id": "l3-cl-10", "type": "entry", "q": "Gross profit of ₹{G} is transferred from the Trading account to the P&L account.", "vars": { "G": [50000, 600000, 5000] }, "lines": ["dr trading_ac G", "cr pnl G"], "narration": "Being gross profit transferred to the P&L account.", "explain": "The Trading account's credit-side excess (gross profit) is moved to the P&L: Trading Dr / To P&L." },
+    { "id": "l3-cl-11", "type": "numeric", "q": "Opening stock ₹{O}, purchases ₹{P}, carriage inward ₹{C}, closing stock ₹{K}. What is the cost of goods sold?", "vars": { "O": [50000, 150000, 5000], "P": [300000, 900000, 10000], "C": [5000, 20000, 1000], "K": [40000, 200000, 5000] }, "answer": "O+P+C-K", "explain": "COGS = ₹{O} + ₹{P} + ₹{C} − ₹{K} = ₹{=O+P+C-K}." },
+    { "id": "l3-cl-12", "type": "mcq", "q": "Closing stock given INSIDE the trial balance (purchases already adjusted) is shown…", "options": ["Only in the balance sheet", "Only in the trading account", "In both the trading account and the balance sheet", "Nowhere"], "answer": 0, "explain": "If it is in the trial balance, purchases have already been reduced by it, so it appears only as an asset." }
+  ]
+}

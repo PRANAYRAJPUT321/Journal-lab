@@ -1,0 +1,55 @@
+{
+  "id": "l3-brs",
+  "level": 3,
+  "order": 7,
+  "title": "Bank reconciliation statement (BRS)",
+  "summary": "Explain why the cash book bank balance and the bank statement differ: timing items (cheques not presented/cleared) and items the bank recorded first (charges, interest, direct receipts and payments).",
+  "cheats": [
+    "Start with cash book balance (Dr = favourable)",
+    "Add: cheques issued but not yet presented; interest/direct deposits credited by bank only",
+    "Less: cheques deposited but not yet cleared; bank charges/direct debits by bank only; dishonoured cheques",
+    "Result = balance as per pass book (bank statement)",
+    "Update the cash book for bank-only items: Bank Charges Dr / To Bank; Bank Dr / To Interest Income; Bank Dr / To Debtor (direct deposit)",
+    "Timing items (unpresented/uncleared cheques) need NO entry — they clear by themselves"
+  ],
+  "concepts": [
+    {
+      "id": "c-brs",
+      "title": "Why two balances differ",
+      "simple": "Your cash book and the bank's statement record the same money, but not always on the same day. Some cheques you issued haven't reached the bank yet; some charges the bank deducted you haven't recorded yet. A BRS lists these differences so the two balances agree.",
+      "hinglish": "Cash book aur bank statement ka farak samjhao — kuch cheque abhi clear nahi hue, kuch charges humne likhe nahi.",
+      "technical": "A bank reconciliation statement reconciles the bank balance per the cash book with the balance per the bank statement (pass book) on a date. Differences arise from (a) timing differences — cheques issued but not presented, cheques deposited but not cleared; (b) items recorded by the bank but not yet in the cash book — bank charges, interest, direct credits, standing-instruction debits, dishonoured cheques; and (c) errors by either party. Items in (b) and errors in the cash book are corrected by passing entries in the cash book first; the BRS then explains only the remaining timing differences.",
+      "example": "Cash book shows ₹1,20,000 in ICICI Bank. Cheques of ₹30,000 issued to suppliers are not yet presented; a ₹15,000 cheque deposited is not yet cleared; the bank charged ₹500. Pass book = 1,20,000 + 30,000 − 15,000 − 500 = ₹1,34,500. Entry for the bank charges:",
+      "entry": {
+        "lines": ["dr bank_charges 500", "cr bank 500"],
+        "narration": "Being bank charges debited by the bank, now recorded in the cash book."
+      },
+      "why": "The balance sheet shows the corrected cash book balance (cash and cash equivalents). Reconciliations are a key internal control — old unreconciled items can hide fraud or errors, and auditors test them every period.",
+      "interview": [
+        {
+          "q": "Walk me through preparing a bank reconciliation.",
+          "point": "Match the cash book with the bank statement, record bank-only items in the cash book, then reconcile the remaining timing differences.",
+          "explanation": "Tick matching entries in both records. Unticked items in the bank statement (charges, interest, direct receipts/debits, dishonours) are entered in the cash book. Unticked items in the cash book (unpresented and uncleared cheques) become reconciling items in the BRS.",
+          "example": "Adjusted cash book ₹1,19,500 + unpresented cheques ₹30,000 − uncleared deposits ₹15,000 = bank statement ₹1,34,500.",
+          "conclusion": "So after the BRS, the balance sheet shows the correct cash figure and every difference is explained.",
+          "cross": [
+            { "q": "Which balance goes to the balance sheet?", "a": "The adjusted cash book balance — not the bank statement balance, which includes cheques in transit." },
+            { "q": "What does a stale cheque in the BRS mean?", "a": "A cheque older than 3 months is no longer valid; it should be reversed in the cash book (Bank Dr / To Creditor) and reissued if still payable." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l3-br-01", "type": "numeric", "q": "Cash book bank balance ₹{X} (favourable). Cheques issued but not presented ₹{A}. Cheques deposited but not cleared ₹{B}. What is the balance as per pass book?", "vars": { "X": [50000, 300000, 5000], "A": [5000, 40000, 1000], "B": [5000, 30000, 1000] }, "answer": "X+A-B", "explain": "Pass book = ₹{X} + ₹{A} (unpresented cheques not yet deducted by the bank) − ₹{B} (deposits not yet credited) = ₹{=X+A-B}." },
+    { "id": "l3-br-02", "type": "numeric", "q": "Cash book balance ₹{X}. Bank charges ₹{C} and interest credited ₹{D} appear only in the pass book. Cheques issued not presented ₹{A}. Find the pass book balance.", "vars": { "X": [50000, 200000, 5000], "C": [100, 1500, 50], "D": [500, 5000, 100], "A": [5000, 30000, 1000] }, "answer": "X-C+D+A", "explain": "₹{X} − ₹{C} (charges) + ₹{D} (interest) + ₹{A} (unpresented) = ₹{=X-C+D+A}." },
+    { "id": "l3-br-03", "type": "numeric", "q": "Pass book balance ₹{P}. Cheques deposited but not yet cleared ₹{B}; cheques issued but not presented ₹{A}; a customer paid ₹{E} directly into the bank (not in the cash book). What is the balance as per cash book?", "vars": { "P": [100000, 400000, 5000], "B": [5000, 30000, 1000], "A": [5000, 40000, 1000], "E": [2000, 20000, 1000] }, "answer": "P+B-A-E", "explain": "Working back from the pass book: + ₹{B} (deposits the cash book already has) − ₹{A} (cheques the cash book already deducted) − ₹{E} (direct deposit not in the cash book) = ₹{=P+B-A-E}." },
+    { "id": "l3-br-04", "type": "entry", "q": "The bank statement shows interest of ₹{A} credited, not yet recorded in the cash book. Update the cash book.", "vars": { "A": [200, 8000, 100] }, "lines": ["dr bank A", "cr interest_income A"], "narration": "Being interest credited by the bank recorded.", "explain": "Bank ↑ → debit; Interest Income ↑ → credit." },
+    { "id": "l3-br-05", "type": "entry", "q": "The bank statement shows ₹{A} deposited directly by {customer}. Record it in the cash book.", "vars": { "A": [5000, 60000, 1000] }, "lines": ["dr bank A", "cr debtors A"], "narration": "Being amount deposited directly by {customer} recorded.", "explain": "Bank ↑; the debtor is cleared." },
+    { "id": "l3-br-06", "type": "entry", "q": "The bank paid an insurance premium of ₹{A} under a standing instruction; it is not in the cash book yet.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr insurance A", "cr bank A"], "narration": "Being insurance premium paid by bank under standing instruction.", "explain": "Insurance (expense) ↑; Bank ↓." },
+    { "id": "l3-br-07", "type": "mcq", "q": "Which item needs NO entry in the cash book while reconciling?", "options": ["Cheques issued but not yet presented", "Bank charges debited by the bank", "Interest credited by the bank", "A customer's cheque dishonoured"], "answer": 0, "explain": "Unpresented cheques are a timing difference already recorded in the cash book; the bank will record them when presented." },
+    { "id": "l3-br-08", "type": "mcq", "q": "An overdraft as per cash book means…", "options": ["A credit balance in the bank column of the cash book", "A debit balance in the bank column of the cash book", "A credit balance in the pass book", "Cash in hand is negative"], "answer": 0, "explain": "In the business's books, Bank is an asset; a credit balance means money is owed to the bank. (In the pass book, an overdraft appears as a debit balance.)" },
+    { "id": "l3-br-09", "type": "numeric", "q": "Overdraft as per cash book ₹{X}. Cheques issued not presented ₹{A}. Cheques deposited not cleared ₹{B}. What is the overdraft as per pass book? (Assume the result is still an overdraft.)", "vars": { "X": [100000, 300000, 10000], "A": [5000, 30000, 1000], "B": [5000, 30000, 1000] }, "answer": "X-A+B", "explain": "Working in overdraft terms: unpresented cheques reduce the bank's overdraft (−₹{A}); uncleared deposits increase it (+₹{B}). Overdraft per pass book = ₹{=X-A+B}." },
+    { "id": "l3-br-10", "type": "entry", "q": "A cheque of ₹{A} from {customer}, recorded in the cash book, was dishonoured as per the bank statement.", "vars": { "A": [5000, 50000, 1000] }, "lines": ["dr debtors A", "cr bank A"], "narration": "Being cheque of {customer} dishonoured as per bank statement.", "explain": "Reverse the receipt: debtor ↑, Bank ↓." }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "l5-deferred-tax",
+  "level": 5,
+  "order": 7,
+  "title": "Deferred tax: DTA and DTL (Ind AS 12)",
+  "summary": "Deferred tax = temporary difference (carrying amount vs tax base) × tax rate. Taxable differences create DTL; deductible differences and unused tax losses create DTA (if recoverable).",
+  "cheats": [
+    "Temporary difference = Carrying amount − Tax base (balance sheet approach)",
+    "Asset: carrying > tax base → taxable difference → DTL",
+    "Asset: carrying < tax base → deductible difference → DTA",
+    "Liability (e.g. provision allowed only when paid): carrying > tax base → DTA",
+    "Create DTL: Tax Expense Dr / To DTL. Create DTA: DTA Dr / To Tax Expense",
+    "Permanent differences (e.g. penalties, exempt income) → no deferred tax",
+    "DTA only if probable future taxable profit; use enacted/substantively enacted rates"
+  ],
+  "concepts": [
+    {
+      "id": "c-ind-as-12",
+      "title": "Why book profit and taxable profit differ",
+      "simple": "Tax law and accounting sometimes count the same income or expense in different years. Deferred tax records today the tax effect that will reverse in future — a liability if you will pay more tax later, an asset if you will pay less.",
+      "hinglish": "Books aur tax mein timing ka farak → aage zyada tax dena (DTL) ya kam dena (DTA).",
+      "technical": "Ind AS 12 uses the balance sheet liability method. A temporary difference is the difference between the carrying amount of an asset or liability and its tax base. Taxable temporary differences give rise to deferred tax liabilities; deductible temporary differences, unused tax losses and unused tax credits give rise to deferred tax assets, recognised to the extent it is probable that taxable profit will be available. Measurement uses tax rates enacted or substantively enacted at the reporting date; deferred tax is not discounted. Tax effects follow the underlying item (P&L, OCI or equity). DTA and DTL are offset when there is a legal right of set-off and they relate to the same tax authority.",
+      "example": "Deccan Steel Ltd's machine: carrying amount ₹80 lakh (book SLM), tax WDV ₹60 lakh. Taxable temporary difference ₹20 lakh × 25% = DTL ₹5 lakh.",
+      "entry": {
+        "lines": ["dr tax_expense 500000", "cr dtl 500000"],
+        "narration": "Being deferred tax liability on depreciation difference (₹20 lakh × 25%)."
+      },
+      "why": "Tax expense in the P&L = current tax + deferred tax, giving a sensible effective tax rate. DTA/DTL appear as non-current items and are a frequent interview and audit topic.",
+      "usgaap": "US GAAP (ASC 740) also uses the balance sheet approach but recognises all DTAs and then records a valuation allowance if realisation is not more likely than not.",
+      "interview": [
+        {
+          "q": "Give an example of a DTA and a DTL.",
+          "point": "DTL arises when tax depreciation runs ahead of book depreciation; DTA arises when an expense is allowed for tax only later, such as a provision for doubtful debts.",
+          "explanation": "Accelerated tax depreciation lowers current taxable profit, so more tax will be paid when the difference reverses — a liability. A provision for doubtful debts is deducted in the books now but for tax only when written off, so less tax will be paid later — an asset.",
+          "example": "PDD ₹10 lakh, tax base nil, rate 25% → DTA ₹2.5 lakh: DTA Dr / To Tax Expense ₹2,50,000.",
+          "conclusion": "So deferred tax matches the tax charge with the accounting profit of each period.",
+          "cross": [
+            { "q": "Does a penalty paid create deferred tax?", "a": "No. Penalties are never deductible — a permanent difference — so no deferred tax arises." },
+            { "q": "When can a DTA on losses be recognised?", "a": "Only to the extent it is probable that future taxable profits will be available; convincing evidence is required if there is a history of recent losses." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-dt-01", "type": "entry", "q": "A machine has a carrying amount of ₹{C} in the books and a tax base (tax WDV) of ₹{T}. Tax rate 25%. No opening deferred tax. Record the deferred tax.", "vars": { "T": [400000, 1000000, 20000], "X": [40000, 200000, 20000], "C": "T+X" }, "lines": ["dr tax_expense (C-T)*0.25", "cr dtl (C-T)*0.25"], "narration": "Being deferred tax liability on taxable temporary difference.", "explain": "Carrying amount > tax base → taxable temporary difference ₹{=C-T} × 25% = DTL ₹{=(C-T)*0.25}." },
+    { "id": "l5-dt-02", "type": "entry", "q": "A provision for doubtful debts of ₹{P} is deductible for tax only when the debts are written off (tax base of the provision: nil). Tax rate 25%. Record the deferred tax.", "vars": { "P": [40000, 400000, 20000] }, "lines": ["dr dta P*0.25", "cr tax_expense P*0.25"], "narration": "Being deferred tax asset on provision for doubtful debts.", "explain": "Deductible temporary difference ₹{P} × 25% = DTA ₹{=P*0.25}, assuming future taxable profits are probable." },
+    { "id": "l5-dt-03", "type": "numeric", "q": "Carrying amount of PPE ₹{C}; tax base ₹{T}; tax rate 25%. Opening DTL was ₹{O}. What is the deferred tax expense for the year?", "vars": { "T": [400000, 1000000, 20000], "X": [100000, 300000, 20000], "C": "T+X", "O": [5000, 20000, 1000] }, "answer": "(C-T)*0.25-O", "explain": "Closing DTL = ₹{=C-T} × 25% = ₹{=(C-T)*0.25}. Expense = closing − opening ₹{O} = ₹{=(C-T)*0.25-O}." },
+    { "id": "l5-dt-04", "type": "mcq", "q": "A company pays a penalty of ₹2 lakh for late GST filing, which is not tax-deductible. This creates…", "options": ["No deferred tax (permanent difference)", "A DTA", "A DTL", "A contingent liability"], "answer": 0, "explain": "Non-deductible items never reverse, so they affect the effective tax rate but not deferred tax." },
+    { "id": "l5-dt-05", "type": "mcq", "q": "Tax depreciation is higher than book depreciation in early years. This results in…", "options": ["A deferred tax liability", "A deferred tax asset", "No deferred tax", "A permanent difference"], "answer": 0, "explain": "The asset's carrying amount exceeds its tax base, so more tax is payable in future — DTL." },
+    { "id": "l5-dt-06", "type": "mcq", "q": "A company has carried-forward tax losses but expects losses for the foreseeable future. Under Ind AS 12, a DTA on these losses…", "options": ["Is not recognised", "Is recognised in full", "Is recognised as a contingent asset", "Is offset against share capital"], "answer": 0, "explain": "A DTA is recognised only to the extent future taxable profit is probable." },
+    { "id": "l5-dt-07", "type": "numeric", "q": "Accounting profit ₹{P}. Tax rate 25%. Of the profit, ₹{E} is permanently exempt income. Ignoring other differences, what is the effective tax rate (in %)?", "vars": { "P": [1000000, 4000000, 100000], "E": [50000, 200000, 50000] }, "answer": "round((P-E)*0.25/P*100,2)", "unit": "%", "tolerance": 0.05, "explain": "Tax = (₹{P} − ₹{E}) × 25% = ₹{=(P-E)*0.25}. Effective rate = tax ÷ accounting profit = {=round((P-E)*0.25/P*100,2)}%." }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "l3-outstanding-prepaid",
+  "level": 3,
+  "order": 1,
+  "title": "Outstanding and prepaid expenses",
+  "summary": "Expense incurred but unpaid → Outstanding (liability). Expense paid for a future period → Prepaid (asset). Both make the P&L show only this period's cost.",
+  "cheats": [
+    "Outstanding expense: Expense A/c Dr / To Outstanding Expenses A/c",
+    "Paid next year: Outstanding Expenses A/c Dr / To Bank A/c",
+    "Prepaid expense: Prepaid Expenses A/c Dr / To Expense A/c",
+    "Next year (expired): Expense A/c Dr / To Prepaid Expenses A/c",
+    "P&L charge = Paid + Closing outstanding − Opening outstanding − Closing prepaid + Opening prepaid"
+  ],
+  "concepts": [
+    {
+      "id": "c-outstanding",
+      "title": "Accrual basis: match the cost to the period",
+      "simple": "Profit for a year must include the costs of that year, whether you paid them or not. If March salary is paid in April, it is still a March cost — so you record it as outstanding. If you paid next year's insurance this year, that part is not this year's cost — so you move it to prepaid.",
+      "hinglish": "Iss saal ka kharcha iss saal mein — chahe paisa baad mein do (outstanding) ya pehle de diya (prepaid).",
+      "technical": "Under the accrual basis and matching concept, expenses are recognised in the period in which they are incurred. An outstanding (accrued) expense is a present obligation for services received but not paid — a current liability. A prepaid expense is a payment for future benefits — a current asset — that is expensed as the benefit is consumed. These are recorded through adjusting entries at the reporting date.",
+      "example": "Iyer Enterprises (year ending 31 March 2026) pays an annual fire insurance premium of ₹24,000 on 1 October 2025. Only 6 months (October–March) belong to FY 2025-26, so ₹12,000 is prepaid.",
+      "entry": {
+        "lines": ["dr prepaid 12000", "cr insurance 12000"],
+        "narration": "Being insurance premium for 1 April 2026 to 30 September 2026 treated as prepaid."
+      },
+      "why": "Outstanding expenses increase expenses and current liabilities; prepaid expenses reduce expenses and add to other current assets. Missing them misstates profit — a classic cut-off issue in audits.",
+      "interview": [
+        {
+          "q": "What is the difference between an outstanding expense and a prepaid expense?",
+          "point": "Outstanding = used but not paid (liability); prepaid = paid but not yet used (asset).",
+          "explanation": "Both adjust cash payments to the accrual basis. Outstanding expenses add the unpaid cost of this period; prepaid expenses remove the cost that belongs to the next period.",
+          "example": "Rent ₹20,000 per month, March rent unpaid → Rent Dr / To Outstanding Rent ₹20,000. Annual AMC of ₹60,000 paid on 1 January → ₹45,000 (9 months) is prepaid at 31 March.",
+          "conclusion": "So both make the P&L show exactly 12 months of cost, and the balance sheet shows what is owed or prepaid.",
+          "cross": [
+            { "q": "What is a reversing entry?", "a": "An entry passed on the first day of the next period that reverses an accrual, so the actual payment can be booked normally to the expense account without double counting." },
+            { "q": "Under Ind AS, what are these called?", "a": "Accrued expenses are 'other financial liabilities' or 'other current liabilities'; prepayments are 'other current assets'." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l3-op-01", "type": "entry", "q": "Salaries of ₹{A} for March are unpaid at the year end (31 March).", "vars": { "A": [20000, 200000, 5000] }, "lines": ["dr salary A", "cr outstanding_expenses A"], "narration": "Being salaries for March outstanding at year end.", "explain": "The salary belongs to this year → debit Salaries. It is owed → credit Outstanding Expenses (liability)." },
+    { "id": "l3-op-02", "type": "entry", "q": "On 1 October the annual insurance premium of ₹{P} was paid for 12 months. Pass the adjusting entry on 31 March for the unexpired portion.", "vars": { "P": [12000, 120000, 1200] }, "lines": ["dr prepaid P/2", "cr insurance P/2"], "narration": "Being insurance for 6 months (April–September) treated as prepaid.", "explain": "6 of the 12 months fall in the next year: ₹{P} × 6/12 = ₹{=P/2} is prepaid (asset), so the Insurance expense is reduced." },
+    { "id": "l3-op-03", "type": "entry", "q": "Annual software subscription of ₹{P} was paid on 1 {S} for 12 months. Pass the adjusting entry at 31 March for the unexpired part ({M} months).", "vars": { "P": [12000, 120000, 1200], "S": { "pick": ["January"] }, "M": 9 }, "lines": ["dr prepaid P*M/12", "cr office_expenses P*M/12"], "narration": "Being software subscription for April–December treated as prepaid.", "explain": "Paid on 1 January for a year, so April–December (9 months) belong to next year: ₹{P} × 9/12 = ₹{=P*M/12} is prepaid." },
+    { "id": "l3-op-04", "type": "entry", "q": "Last year's outstanding rent of ₹{A} was paid by bank in April.", "vars": { "A": [10000, 80000, 1000] }, "lines": ["dr outstanding_expenses A", "cr bank A"], "narration": "Being outstanding rent of last year paid.", "explain": "The expense was already booked last year. Paying now clears the liability — Rent is not debited again." },
+    { "id": "l3-op-05", "type": "numeric", "q": "Rent paid during the year was ₹{P}. Rent outstanding at year end is ₹{C} and at the start of the year was ₹{O}. What rent should be charged to the P&L?", "vars": { "P": [100000, 300000, 10000], "C": [10000, 30000, 1000], "O": [5000, 25000, 1000] }, "answer": "P+C-O", "explain": "Charge = paid ₹{P} + closing outstanding ₹{C} − opening outstanding ₹{O} (which was last year's cost) = ₹{=P+C-O}." },
+    { "id": "l3-op-06", "type": "numeric", "q": "Insurance paid during the year ₹{P}; prepaid at the start ₹{O}; prepaid at the end ₹{C}. What is the insurance expense for the year?", "vars": { "P": [20000, 80000, 1000], "O": [2000, 8000, 500], "C": [3000, 12000, 500] }, "answer": "P+O-C", "explain": "Expense = paid ₹{P} + opening prepaid ₹{O} (used this year) − closing prepaid ₹{C} (belongs to next year) = ₹{=P+O-C}." },
+    { "id": "l3-op-07", "type": "mcq", "q": "Outstanding wages are shown in the balance sheet as…", "options": ["A current liability", "A current asset", "A deduction from wages in the P&L", "Part of capital"], "answer": 0, "explain": "Wages earned by workers but unpaid are owed — a current liability. In the P&L they are added to wages." },
+    { "id": "l3-op-08", "type": "mcq", "q": "Which concept requires outstanding expenses to be recorded?", "options": ["Accrual / matching", "Going concern", "Money measurement", "Business entity"], "answer": 0, "explain": "Expenses are recognised when incurred and matched with the revenue of that period, not when paid." },
+    { "id": "l3-op-09", "type": "impact", "q": "At year end, electricity of ₹{A} for March is unpaid. Show the effect of the adjusting entry.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr electricity A", "cr outstanding_expenses A"], "explain": "Expense ↑ and liability ↑. Profit falls by ₹{A}." },
+    { "id": "l3-op-10", "type": "impact", "q": "At year end, insurance of ₹{A} paid this year relates to next year. Show the effect of the adjusting entry.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr prepaid A", "cr insurance A"], "explain": "Asset (prepaid) ↑ and expense ↓. Profit rises by ₹{A}." },
+    { "id": "l3-op-11", "type": "error", "q": "At year end, audit fees of ₹{A} for the year were unpaid. The accountant passed the entry shown. Write the correct adjusting entry.", "vars": { "A": [20000, 100000, 5000] }, "wrong": ["dr outstanding_expenses A", "cr audit_fee A"], "lines": ["dr audit_fee A", "cr outstanding_expenses A"], "narration": "Being audit fees for the year provided for.", "explain": "The expense must be debited and the liability credited. The reversed entry understates expenses by ₹{=A*2} relative to the correct position." }
+  ]
+}

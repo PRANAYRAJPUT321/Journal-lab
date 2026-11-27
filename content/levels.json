@@ -1,0 +1,11 @@
+{
+  "unlock": { "accuracy": 0.8, "minAttempts": 20 },
+  "levels": [
+    { "n": 1, "title": "Foundations", "blurb": "Accounting equation, the five account types, the golden rules, journal → ledger → trial balance, T-accounts." },
+    { "n": 2, "title": "Everyday transactions", "blurb": "Purchases, sales, returns, discounts, capital, drawings, bank, GST, TDS, salary, rent, loans." },
+    { "n": 3, "title": "Adjusting and closing", "blurb": "Outstanding and prepaid items, accruals, depreciation, bad debts, provisions, closing entries, rectification, BRS." },
+    { "n": 4, "title": "Final accounts and principles", "blurb": "Trading, P&L and balance sheet with adjustments; accounting principles; effect of errors; Schedule III." },
+    { "n": 5, "title": "Advanced / corporate (Ind AS)", "blurb": "Shares, debentures, bonds at EIR, inventory, revenue, leases, provisions, deferred tax, foreign currency, impairment, consolidation." },
+    { "n": 6, "title": "Professional tracks", "blurb": "Fund accounting and NAV, the audit view (assertions), and the month-end close." }
+  ]
+}

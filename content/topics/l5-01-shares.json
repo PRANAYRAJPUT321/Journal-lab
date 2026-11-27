@@ -1,0 +1,58 @@
+{
+  "id": "l5-shares",
+  "level": 5,
+  "order": 1,
+  "title": "Share issue, calls in arrears, forfeiture and reissue",
+  "summary": "Money comes in stages (application, allotment, calls); premium goes to Securities Premium; unpaid calls lead to forfeiture; forfeited shares can be reissued and the net gain goes to Capital Reserve.",
+  "cheats": [
+    "Application money received: Bank Dr / To Share Application",
+    "Transfer on allotment: Share Application Dr / To Share Capital",
+    "Allotment due (with premium): Share Allotment Dr / To Share Capital + To Securities Premium",
+    "Call due: Share First Call Dr / To Share Capital",
+    "Call received with arrears: Bank Dr + Calls in Arrears Dr / To Share First Call",
+    "Forfeiture (par): Share Capital Dr (called up) / To Share Forfeiture (received) + To Calls in Arrears/Call A/c (unpaid)",
+    "Reissue at discount: Bank Dr + Share Forfeiture Dr / To Share Capital",
+    "Balance on reissued shares: Share Forfeiture Dr / To Capital Reserve"
+  ],
+  "concepts": [
+    {
+      "id": "c-shares",
+      "title": "Issuing shares in stages",
+      "simple": "A company often collects the share price in parts: some with the application, some on allotment and the rest in calls. Any amount above face value is a premium and is kept separately. If a shareholder does not pay a call, the company can cancel (forfeit) the shares and keep what was paid.",
+      "hinglish": "Share ka paisa kishton mein aata hai; face value se upar wala hissa premium; call nahi bhara to share zabt (forfeit).",
+      "technical": "Under the Companies Act, 2013, share capital is credited only with the face (nominal) value called up; amounts above face value are credited to Securities Premium (Section 52), which may be used only for specified purposes such as issuing fully paid bonus shares, writing off preliminary expenses or share issue expenses, premium on redemption, and buy-back. Unpaid calls are shown as calls in arrears and deducted from called-up capital. On forfeiture, share capital is debited with the amount called up, the amount received is credited to Share Forfeiture and unpaid amounts are credited to the respective call accounts. On reissue, the discount allowed cannot exceed the amount forfeited on those shares; the remaining forfeiture balance on reissued shares is transferred to Capital Reserve. Under Ind AS 32, equity shares are equity instruments; transaction costs are deducted from equity.",
+      "example": "Vedant Industries Ltd issues 1,00,000 equity shares of ₹10 each at ₹12: ₹3 on application, ₹5 on allotment (including ₹2 premium), ₹4 on first and final call.",
+      "entry": {
+        "lines": ["dr share_allotment 500000", "cr share_capital 300000", "cr securities_premium 200000"],
+        "narration": "Being allotment money due on 1,00,000 equity shares @ ₹5 per share including ₹2 premium."
+      },
+      "why": "Share capital and securities premium appear in equity (Schedule III: equity share capital and other equity). Calls in arrears reduce paid-up capital; forfeiture and capital reserve are disclosed in notes.",
+      "usgaap": "US GAAP records par value in Common Stock and the excess in Additional Paid-in Capital (APIC); staged calls and forfeiture are uncommon in US practice.",
+      "interview": [
+        {
+          "q": "Explain the accounting for forfeiture and reissue of shares.",
+          "point": "Forfeiture cancels shares for non-payment; reissue sells them again, and any net gain is a capital profit.",
+          "explanation": "On forfeiture, reverse the called-up capital, credit the money received to Share Forfeiture and close the unpaid call. On reissue, credit share capital with the paid-up value, debit any discount to Share Forfeiture, and transfer the remaining forfeiture on those shares to Capital Reserve.",
+          "example": "100 shares of ₹10 fully called, final call ₹3 unpaid → Share Capital Dr ₹1,000 / To Share Forfeiture ₹700, To Final Call ₹300. Reissued at ₹8 → Bank Dr ₹800, Share Forfeiture Dr ₹200 / To Share Capital ₹1,000. Then Share Forfeiture Dr ₹500 / To Capital Reserve ₹500.",
+          "conclusion": "So the company never loses capital: the forfeited amount absorbs the reissue discount and the rest becomes capital reserve.",
+          "cross": [
+            { "q": "Can securities premium be used to pay dividends?", "a": "No. Section 52 restricts its use to purposes like bonus shares, writing off issue expenses or premium on redemption, and buy-back." },
+            { "q": "What is the maximum discount on reissue?", "a": "The amount forfeited on those shares (the amount originally paid on them, excluding any premium already received)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-sh-01", "type": "entry", "q": "{company} received application money of ₹{A} per share on {N} equity shares.", "vars": { "N": [50000, 200000, 10000], "A": { "pick": [2, 3, 4] } }, "lines": ["dr bank N*A", "cr share_application N*A"], "narration": "Being application money received on {N} shares @ ₹{A}.", "explain": "Bank ↑ ₹{=N*A}. Until allotment, the money is held in Share Application (a liability)." },
+    { "id": "l5-sh-02", "type": "entry", "q": "{company} transfers application money of ₹{A} per share on {N} allotted shares (face value ₹10) to share capital.", "vars": { "N": [50000, 200000, 10000], "A": { "pick": [2, 3] } }, "lines": ["dr share_application N*A", "cr share_capital N*A"], "narration": "Being application money on {N} shares transferred to share capital.", "explain": "On allotment, the application money becomes share capital: Share Application Dr / To Share Capital ₹{=N*A}." },
+    { "id": "l5-sh-03", "type": "entry", "q": "Allotment money is due on {N} shares of ₹10 each issued at a premium of ₹{P}: ₹{A} per share on allotment, including the full premium.", "vars": { "N": [50000, 200000, 10000], "P": { "pick": [2, 5] }, "A": "P+3" }, "lines": ["dr share_allotment N*A", "cr share_capital N*3", "cr securities_premium N*P"], "narration": "Being allotment money due including premium of ₹{P} per share.", "explain": "Per share ₹{A} = ₹3 capital + ₹{P} premium. Allotment due ₹{=N*A}; capital ₹{=N*3}; securities premium ₹{=N*P}." },
+    { "id": "l5-sh-04", "type": "entry", "q": "The first call of ₹{C} per share on {N} shares was received, except on {M} shares whose holder did not pay. The company uses a Calls in Arrears account.", "vars": { "N": [50000, 100000, 10000], "M": [100, 900, 100], "C": { "pick": [2, 3] } }, "lines": ["dr bank (N-M)*C", "dr calls_in_arrears M*C", "cr share_first_call N*C"], "narration": "Being first call money received except on {M} shares.", "explain": "Call due ₹{=N*C} is closed. Bank receives ₹{=(N-M)*C}; ₹{=M*C} unpaid goes to Calls in Arrears." },
+    { "id": "l5-sh-05", "type": "entry", "q": "{M} shares of ₹10 each (fully called up, issued at par) are forfeited for non-payment of the final call of ₹{F} per share. The company does not use a Calls in Arrears account.", "vars": { "M": [100, 1000, 100], "F": { "pick": [2, 3, 4] } }, "lines": ["dr share_capital M*10", "cr share_forfeiture M*(10-F)", "cr share_final_call M*F"], "alts": [["dr share_capital M*10", "cr share_forfeiture M*(10-F)", "cr calls_in_arrears M*F"]], "narration": "Being {M} shares forfeited for non-payment of final call.", "explain": "Cancel called-up capital ₹{=M*10}; amount received ₹{=M*(10-F)} goes to Share Forfeiture; the unpaid call ₹{=M*F} closes the Final Call account." },
+    { "id": "l5-sh-06", "type": "entry", "q": "{M} forfeited shares of ₹10 each (₹{R} per share had been received) are reissued as fully paid at ₹{S} per share.", "vars": { "M": [100, 1000, 100], "R": { "pick": [6, 7, 8] }, "S": { "pick": [8, 9] } }, "lines": ["dr bank M*S", "dr share_forfeiture M*(10-S)", "cr share_capital M*10"], "narration": "Being {M} forfeited shares reissued as fully paid @ ₹{S}.", "explain": "Share capital is credited at the full ₹10. The discount ₹{=10-S} per share (₹{=M*(10-S)}) is debited to Share Forfeiture — it cannot exceed the ₹{R} forfeited per share." },
+    { "id": "l5-sh-07", "type": "entry", "q": "On {M} reissued shares, ₹{R} per share had been forfeited and a discount of ₹{D} per share was allowed on reissue. Transfer the balance to the right account.", "vars": { "M": [100, 1000, 100], "R": { "pick": [6, 7, 8] }, "D": { "pick": [1, 2] } }, "lines": ["dr share_forfeiture M*(R-D)", "cr capital_reserve M*(R-D)"], "narration": "Being profit on reissue of forfeited shares transferred to capital reserve.", "explain": "Forfeited ₹{=M*R} − discount ₹{=M*D} = ₹{=M*(R-D)} capital profit → Capital Reserve." },
+    { "id": "l5-sh-08", "type": "mcq", "q": "Securities premium can be used for…", "options": ["Issuing fully paid bonus shares", "Paying equity dividend", "Writing off trade losses", "Paying managerial remuneration"], "answer": 0, "explain": "Section 52(2) permits uses such as bonus shares, writing off preliminary/issue expenses, premium on redemption of debentures/preference shares and buy-back — not dividends." },
+    { "id": "l5-sh-09", "type": "mcq", "q": "Calls in arrears are shown in the balance sheet…", "options": ["As a deduction from called-up share capital", "As a current asset", "As other equity", "As a current liability"], "answer": 0, "explain": "Paid-up capital = called-up capital − calls in arrears (in the share capital note)." },
+    { "id": "l5-sh-10", "type": "numeric", "q": "{M} shares of ₹10 each issued at par, on which ₹{R} per share was received, were forfeited. {K} of them were reissued at ₹8 per share fully paid. What amount is transferred to Capital Reserve?", "vars": { "M": [200, 1000, 100], "R": { "pick": [5, 6, 7] }, "K": "M/2" }, "answer": "K*R-K*2", "explain": "Only reissued shares: forfeited ₹{R} × {K} = ₹{=K*R}, less discount ₹2 × {K} = ₹{=K*2}. Capital Reserve = ₹{=K*R-K*2}. The forfeiture on the other {=M-K} shares stays in Share Forfeiture." }
+  ]
+}

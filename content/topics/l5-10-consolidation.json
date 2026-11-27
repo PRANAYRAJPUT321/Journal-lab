@@ -1,0 +1,53 @@
+{
+  "id": "l5-consolidation",
+  "level": 5,
+  "order": 10,
+  "title": "Consolidation basics and intercompany elimination",
+  "summary": "Combine parent and subsidiary line by line, eliminate the parent's investment against the subsidiary's equity (goodwill and NCI), and remove all intercompany sales, balances and unrealised profit.",
+  "cheats": [
+    "Control (Ind AS 110): power + exposure to variable returns + ability to use power to affect returns",
+    "Goodwill = Consideration + NCI − Fair value of net identifiable assets",
+    "Elimination: Subsidiary's equity Dr + Goodwill Dr / To Investment in Subsidiary + To NCI",
+    "Intercompany sales: Revenue Dr / To Purchases (COGS)",
+    "Intercompany balances: Payable Dr / To Receivable",
+    "Unrealised profit in closing stock: COGS Dr / To Inventory (profit on goods still held)",
+    "Profit on cost-plus x%: unrealised = Closing stock × x ÷ (100 + x)"
+  ],
+  "concepts": [
+    {
+      "id": "c-consolidation",
+      "title": "Group accounts as one economic entity",
+      "simple": "A group of companies is reported as if it were one business. You add up their accounts, then remove anything that is just money moving inside the group — like the parent selling to its own subsidiary — because the group has not earned anything from itself.",
+      "hinglish": "Group ko ek hi company maano — andar-andar ke len-den hata do.",
+      "technical": "Under Ind AS 110, a parent presents consolidated financial statements combining like items of assets, liabilities, equity, income, expenses and cash flows of the parent and its subsidiaries. The carrying amount of the parent's investment is eliminated against its share of the subsidiary's equity; under Ind AS 103 the acquiree's identifiable net assets are measured at fair value, non-controlling interest at fair value or at the proportionate share of net assets, and goodwill (or a bargain purchase gain in capital reserve) is recognised. Intragroup balances, transactions, income, expenses and unrealised profits/losses are eliminated in full (Ind AS 110 B86); deferred tax arises on the elimination of unrealised profit (Ind AS 12).",
+      "example": "Sunrise Ltd sold goods costing ₹8 lakh to its 100% subsidiary for ₹10 lakh. At year end the subsidiary still holds ₹5 lakh of these goods. Eliminate ₹10 lakh of sales and purchases, and unrealised profit of ₹5 lakh × 2/10 = ₹1 lakh from inventory.",
+      "entry": {
+        "lines": ["dr cogs 100000", "cr inventory 100000"],
+        "narration": "Being unrealised profit on intragroup inventory eliminated on consolidation."
+      },
+      "why": "Without eliminations, group revenue, receivables and payables would be inflated and profit overstated by sales to itself. Consolidation is core to financial reporting and audit roles in listed groups.",
+      "usgaap": "US GAAP (ASC 810) uses a voting interest / variable interest entity model to determine control and requires full goodwill (NCI at fair value); Ind AS permits NCI at proportionate share of net assets as an option.",
+      "interview": [
+        {
+          "q": "Why do we eliminate intercompany transactions in consolidation?",
+          "point": "Because the group cannot trade with or earn profit from itself.",
+          "explanation": "Consolidated statements present the group as a single economic entity. Sales between members, balances owed between them and profit on goods still within the group would overstate revenue, assets and profit if not removed.",
+          "example": "Parent sells to subsidiary for ₹10 lakh (cost ₹8 lakh); subsidiary has not sold them on. Group revenue drops by ₹10 lakh and inventory is reduced by ₹2 lakh unrealised profit.",
+          "conclusion": "So only transactions with outsiders appear in group results.",
+          "cross": [
+            { "q": "If the subsidiary is 80% owned, do you eliminate 80% or 100% of intragroup sales?", "a": "100%. Intragroup transactions are eliminated in full; the NCI bears its share of unrealised profit only when the subsidiary is the seller (upstream)." },
+            { "q": "What if consideration is less than net assets?", "a": "Under Ind AS 103, after reassessment, the bargain purchase gain is recognised in OCI and accumulated in capital reserve (or directly in capital reserve where there is no clear evidence of a bargain)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-cn-01", "type": "entry", "q": "During the year the parent sold goods worth ₹{S} to its subsidiary. Pass the consolidation elimination for the intercompany sale (all goods sold on to outsiders).", "vars": { "S": [100000, 2000000, 50000] }, "lines": ["dr sales S", "cr purchases S"], "alts": [["dr sales S", "cr cogs S"]], "narration": "Being intragroup sales eliminated.", "explain": "Group revenue and group purchases/COGS both fall by ₹{S}; group profit is unchanged because the goods were sold to outsiders." },
+    { "id": "l5-cn-02", "type": "entry", "q": "At year end the subsidiary owes the parent ₹{A} for goods supplied. Eliminate the intercompany balances.", "vars": { "A": [50000, 1000000, 10000] }, "lines": ["dr creditors A", "cr debtors A"], "narration": "Being intragroup receivable and payable eliminated.", "explain": "The group owes nothing to itself: remove ₹{A} from both payables and receivables." },
+    { "id": "l5-cn-03", "type": "entry", "q": "The parent sells to its subsidiary at cost plus 25%. Goods invoiced at ₹{Y} remain in the subsidiary's closing stock. Eliminate the unrealised profit.", "vars": { "Y": [50000, 1000000, 25000] }, "lines": ["dr cogs Y/5", "cr inventory Y/5"], "narration": "Being unrealised profit in closing stock eliminated.", "explain": "Profit = 25/125 of the invoice price = ₹{Y} ÷ 5 = ₹{=Y/5}. It is unrealised until sold outside the group, so reduce inventory and group profit." },
+    { "id": "l5-cn-04", "type": "entry", "q": "The parent paid ₹{C} for 80% of a subsidiary whose identifiable net assets (fair value) — represented here by its equity — total ₹{NA}. NCI is measured at its proportionate share of net assets. Pass the consolidation elimination.", "vars": { "NA": [1000000, 3000000, 100000], "GW": [50000, 300000, 10000], "C": "NA*0.8+GW" }, "lines": ["dr share_capital NA", "dr goodwill GW", "cr investment_in_sub C", "cr nci NA*0.2"], "narration": "Being investment in subsidiary eliminated against its equity; goodwill and NCI recognised.", "explain": "NCI = 20% × ₹{NA} = ₹{=NA*0.2}. Goodwill = ₹{C} + ₹{=NA*0.2} − ₹{NA} = ₹{GW}. (Here 'Equity Share Capital' stands for the subsidiary's total equity at acquisition.)" },
+    { "id": "l5-cn-05", "type": "numeric", "q": "Consideration ₹{C} for 70% of a subsidiary. Fair value of identifiable net assets ₹{NA}. NCI at proportionate share. What is goodwill?", "vars": { "NA": [1000000, 4000000, 100000], "GW": [50000, 500000, 10000], "C": "NA*0.7+GW" }, "answer": "C+NA*0.3-NA", "explain": "Goodwill = ₹{C} + NCI ₹{=NA*0.3} − ₹{NA} = ₹{=C+NA*0.3-NA}." },
+    { "id": "l5-cn-06", "type": "mcq", "q": "Under Ind AS 110, control requires…", "options": ["Power, exposure to variable returns, and ability to use power to affect those returns", "More than 50% of shares in all cases", "A board seat", "Significant influence"], "answer": 0, "explain": "Ownership of more than half the voting rights usually gives control, but the test is the three-element definition. Significant influence indicates an associate (Ind AS 28)." }
+  ]
+}

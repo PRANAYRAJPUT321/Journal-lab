@@ -1,0 +1,59 @@
+{
+  "id": "l1-golden",
+  "level": 1,
+  "order": 3,
+  "title": "Golden rules: personal, real, nominal",
+  "summary": "Personal: Dr the receiver, Cr the giver. Real: Dr what comes in, Cr what goes out. Nominal: Dr expenses and losses, Cr incomes and gains.",
+  "cheats": [
+    "Personal A/c → Debit the receiver, Credit the giver",
+    "Real A/c → Debit what comes in, Credit what goes out",
+    "Nominal A/c → Debit all expenses and losses, Credit all incomes and gains",
+    "Personal types: natural (Ramesh), artificial (Bank, ABC Ltd), representative (Outstanding rent, Prepaid insurance)",
+    "Real types: tangible (Cash, Machinery), intangible (Goodwill, Patents)"
+  ],
+  "concepts": [
+    {
+      "id": "c-golden",
+      "title": "The three golden rules (traditional approach)",
+      "simple": "The traditional approach sorts accounts into people (personal), things (real) and incomes or expenses (nominal). Each group has one rule. Find the group, apply its rule, and you know which side to debit.",
+      "hinglish": "Jo lene wala hai use Debit, jo dene wala hai use Credit; jo cheez aayi use Debit, jo gayi use Credit; kharcha Debit, kamai Credit.",
+      "technical": "Personal accounts (natural persons, artificial persons such as banks and companies, and representative personal accounts such as outstanding or prepaid items): debit the receiver, credit the giver. Real accounts (tangible and intangible assets): debit what comes in, credit what goes out. Nominal accounts (expenses, losses, incomes, gains): debit all expenses and losses, credit all incomes and gains. Side by side with the modern approach: Personal ≈ debtors/creditors/capital; Real ≈ assets; Nominal ≈ income and expenses. Both approaches always give the same entry.",
+      "example": "Paid ₹25,000 to supplier Desai Suppliers by cheque. Desai (personal) receives → debit Creditors. Bank (personal – artificial) gives → credit Bank. Modern view: liability ↓ Dr, asset ↓ Cr — same entry.",
+      "entry": {
+        "lines": ["dr creditors 25000", "cr bank 25000"],
+        "narration": "Being amount paid to Desai Suppliers by cheque in settlement of their account."
+      },
+      "why": "Interviewers in India still ask the golden rules, and many university exams expect them. Knowing both approaches lets you check any entry two ways.",
+      "interview": [
+        {
+          "q": "State the golden rules of accounting with an example of each.",
+          "point": "Personal: debit the receiver, credit the giver. Real: debit what comes in, credit what goes out. Nominal: debit expenses and losses, credit incomes and gains.",
+          "explanation": "First classify each account in the transaction as personal, real or nominal, then apply that group's rule to decide the side.",
+          "example": "Received ₹20,000 from customer Gupta Stores in cash: Cash (real, comes in) Dr; Gupta Stores (personal, giver) Cr. Paid rent ₹15,000: Rent (nominal, expense) Dr; Cash (real, goes out) Cr.",
+          "conclusion": "So the golden rules and the modern rules always agree; the golden rules just reach the answer by classifying accounts differently.",
+          "cross": [
+            { "q": "Is Bank a real or a personal account?", "a": "Personal — the bank is an artificial person. Cash is a real account." },
+            { "q": "What is a representative personal account?", "a": "An account that represents a person or group, such as Outstanding salary (staff are owed) or Prepaid insurance (the insurer owes cover). It follows the personal-account rule." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l1-gr-01", "type": "mcq", "q": "Under the golden rules, Bank A/c is a…", "options": ["Personal account (artificial person)", "Real account", "Nominal account", "Representative personal account"], "answer": 0, "explain": "A bank is a legal (artificial) person, so its account is personal. Cash, by contrast, is real." },
+    { "id": "l1-gr-02", "type": "mcq", "q": "Goodwill is classified as a…", "options": ["Real account (intangible)", "Nominal account", "Personal account", "Representative personal account"], "answer": 0, "explain": "Goodwill is an asset that cannot be touched — an intangible real account." },
+    { "id": "l1-gr-03", "type": "mcq", "q": "Outstanding rent A/c is a…", "options": ["Representative personal account", "Nominal account", "Real account", "Natural personal account"], "answer": 0, "explain": "It represents the landlord, to whom rent is owed — a representative personal account. Rent itself is nominal." },
+    { "id": "l1-gr-04", "type": "mcq", "q": "Rent paid A/c is a…", "options": ["Nominal account", "Real account", "Personal account", "Representative personal account"], "answer": 0, "explain": "Rent paid is an expense, so it is nominal: debit all expenses and losses." },
+    { "id": "l1-gr-05", "type": "mcq", "q": "The proprietor's Capital A/c is a…", "options": ["Personal account", "Real account", "Nominal account"], "answer": 0, "explain": "Capital represents the owner, a person, so it is personal. The owner gives capital → credit the giver." },
+    { "id": "l1-gr-06", "type": "mcq", "q": "What is the golden rule for a real account?", "options": ["Debit what comes in, credit what goes out", "Debit the receiver, credit the giver", "Debit all expenses and losses, credit all incomes and gains", "Debit the giver, credit the receiver"], "answer": 0, "explain": "Real accounts are assets: debit what comes in, credit what goes out." },
+    { "id": "l1-gr-07", "type": "mcq", "q": "Received cash from {customer}. Which rule applies to {customer}'s account?", "options": ["Credit the giver", "Debit the receiver", "Credit what goes out", "Credit all incomes and gains"], "answer": 0, "explain": "{customer} is a person who gives the cash, so credit the giver. Cash (real, comes in) is debited." },
+    { "id": "l1-gr-08", "type": "mcq", "q": "Goods costing ₹{A} were taken by the owner for personal use. Which account is credited?", "vars": { "A": [2000, 20000, 500] }, "options": ["Purchases A/c", "Sales A/c", "Capital A/c", "Inventory / Stock A/c"], "answer": 0, "explain": "The entry is Drawings A/c Dr ₹{A} / To Purchases A/c ₹{A}. Goods leave at cost, so purchases are reduced; it is not a sale." },
+    { "id": "l1-gr-09", "type": "entry", "q": "Paid wages of ₹{A} in cash.", "vars": { "A": [3000, 30000, 500] }, "lines": ["dr wages A", "cr cash A"], "narration": "Being wages paid in cash.", "explain": "Wages: nominal (expense) → debit. Cash: real (goes out) → credit." },
+    { "id": "l1-gr-10", "type": "entry", "q": "Sold old office furniture for cash at its book value of ₹{A}.", "vars": { "A": [5000, 40000, 1000] }, "lines": ["dr cash A", "cr furniture A"], "narration": "Being old furniture sold at book value.", "explain": "Cash (real, comes in) → debit. Furniture (real, goes out) → credit. It is not a sale of goods, so Sales A/c is not used. At book value there is no profit or loss." },
+    { "id": "l1-gr-11", "type": "entry", "q": "Received ₹{A} in cash from {customer}, a debtor.", "vars": { "A": [5000, 60000, 1000] }, "lines": ["dr cash A", "cr debtors A"], "narration": "Being cash received from {customer} against amount due.", "explain": "Cash (real) comes in → debit. {customer} (personal) gives → credit the debtor's account." },
+    { "id": "l1-gr-12", "type": "mcq", "q": "True or false: a debit to Prepaid Insurance A/c follows the nominal-account rule.", "options": ["True", "False"], "answer": 1, "explain": "False. Prepaid insurance is a representative personal account (the insurer owes cover). It follows the personal-account rule; insurance expense is the nominal account." },
+    { "id": "l1-gr-13", "type": "mcq", "q": "Drawings A/c is a…", "options": ["Personal account", "Nominal account", "Real account"], "answer": 0, "explain": "Drawings is the owner's personal account (a reduction of capital). The owner receives → debit the receiver." },
+    { "id": "l1-gr-14", "type": "mcq", "q": "Paid ₹{A} to {supplier} by cheque. Under the golden rules, why is Bank credited?", "vars": { "A": [10000, 80000, 1000] }, "options": ["The bank is the giver (personal account)", "Cash goes out (real account)", "It is an expense (nominal account)", "The bank is the receiver"], "answer": 0, "explain": "Bank is an artificial person that gives the money → credit the giver. {supplier} receives → debit." },
+    { "id": "l1-gr-15", "type": "entry", "q": "Bought a delivery van for ₹{A} on credit from {supplier}.", "vars": { "A": [300000, 900000, 10000] }, "lines": ["dr vehicles A", "cr creditors A"], "narration": "Being delivery van purchased on credit from {supplier}.", "explain": "Van (real, comes in) → debit Motor Vehicles. {supplier} (personal, giver) → credit. Strictly, a supplier of a fixed asset is an 'other payable', but it is recorded in a creditor account either way." }
+  ]
+}

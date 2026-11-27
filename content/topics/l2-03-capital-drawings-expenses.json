@@ -1,0 +1,56 @@
+{
+  "id": "l2-capital-drawings",
+  "level": 2,
+  "order": 3,
+  "title": "Capital, drawings and expenses",
+  "summary": "Owner puts in → Capital Cr. Owner takes out (cash, goods, personal bills) → Drawings Dr. Business costs → expense accounts Dr.",
+  "cheats": [
+    "Capital introduced in cash: Cash/Bank A/c Dr / To Capital A/c",
+    "Capital introduced in kind: Asset A/c Dr / To Capital A/c",
+    "Cash drawings: Drawings A/c Dr / To Cash A/c",
+    "Goods drawn: Drawings A/c Dr / To Purchases A/c (at cost)",
+    "Owner's personal bill paid by business: Drawings A/c Dr / To Bank A/c",
+    "Mixed bill (part personal): Expense A/c Dr + Drawings A/c Dr / To Bank A/c"
+  ],
+  "concepts": [
+    {
+      "id": "c-drawings",
+      "title": "Business entity: the owner is separate",
+      "simple": "The business and its owner are treated as two different people. Money the owner brings in is capital. Anything the owner takes out for personal use — cash, goods or a personal bill paid by the business — is drawings, not a business expense.",
+      "hinglish": "Owner aur business alag hain — owner ne ghar ke liye kuch bhi liya to woh Drawings hai, kharcha nahi.",
+      "technical": "Under the business entity concept, transactions are recorded from the viewpoint of the business. Capital is the owner's claim and is credited when resources are introduced (in cash or in kind). Drawings are withdrawals of cash, goods or services for personal use; they are debited to Drawings and closed to Capital at year end. Goods withdrawn are recorded at cost by crediting Purchases.",
+      "example": "Vikram runs a hardware shop in Nagpur. He pays his son's school fees of ₹45,000 from the shop's bank account and takes paint costing ₹3,000 for his house.",
+      "entry": {
+        "lines": ["dr drawings 48000", "cr bank 45000", "cr purchases 3000"],
+        "narration": "Being school fees paid for proprietor's son and goods taken for personal use, treated as drawings."
+      },
+      "why": "Drawings reduce capital on the balance sheet but never touch the P&L. Booking personal costs as expenses understates profit (and tax) — a common audit and tax finding.",
+      "interview": [
+        {
+          "q": "Why are drawings not treated as an expense?",
+          "point": "Drawings are a distribution to the owner, not a cost of earning income.",
+          "explanation": "Expenses are costs incurred to run the business and earn revenue. Drawings simply move business resources to the owner, reducing the owner's claim (capital).",
+          "example": "If the business pays the owner's ₹20,000 personal electricity bill and books it as Electricity expense, profit is understated by ₹20,000 and capital ends up the same — but the P&L and taxable profit are wrong.",
+          "conclusion": "So drawings are debited to the Drawings account and deducted from capital, keeping profit accurate.",
+          "cross": [
+            { "q": "At what value are goods withdrawn recorded?", "a": "At cost, by crediting Purchases (if GST input credit was taken on them, the credit must be reversed or GST paid)." },
+            { "q": "What happens to drawings at year end?", "a": "Closed by transfer: Capital A/c Dr / To Drawings A/c." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l2-cd-01", "type": "entry", "q": "{owner} withdrew ₹{A} in cash from the business for personal use.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr drawings A", "cr cash A"], "narration": "Being cash withdrawn by the proprietor for personal use.", "explain": "Drawings ↑ (reduces capital) → debit. Cash ↓ → credit." },
+    { "id": "l2-cd-02", "type": "entry", "q": "{owner} brought their own car worth ₹{A} into the business.", "vars": { "A": [200000, 800000, 10000] }, "lines": ["dr vehicles A", "cr capital A"], "narration": "Being car introduced into the business as capital.", "explain": "Capital can be introduced in kind. The car (asset) comes in → debit Motor Vehicles; the owner's claim rises → credit Capital." },
+    { "id": "l2-cd-03", "type": "entry", "q": "The business paid {owner}'s personal life insurance premium of ₹{A} from its bank account.", "vars": { "A": [5000, 50000, 1000] }, "lines": ["dr drawings A", "cr bank A"], "narration": "Being proprietor's life insurance premium paid, treated as drawings.", "explain": "A personal expense of the owner is drawings, not Insurance expense. Debit Drawings, credit Bank." },
+    { "id": "l2-cd-04", "type": "entry", "q": "Paid the shop's telephone bill of ₹{A} by UPI. One-fourth relates to {owner}'s personal use.", "vars": { "A": [2000, 12000, 400] }, "lines": ["dr telephone A*3/4", "dr drawings A/4", "cr bank A"], "narration": "Being telephone bill paid; one-fourth treated as drawings.", "explain": "Business share ₹{=A*3/4} is an expense; the personal share ₹{=A/4} is drawings. Bank is credited with the full ₹{A}." },
+    { "id": "l2-cd-05", "type": "entry", "q": "Paid ₹{A} for printing and stationery in cash.", "vars": { "A": [500, 8000, 100] }, "lines": ["dr printing A", "cr cash A"], "narration": "Being stationery purchased for office use.", "explain": "Stationery for office use is an expense → debit Printing and Stationery. Cash ↓ → credit." },
+    { "id": "l2-cd-06", "type": "entry", "q": "Paid ₹{A} by bank for a newspaper advertisement.", "vars": { "A": [5000, 60000, 1000] }, "lines": ["dr advertisement A", "cr bank A"], "narration": "Being advertisement expenses paid by bank.", "explain": "Advertisement is an expense → debit. Bank ↓ → credit." },
+    { "id": "l2-cd-07", "type": "impact", "q": "{owner} withdrew goods costing ₹{A} for personal use. Show the effect.", "vars": { "A": [1000, 20000, 500] }, "lines": ["dr drawings A", "cr purchases A"], "explain": "Capital ↓ through drawings; purchases (expense) ↓ because the goods are removed from purchases. Under a stock-as-asset view this is an asset ↓ and capital ↓." },
+    { "id": "l2-cd-08", "type": "mcq", "q": "The proprietor's income tax paid from the business bank account is debited to…", "options": ["Drawings A/c", "Tax Expense A/c", "Office Expenses A/c", "Capital A/c directly as an expense"], "answer": 0, "explain": "A sole proprietor's income tax is a personal liability, so it is drawings. (A company's income tax is a business expense.)" },
+    { "id": "l2-cd-09", "type": "entry", "q": "Paid ₹{A} for repairs to the office air conditioner in cash.", "vars": { "A": [1000, 15000, 500] }, "lines": ["dr repairs A", "cr cash A"], "narration": "Being repairs to office air conditioner paid in cash.", "explain": "Routine repairs keep an asset working — revenue expenditure → debit Repairs and Maintenance." },
+    { "id": "l2-cd-10", "type": "mcq", "q": "Which concept requires the owner's personal transactions to be kept out of the business books?", "options": ["Business entity", "Going concern", "Matching", "Money measurement"], "answer": 0, "explain": "The business entity concept treats the business as separate from its owner." },
+    { "id": "l2-cd-11", "type": "error", "q": "The owner's household electricity bill of ₹{A}, paid from the business bank, was recorded as shown. Write the correct entry.", "vars": { "A": [2000, 10000, 500] }, "wrong": ["dr electricity A", "cr bank A"], "lines": ["dr drawings A", "cr bank A"], "narration": "Being proprietor's household electricity bill paid, treated as drawings.", "explain": "A personal bill is drawings. Booking it as Electricity understates profit by ₹{A}." }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "l1-equation",
+  "level": 1,
+  "order": 1,
+  "title": "The accounting equation",
+  "summary": "Assets = Liabilities + Capital. Every transaction keeps both sides equal.",
+  "cheats": [
+    "Assets = Liabilities + Capital",
+    "Capital = Assets − Liabilities",
+    "Extended: Assets = Liabilities + Capital + Income − Expenses − Drawings",
+    "Closing capital = Opening capital + Fresh capital + Profit − Drawings",
+    "Owner brings cash → Cash A/c Dr / To Capital A/c"
+  ],
+  "concepts": [
+    {
+      "id": "c-equation",
+      "title": "Assets = Liabilities + Capital",
+      "simple": "Everything a business owns was paid for by someone. Either outsiders lent the money (liabilities) or the owner put it in (capital). So what the business owns always equals what it owes to outsiders plus what it owes to the owner.",
+      "hinglish": "Business ke paas jo bhi hai, woh ya to udhaar se aaya hai ya owner ki jeb se — isliye dono side hamesha barabar.",
+      "technical": "The accounting equation states that the total resources controlled by an entity (assets) equal the claims on those resources by creditors (liabilities) and by owners (equity/capital): A = L + C. Because income increases capital and expenses decrease it, the extended form is A = L + C + I − E. Double-entry bookkeeping preserves this identity for every transaction.",
+      "example": "Ananya starts a boutique in Pune with ₹5,00,000 of her savings and a ₹2,00,000 bank loan. Assets (bank ₹7,00,000) = Liabilities (loan ₹2,00,000) + Capital (₹5,00,000).",
+      "entry": {
+        "lines": ["dr bank 700000", "cr capital 500000", "cr loan 200000"],
+        "narration": "Being business started with own funds of ₹5,00,000 and a bank loan of ₹2,00,000 deposited in the bank account."
+      },
+      "why": "The balance sheet is the accounting equation on one page: assets on one side, equity and liabilities on the other. If the balance sheet does not tally, some entry broke the equation.",
+      "interview": [
+        {
+          "q": "What is the accounting equation and why does it always balance?",
+          "point": "Assets = Liabilities + Capital; it balances because every transaction has two equal effects (dual aspect).",
+          "explanation": "Every asset is financed by either outsiders or the owner. Double entry records each transaction with an equal debit and credit, so a change on one side is matched by an equal change on the same side (an asset swap) or on the other side.",
+          "example": "Taking a ₹1,00,000 bank loan increases assets (bank) and liabilities (loan) by ₹1,00,000 each. Buying a laptop for ₹60,000 cash increases one asset and decreases another — totals do not change.",
+          "conclusion": "So the equation is not a coincidence; it is a direct result of the dual aspect concept, and the balance sheet is its formal presentation.",
+          "cross": [
+            { "q": "Does a loss break the equation?", "a": "No. A loss reduces capital (through profit and loss) and at the same time reduces an asset or increases a liability by the same amount." },
+            { "q": "Where do income and expenses fit in?", "a": "They are temporary parts of capital: A = L + C + Income − Expenses. At year end the net profit is transferred to capital." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l1-eq-01", "type": "numeric", "q": "A business has total assets of ₹{A} and total liabilities of ₹{B}. What is the owner's capital?", "vars": { "A": [500000, 900000, 10000], "B": [100000, 400000, 10000] }, "answer": "A-B", "explain": "Capital = Assets − Liabilities = ₹{A} − ₹{B} = ₹{=A-B}." },
+    { "id": "l1-eq-02", "type": "numeric", "q": "Capital is ₹{C} and liabilities are ₹{L}. What are the total assets?", "vars": { "C": [200000, 800000, 10000], "L": [50000, 300000, 5000] }, "answer": "C+L", "explain": "Assets = Liabilities + Capital = ₹{L} + ₹{C} = ₹{=C+L}." },
+    { "id": "l1-eq-03", "type": "mcq", "q": "A business buys furniture for cash. What happens to the accounting equation?", "options": ["One asset increases and another asset decreases — totals do not change", "Assets increase and capital increases", "Assets increase and liabilities increase", "Assets decrease and capital decreases"], "answer": 0, "explain": "Furniture (asset) goes up and cash (asset) goes down by the same amount. This is an asset swap, so total assets, liabilities and capital stay the same." },
+    { "id": "l1-eq-04", "type": "impact", "q": "{owner} starts a business by bringing in cash of ₹{A}. Show the effect.", "vars": { "A": [100000, 900000, 10000] }, "lines": ["dr cash A", "cr capital A"], "explain": "Cash (asset) increases and capital increases by ₹{A}. Both sides of the equation rise equally." },
+    { "id": "l1-eq-05", "type": "impact", "q": "Bought machinery on credit from {supplier} for ₹{A}. Show the effect.", "vars": { "A": [50000, 300000, 5000] }, "lines": ["dr machinery A", "cr creditors A"], "explain": "Machinery (asset) increases and creditors (liability) increase by ₹{A}." },
+    { "id": "l1-eq-06", "type": "impact", "q": "Paid office rent of ₹{A} in cash. Show the effect.", "vars": { "A": [5000, 40000, 1000] }, "lines": ["dr rent A", "cr cash A"], "explain": "Cash (asset) decreases and rent (expense) increases. An expense reduces capital, so the equation still balances: A↓ = C↓ through the expense." },
+    { "id": "l1-eq-07", "type": "impact", "q": "Received commission of ₹{A} in cash. Show the effect.", "vars": { "A": [2000, 25000, 500] }, "lines": ["dr cash A", "cr commission_received A"], "explain": "Cash (asset) increases and commission received (income) increases. Income adds to capital." },
+    { "id": "l1-eq-08", "type": "impact", "q": "Repaid ₹{A} of a bank loan by cheque. Show the effect.", "vars": { "A": [20000, 200000, 5000] }, "lines": ["dr loan A", "cr bank A"], "explain": "Loan (liability) decreases and bank (asset) decreases by ₹{A}." },
+    { "id": "l1-eq-09", "type": "entry", "q": "{owner} started business with cash ₹{A} and a bank balance of ₹{B}. Pass the journal entry.", "vars": { "A": [20000, 100000, 5000], "B": [100000, 500000, 10000] }, "lines": ["dr cash A", "dr bank B", "cr capital A+B"], "narration": "Being business started with cash and bank balance.", "explain": "Both assets come in (debit Cash and Bank). The owner's claim rises by the total ₹{=A+B} (credit Capital). This is a compound entry." },
+    { "id": "l1-eq-10", "type": "mcq", "q": "Which transaction does NOT change total assets?", "options": ["Purchase of machinery for cash", "Owner introduces additional capital", "Taking a bank loan", "Paying a creditor by cheque"], "answer": 0, "explain": "Buying machinery for cash swaps one asset for another. The other three change total assets: capital and loans increase them; paying a creditor reduces them." },
+    { "id": "l1-eq-11", "type": "numeric", "q": "Opening capital ₹{C}. During the year, net profit was ₹{P} and drawings were ₹{D}. What is the closing capital?", "vars": { "C": [300000, 800000, 10000], "P": [50000, 200000, 5000], "D": [10000, 60000, 2000] }, "answer": "C+P-D", "explain": "Closing capital = Opening capital + Profit − Drawings = ₹{C} + ₹{P} − ₹{D} = ₹{=C+P-D}." },
+    { "id": "l1-eq-12", "type": "mcq", "q": "True or false: the accounting equation can be rearranged as Capital = Assets − Liabilities.", "options": ["True", "False"], "answer": 0, "explain": "True. Capital (net worth) is what remains for the owner after outsiders' claims are deducted from assets." },
+    { "id": "l1-eq-13", "type": "numeric", "q": "At the start of the year assets were ₹{A1} and liabilities ₹{L1}. At the end, assets were ₹{A2} and liabilities ₹{L2}. No capital was added or withdrawn. What was the profit for the year?", "vars": { "A1": [500000, 700000, 10000], "L1": [100000, 200000, 10000], "A2": [900000, 1100000, 10000], "L2": [150000, 250000, 10000] }, "answer": "(A2-L2)-(A1-L1)", "explain": "Opening capital = ₹{=A1-L1}; closing capital = ₹{=A2-L2}. With no fresh capital or drawings, profit = increase in capital = ₹{=(A2-L2)-(A1-L1)}." }
+  ]
+}

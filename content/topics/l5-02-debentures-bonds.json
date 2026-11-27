@@ -1,0 +1,57 @@
+{
+  "id": "l5-debentures",
+  "level": 5,
+  "order": 2,
+  "title": "Debentures and bonds at effective interest (Ind AS 109)",
+  "summary": "Debentures are borrowings. Under Ind AS 109 they are carried at amortised cost: interest expense = opening carrying amount × EIR; the difference from the coupon adjusts the carrying amount.",
+  "cheats": [
+    "Issue at par: Bank Dr / To Debenture Application & Allotment → Debenture Application & Allotment Dr / To Debentures",
+    "Issue at discount (traditional): Debenture App & Allot Dr + Discount on Issue Dr / To Debentures",
+    "Redeemable at premium (traditional): + Loss on Issue Dr / To Premium on Redemption",
+    "Ind AS 109 initial: Bank Dr / To Debentures (net proceeds after transaction costs)",
+    "Each period: Interest Expense Dr (carrying × EIR) / To Bank (coupon) + To Debentures (difference) — discount bonds",
+    "Premium bonds: Interest Expense Dr + Debentures Dr (difference) / To Bank (coupon)",
+    "Closing carrying amount = Opening + Interest expense − Coupon paid"
+  ],
+  "concepts": [
+    {
+      "id": "c-eir",
+      "title": "Amortised cost and the effective interest rate",
+      "simple": "If a company issues a bond for less than its face value, it pays back more than it received. That extra is also a cost of borrowing. The effective interest method spreads the coupon and this extra cost over the bond's life, so the interest expense each year is the true borrowing cost.",
+      "hinglish": "Bond discount pe diya to farak bhi interest hi hai — EIR se har saal thoda-thoda kharcha banao.",
+      "technical": "Under Ind AS 109, financial liabilities such as debentures and bonds are initially recognised at fair value less directly attributable transaction costs and subsequently measured at amortised cost using the effective interest rate (EIR) — the rate that exactly discounts estimated future cash payments to the net carrying amount at initial recognition. Interest expense = opening amortised cost × EIR. The excess of interest expense over the coupon paid increases the carrying amount (discount unwinding) until it reaches the redemption amount. Traditional Indian GAAP instead records a 'discount/loss on issue of debentures' and writes it off, often on a straight-line basis.",
+      "example": "Kaveri Foods Ltd issues ₹10,00,000 face value 3-year bonds, 8% annual coupon, for ₹9,50,263 — an EIR of 10%. Year 1 interest expense = ₹95,026; coupon paid = ₹80,000; carrying amount rises by ₹15,026 to ₹9,65,289.",
+      "entry": {
+        "lines": ["dr interest_expense 95026", "cr bank 80000", "cr debentures 15026"],
+        "narration": "Being interest for year 1 at EIR 10% on opening amortised cost ₹9,50,263; coupon ₹80,000 paid."
+      },
+      "why": "Finance cost in the P&L reflects the EIR, not the coupon. Borrowings on the balance sheet move towards face value. Analysts compute interest cover using this finance cost.",
+      "usgaap": "US GAAP (ASC 835-30) also uses the effective interest method; debt issuance costs are presented as a direct deduction from the debt, as under Ind AS.",
+      "interview": [
+        {
+          "q": "Why is interest expense on a bond issued at a discount higher than the coupon?",
+          "point": "Because the discount is an additional borrowing cost that is spread over the bond's life through the EIR.",
+          "explanation": "The issuer receives less than face value but repays the full face value. The EIR captures both the coupon and this discount. Each year interest expense = opening carrying amount × EIR; the excess over the coupon is added to the liability.",
+          "example": "₹9,50,263 received, 8% coupon on ₹10,00,000, EIR 10%: year 1 expense ₹95,026 vs coupon ₹80,000, so ₹15,026 is added to the bond.",
+          "conclusion": "So by maturity the carrying amount equals ₹10,00,000 and total expense equals coupons plus discount.",
+          "cross": [
+            { "q": "What happens to transaction costs?", "a": "They reduce the initial carrying amount, increasing the EIR, and are expensed over the life through interest — not upfront." },
+            { "q": "What if bonds are issued at a premium?", "a": "The EIR is below the coupon; interest expense is less than the coupon and the difference reduces the carrying amount each year." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-db-01", "type": "entry", "q": "{company} transfers debenture application money on {N} 9% debentures of ₹100 each, issued at par and fully paid on application, to the debentures account.", "vars": { "N": [1000, 20000, 1000] }, "lines": ["dr debenture_application N*100", "cr debentures N*100"], "narration": "Being {N} 9% debentures allotted.", "explain": "On allotment, the application money becomes the debenture liability: ₹{=N*100}." },
+    { "id": "l5-db-02", "type": "entry", "q": "(Traditional Indian GAAP) {N} debentures of ₹100 each are allotted at a {D}% discount, redeemable at par. Application money was received in full. Record the allotment.", "vars": { "N": [1000, 20000, 1000], "D": { "pick": [5, 10] } }, "lines": ["dr debenture_application N*(100-D)", "dr discount_on_debentures N*D", "cr debentures N*100"], "narration": "Being debentures allotted at a discount of {D}%.", "explain": "Debentures are credited at face value ₹{=N*100}. Received ₹{=N*(100-D)}; discount ₹{=N*D} is a loss to be written off. (Under Ind AS 109 the liability is recorded net and the discount unwinds through EIR.)" },
+    { "id": "l5-db-03", "type": "entry", "q": "(Traditional) {N} debentures of ₹100 each are allotted at par but are redeemable at a {P}% premium. Application money was received in full. Record the allotment.", "vars": { "N": [1000, 20000, 1000], "P": { "pick": [5, 10] } }, "lines": ["dr debenture_application N*100", "dr discount_on_debentures N*P", "cr debentures N*100", "cr premium_on_redemption N*P"], "narration": "Being debentures allotted at par, redeemable at {P}% premium.", "explain": "The premium payable on redemption ₹{=N*P} is a liability now, and the same amount is a loss on issue to be written off over the debentures' life." },
+    { "id": "l5-db-04", "type": "entry", "q": "Bonds with opening amortised cost ₹{CA}, EIR {r}% and an annual coupon of ₹80,000 (8% on ₹10,00,000 face). Pass the year-end interest entry; the coupon is paid by bank.", "vars": { "CA": [900000, 980000, 1000], "r": { "pick": [9, 10, 11] }, "IE": "round(CA*r/100)" }, "lines": ["dr interest_expense IE", "cr bank 80000", "cr debentures IE-80000"], "narration": "Being interest at EIR {r}% recognised; coupon paid.", "explain": "Interest expense = ₹{CA} × {r}% = ₹{IE}. Coupon ₹80,000. The ₹{=IE-80000} difference unwinds the discount (added to the bond liability)." },
+    { "id": "l5-db-05", "type": "entry", "q": "Bonds issued at a premium have opening amortised cost ₹{CA}, EIR {r}% and an annual coupon of ₹90,000 (9% on ₹10,00,000 face). Pass the year-end entry (coupon paid by bank).", "vars": { "CA": [1020000, 1080000, 1000], "r": { "pick": [6, 7] }, "IE": "round(CA*r/100)" }, "lines": ["dr interest_expense IE", "dr debentures 90000-IE", "cr bank 90000"], "narration": "Being interest at EIR {r}% recognised on premium bonds.", "explain": "Interest expense ₹{IE} is below the coupon ₹90,000, so the ₹{=90000-IE} difference reduces the carrying amount." },
+    { "id": "l5-db-06", "type": "numeric", "q": "Opening amortised cost of a bond ₹{CA}; EIR {r}%; coupon paid ₹80,000. What is the closing amortised cost?", "vars": { "CA": [900000, 980000, 1000], "r": { "pick": [9, 10, 11] } }, "answer": "CA+round(CA*r/100)-80000", "explain": "₹{CA} + interest ₹{=round(CA*r/100)} − coupon ₹80,000 = ₹{=CA+round(CA*r/100)-80000}." },
+    { "id": "l5-db-07", "type": "entry", "q": "{company} issues bonds of face value ₹{F} at par and pays transaction costs of ₹{T}. Under Ind AS 109, record the initial recognition (net proceeds received by bank).", "vars": { "F": [1000000, 5000000, 500000], "T": [10000, 50000, 5000] }, "lines": ["dr bank F-T", "cr debentures F-T"], "narration": "Being bonds issued; recognised at fair value net of transaction costs.", "explain": "The liability is initially ₹{F} − ₹{T} = ₹{=F-T}. The ₹{T} costs are expensed over the term through the EIR." },
+    { "id": "l5-db-08", "type": "entry", "q": "Interest of ₹{I} is due on debentures. TDS @ 10% is deducted and the balance paid by bank.", "vars": { "I": [50000, 500000, 10000] }, "lines": ["dr interest_expense I", "cr bank I*0.9", "cr tds_payable I*0.1"], "narration": "Being interest on debentures paid after TDS @ 10%.", "explain": "Interest expense at gross ₹{I}; holders receive ₹{=I*0.9}; TDS ₹{=I*0.1} is payable to the government." },
+    { "id": "l5-db-09", "type": "mcq", "q": "After the 2019 amendment to Rule 18(7) of the Companies (Share Capital and Debentures) Rules, which companies need NOT create a Debenture Redemption Reserve?", "options": ["Listed companies (and NBFCs/HFCs registered with RBI/NHB)", "All unlisted companies", "Only private companies with turnover below ₹50 crore", "No company — DRR is compulsory for all"], "answer": 0, "explain": "The amendment exempted listed companies and RBI/NHB-registered NBFCs/HFCs. Other unlisted companies create DRR of 10% of outstanding debentures." },
+    { "id": "l5-db-10", "type": "entry", "q": "{N} debentures of ₹100 each are redeemed at par by bank.", "vars": { "N": [1000, 20000, 1000] }, "lines": ["dr debentures N*100", "cr bank N*100"], "narration": "Being debentures redeemed at par.", "explain": "The liability ₹{=N*100} is settled. (In practice, many entries pass through a 'Debentureholders A/c' first.)" }
+  ]
+}

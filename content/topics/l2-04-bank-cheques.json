@@ -1,0 +1,55 @@
+{
+  "id": "l2-bank",
+  "level": 2,
+  "order": 4,
+  "title": "Bank deposits, withdrawals and cheques",
+  "summary": "Cash ↔ bank moves are contra entries. Cheques received are debited to Bank when deposited; a dishonoured cheque reverses the entry.",
+  "cheats": [
+    "Cash deposited into bank (contra): Bank A/c Dr / To Cash A/c",
+    "Cash withdrawn from bank for office (contra): Cash A/c Dr / To Bank A/c",
+    "Cash withdrawn for personal use: Drawings A/c Dr / To Bank A/c",
+    "Cheque received and deposited: Bank A/c Dr / To Debtor A/c",
+    "Cheque dishonoured: Debtor A/c Dr / To Bank A/c (plus bank charges if recoverable)",
+    "Bank charges: Bank Charges A/c Dr / To Bank A/c"
+  ],
+  "concepts": [
+    {
+      "id": "c-contra",
+      "title": "Contra entries and cheques",
+      "simple": "Moving money between your cash box and your bank account does not make you richer or poorer — it is a contra entry. A cheque from a customer increases the bank balance once deposited; if it bounces, you undo that entry and the customer owes you again.",
+      "hinglish": "Cash se bank ya bank se cash — contra entry; cheque bounce hua to party phir se debtor.",
+      "technical": "A contra entry affects both the cash and bank columns of a cash book (Bank Dr / To Cash, or Cash Dr / To Bank) and is marked 'C' in the L.F. column. A cheque received is recorded as Bank Dr / To Debtor when deposited. On dishonour, the entry is reversed (Debtor Dr / To Bank) and any bank charges recoverable from the drawer are added to the debtor. Under the Negotiable Instruments Act, 1881 (Section 138), dishonour for insufficient funds is a criminal offence.",
+      "example": "Kulkarni Retail pays ₹48,000 by cheque, deposited in HDFC Bank. Two days later the cheque bounces for insufficient funds and the bank charges ₹500, recoverable from Kulkarni.",
+      "entry": {
+        "lines": ["dr debtors 48500", "cr bank 48500"],
+        "narration": "Being cheque of Kulkarni Retail dishonoured; bank charges of ₹500 recoverable from them."
+      },
+      "why": "Cash and bank balances appear under cash and cash equivalents. Contra entries leave total assets unchanged; dishonoured cheques push receivables back up and are a key bank reconciliation item.",
+      "interview": [
+        {
+          "q": "What is a contra entry?",
+          "point": "An entry where both sides are cash and bank, recorded on both sides of a two-column cash book.",
+          "explanation": "Depositing cash or withdrawing cash for office use only moves money between two asset accounts the business controls, so it is marked 'C' and has no effect on profit or total assets.",
+          "example": "Depositing ₹50,000 daily sales into SBI: Bank A/c Dr ₹50,000 / To Cash A/c ₹50,000.",
+          "conclusion": "So contra entries change the form of cash, not the total.",
+          "cross": [
+            { "q": "Is withdrawing cash for personal use a contra entry?", "a": "No. It is drawings: Drawings A/c Dr / To Bank A/c. Only movements between the business's own cash and bank are contra." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l2-bk-01", "type": "entry", "q": "Deposited cash of ₹{A} into {bank}.", "vars": { "A": [5000, 200000, 1000] }, "lines": ["dr bank A", "cr cash A"], "narration": "Being cash deposited into the bank (contra entry).", "explain": "Bank ↑ → debit; Cash ↓ → credit. A contra entry — total assets unchanged." },
+    { "id": "l2-bk-02", "type": "entry", "q": "Withdrew ₹{A} from the bank for office use.", "vars": { "A": [5000, 50000, 1000] }, "lines": ["dr cash A", "cr bank A"], "narration": "Being cash withdrawn from bank for office use (contra entry).", "explain": "Cash ↑ → debit; Bank ↓ → credit." },
+    { "id": "l2-bk-03", "type": "entry", "q": "{owner} withdrew ₹{A} from the business bank account for a family holiday.", "vars": { "A": [10000, 80000, 1000] }, "lines": ["dr drawings A", "cr bank A"], "narration": "Being cash withdrawn from bank for personal use.", "explain": "Personal use → Drawings, not Cash. This is not a contra entry." },
+    { "id": "l2-bk-04", "type": "entry", "q": "Received a cheque of ₹{A} from {customer} and deposited it in the bank the same day.", "vars": { "A": [10000, 100000, 1000] }, "lines": ["dr bank A", "cr debtors A"], "narration": "Being cheque received from {customer} and deposited into bank.", "explain": "Bank ↑ → debit; {customer} (debtor) ↓ → credit." },
+    { "id": "l2-bk-05", "type": "entry", "q": "The cheque of ₹{A} from {customer}, deposited last week, was dishonoured.", "vars": { "A": [10000, 100000, 1000] }, "lines": ["dr debtors A", "cr bank A"], "narration": "Being cheque of {customer} dishonoured.", "explain": "The deposit entry is reversed. {customer} owes the money again → debit; Bank ↓ → credit." },
+    { "id": "l2-bk-06", "type": "entry", "q": "A cheque for ₹{A} from {customer} was dishonoured and the bank charged ₹{C}, which is recoverable from {customer}.", "vars": { "A": [10000, 80000, 1000], "C": [200, 800, 50] }, "lines": ["dr debtors A+C", "cr bank A+C"], "narration": "Being cheque of {customer} dishonoured; bank charges recoverable from them.", "explain": "Bank loses ₹{A} + ₹{C} = ₹{=A+C}. Because the charges are recoverable, the whole amount is debited to {customer}." },
+    { "id": "l2-bk-07", "type": "entry", "q": "Issued a cheque of ₹{A} to {supplier} in settlement of their account.", "vars": { "A": [10000, 100000, 1000] }, "lines": ["dr creditors A", "cr bank A"], "narration": "Being cheque issued to {supplier}.", "explain": "Creditor ↓ → debit; Bank ↓ → credit." },
+    { "id": "l2-bk-08", "type": "entry", "q": "The bank debited ₹{A} as quarterly service charges.", "vars": { "A": [100, 2000, 50] }, "lines": ["dr bank_charges A", "cr bank A"], "narration": "Being bank charges debited by the bank.", "explain": "Bank charges are an expense → debit. Bank ↓ → credit." },
+    { "id": "l2-bk-09", "type": "mcq", "q": "Which of these is a contra entry?", "options": ["Cash deposited into the bank", "Cash withdrawn for personal use", "Cheque received from a customer", "Bank charges debited by the bank"], "answer": 0, "explain": "Only cash ↔ bank movements of the business are contra entries." },
+    { "id": "l2-bk-10", "type": "impact", "q": "Withdrew ₹{A} from the bank for office use. Show the effect.", "vars": { "A": [5000, 50000, 1000] }, "lines": ["dr cash A", "cr bank A"], "explain": "Cash ↑ and Bank ↓ by the same amount — no net effect on total assets or any other element." },
+    { "id": "l2-bk-11", "type": "entry", "q": "Paid {supplier} ₹{A} by NEFT; the bank charged ₹{C} for the transfer.", "vars": { "A": [20000, 200000, 1000], "C": [5, 50, 5] }, "lines": ["dr creditors A", "dr bank_charges C", "cr bank A+C"], "narration": "Being payment to {supplier} by NEFT and transfer charges.", "explain": "Creditor ↓ ₹{A}; Bank charges (expense) ₹{C}; Bank ↓ by the total ₹{=A+C}." }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+ "id": "l3-rectification",
+ "level": 3,
+ "order": 6,
+ "title": "Rectification of errors and suspense account",
+ "summary": "Rectify by reversing the wrong effect and putting in the right one. One-sided errors found after the trial balance go through the Suspense account.",
+ "cheats": [
+  "Step 1: write what was done. Step 2: write what should have been done. Step 3: the rectifying entry closes the gap",
+  "Two-sided error (wrong account, same side): Correct A/c Dr / To Wrong A/c",
+  "One-sided error after the trial balance: the missing side goes to Suspense A/c",
+  "Undercast debit / overcast credit → Account Dr / To Suspense",
+  "Overcast debit / undercast credit → Suspense Dr / To Account",
+  "Suspense A/c should be zero after all errors are rectified"
+ ],
+ "concepts": [
+  {
+   "id": "c-rectification",
+   "title": "Fixing errors with a rectifying entry",
+   "simple": "You never erase a wrong entry. You pass a new entry that cancels the wrong part and adds the right part. If the error affected only one side, the trial balance won't agree; the difference is parked in a Suspense account until the error is found.",
+   "hinglish": "Galat entry mitate nahi — nayi entry se theek karte hain; ek taraf ki galti ho to farak Suspense mein.",
+   "technical": "Errors are classified as errors of omission, commission, principle and compensating errors. Two-sided errors are rectified by a journal entry between the accounts involved. One-sided errors (wrong casting, wrong posting of one side, omission of one side) disturb the trial balance; if the trial balance is forced to agree by opening a Suspense account for the difference, later rectification of one-sided errors is made through Suspense. Errors found after the books are closed are rectified through a P&L Adjustment account; material prior-period errors under Ind AS 8 are corrected by retrospective restatement.",
+   "example": "Wages of ₹30,000 paid for installing a new machine at Chopra Steel were debited to Wages A/c. The machine cost is understated and wages overstated.",
+   "entry": {
+    "lines": [
+     "dr machinery 30000",
+     "cr wages 30000"
+    ],
+    "narration": "Being wages paid for installation of machinery wrongly debited to Wages A/c, now rectified."
+   },
+   "why": "Errors of principle like this change profit and asset values. Rectifying them correctly restores the P&L, the balance sheet and the trial balance.",
+   "interview": [
+    {
+     "q": "What is a suspense account and when do you use it?",
+     "point": "A temporary account that holds the difference in a trial balance until the errors causing it are found.",
+     "explanation": "If the trial balance does not agree and the final accounts must be prepared, the difference is placed in Suspense so the books balance. As each one-sided error is discovered, the rectifying entry uses Suspense for the missing side, until its balance becomes zero.",
+     "example": "The Sales book is undercast by ₹5,000, so Sales is credited ₹5,000 too little and the trial balance credit total is short. Suspense is opened with a ₹5,000 credit balance. On finding the error: Suspense A/c Dr ₹5,000 / To Sales A/c ₹5,000.",
+     "conclusion": "So Suspense is only a holding account; a balance left in it means errors remain.",
+     "cross": [
+      {
+       "q": "Does a two-sided error affect Suspense?",
+       "a": "No. Errors such as posting to the wrong account on the correct side do not disturb the trial balance, so they are rectified without Suspense."
+      },
+      {
+       "q": "How does Ind AS 8 treat a material prior period error?",
+       "a": "Retrospectively: comparative figures are restated and the opening balances of the earliest period presented are corrected."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "l3-rc-01",
+   "type": "entry",
+   "q": "Furniture bought for office use for ₹{A} was debited to Purchases A/c. Pass the rectifying entry.",
+   "vars": {
+    "A": [
+     10000,
+     100000,
+     1000
+    ]
+   },
+   "lines": [
+    "dr furniture A",
+    "cr purchases A"
+   ],
+   "narration": "Being furniture wrongly debited to Purchases, now rectified.",
+   "explain": "Purchases was wrongly debited, so credit it; Furniture should have been debited, so debit it. An error of principle."
+  },
+  {
+   "id": "l3-rc-02",
+   "type": "entry",
+   "q": "Wages of ₹{A} paid for installing a new machine were debited to Wages A/c. Pass the rectifying entry.",
+   "vars": {
+    "A": [
+     5000,
+     60000,
+     1000
+    ]
+   },
+   "lines": [
+    "dr machinery A",
+    "cr wages A"
+   ],
+   "narration": "Being installation wages capitalised to machinery.",
+   "explain": "Installation cost is part of the cost of the machine (Ind AS 16), so move it from Wages to Machinery."
+  },
+  {
+   "id": "l3-rc-03",
+   "type": "entry",
+   "q": "Repairs to the building of ₹{A} were debited to Building A/c. Pass the rectifying entry.",
+   "vars": {
+    "A": [
+     5000,
+     80000,
+     1000
+    ]
+   },
+   "lines": [
+    "dr repairs A",
+    "cr building A"
+   ],
+   "narration": "Being repairs wrongly capitalised, now rectified.",
+   "explain": "Routine repairs are revenue expenditure. Remove from Building, debit Repairs."
+  },
+  {
+   "id": "l3-rc-04",
+   "type": "entry",
+   "q": "The Sales Day Book was overcast by ₹{A}. The trial balance difference was put into a Suspense account. Pass the rectifying entry.",
+   "vars": {
+    "A": [
+     1000,
+     20000,
+     500
+    ]
+   },
+   "lines": [
+    "dr sales A",
+    "cr suspense A"
+   ],
+   "narration": "Being overcasting of sales book rectified.",
+   "explain": "Sales A/c was credited ₹{A} too much, so debit Sales. Only one side was affected, so the other side goes to Suspense."
+  },
+  {
+   "id": "l3-rc-05",
+   "type": "entry",
+   "q": "A credit sale of ₹{A} to {customer} was correctly entered in the Sales book but not posted to {customer}'s account. A Suspense account exists. Rectify.",
+   "vars": {
+    "A": [
+     2000,
+     50000,
+     500
+    ]
+   },
+   "lines": [
+    "dr debtors A",
+    "cr suspense A"
+   ],
+   "narration": "Being omission to post sale to {customer}'s account rectified.",
+   "explain": "The debit to the debtor is missing. Debit the debtor; the credit side goes to Suspense."
+  },
+  {
+   "id": "l3-rc-06",
+   "type": "entry",
+   "q": "Rent paid of ₹{A} was posted to Rent A/c as ₹{B}. A Suspense account exists. Rectify.",
+   "vars": {
+    "A": [
+     10000,
+     50000,
+     1000
+    ],
+    "D": [
+     900,
+     9000,
+     900
+    ],
+    "B": "A-D"
+   },
+   "lines": [
+    "dr rent A-B",
+    "cr suspense A-B"
+   ],
+   "narration": "Being short posting to Rent A/c rectified.",
+   "explain": "Rent A/c is short by ₹{=A-B}. Debit Rent with the shortfall; credit Suspense."
+  },
+  {
+   "id": "l3-rc-07",
+   "type": "entry",
+   "q": "Cash discount of ₹{A} allowed to a customer was correctly credited to the customer's account but not posted to Discount Allowed A/c. A Suspense account exists. Rectify.",
+   "vars": {
+    "A": [
+     200,
+     5000,
+     100
+    ]
+   },
+   "lines": [
+    "dr discount_allowed A",
+    "cr suspense A"
+   ],
+   "narration": "Being omission to post discount allowed rectified.",
+   "explain": "The debit side (Discount Allowed) is missing. Debit it; credit Suspense."
+  },
+  {
+   "id": "l3-rc-08",
+   "type": "entry",
+   "q": "Cash of ₹{A} received from {customer} was credited to Commission Received A/c. Rectify.",
+   "vars": {
+    "A": [
+     2000,
+     40000,
+     500
+    ]
+   },
+   "lines": [
+    "dr commission_received A",
+    "cr debtors A"
+   ],
+   "narration": "Being receipt from {customer} wrongly credited to commission, now rectified.",
+   "explain": "Reverse the wrong credit (debit Commission Received) and credit the debtor who paid."
+  },
+  {
+   "id": "l3-rc-09",
+   "type": "entry",
+   "q": "Goods returned to {supplier} worth ₹{A} were posted to the DEBIT of Sales Returns A/c instead of the credit of Purchase Returns A/c ({supplier}'s account was correctly debited). A Suspense account exists. Rectify.",
+   "vars": {
+    "A": [
+     1000,
+     20000,
+     500
+    ]
+   },
+   "lines": [
+    "dr suspense A*2",
+    "cr sales_returns A",
+    "cr purchase_returns A"
+   ],
+   "narration": "Being purchase returns wrongly debited to Sales Returns, now rectified.",
+   "explain": "Reverse the wrong debit (credit Sales Returns ₹{A}) and make the missing credit (credit Purchase Returns ₹{A}). Both sides of the error were debits, so the trial balance was out by ₹{=A*2} — debit Suspense ₹{=A*2}."
+  },
+  {
+   "id": "l3-rc-10",
+   "type": "numeric",
+   "q": "The trial balance shows debits of ₹{D} and credits of ₹{C}. What is the Suspense account balance needed, and on which side? (Enter the amount.)",
+   "vars": {
+    "C": [
+     500000,
+     900000,
+     10000
+    ],
+    "X": [
+     1000,
+     9000,
+     500
+    ],
+    "D": "C+X"
+   },
+   "answer": "D-C",
+   "explain": "Debits exceed credits by ₹{=D-C}, so Suspense is opened with a CREDIT balance of ₹{=D-C}."
+  },
+  {
+   "id": "l3-rc-11",
+   "type": "mcq",
+   "q": "Which error does NOT need the suspense account to rectify?",
+   "options": [
+    "Purchase of machinery debited to Purchases A/c",
+    "Sales book undercast",
+    "A debit posted only to one account",
+    "A balance omitted from the trial balance"
+   ],
+   "answer": 0,
+   "explain": "Debiting the wrong account on the correct side is two-sided; the trial balance still agrees, so no Suspense is needed."
+  },
+  {
+   "id": "l3-rc-12",
+   "type": "error",
+   "q": "These entries were passed during the week. Find the one that is wrong, then write the correct entry for that transaction.",
+   "vars": {
+    "A": [
+     10000,
+     60000,
+     1000
+    ],
+    "B": [
+     5000,
+     30000,
+     1000
+    ],
+    "C": [
+     2000,
+     15000,
+     500
+    ]
+   },
+   "set": [
+    {
+     "text": "Paid salaries ₹{A} by bank",
+     "lines": [
+      "dr salary A",
+      "cr bank A"
+     ]
+    },
+    {
+     "text": "Bought a printer for office use ₹{B} in cash",
+     "lines": [
+      "dr purchases B",
+      "cr cash B"
+     ]
+    },
+    {
+     "text": "Received commission ₹{C} in cash",
+     "lines": [
+      "dr cash C",
+      "cr commission_received C"
+     ]
+    }
+   ],
+   "bad": 1,
+   "lines": [
+    "dr office_equipment B",
+    "cr cash B"
+   ],
+   "narration": "Being printer purchased for office use.",
+   "explain": "A printer for office use is a fixed asset (Office Equipment), not Purchases. The other two entries are correct."
+  }
+ ]
+}

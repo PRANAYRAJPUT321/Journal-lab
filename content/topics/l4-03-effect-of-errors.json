@@ -1,0 +1,55 @@
+{
+  "id": "l4-errors",
+  "level": 4,
+  "order": 3,
+  "title": "Effect of errors on profit and the balance sheet",
+  "summary": "Ask two questions: did the error touch an income/expense account (profit), and did it touch an asset/liability (balance sheet)?",
+  "cheats": [
+    "Expense omitted → profit overstated; if unpaid, liabilities understated",
+    "Capital item debited to expense → profit understated, assets understated",
+    "Revenue item capitalised → profit overstated, assets overstated",
+    "Closing stock overstated → this year's profit overstated, next year's understated",
+    "Depreciation not charged → profit and asset value overstated",
+    "Prepaid expense not recorded → profit understated, assets understated",
+    "Errors between two balance sheet accounts → no effect on profit"
+  ],
+  "concepts": [
+    {
+      "id": "c-effect-errors",
+      "title": "Tracing an error to profit and position",
+      "simple": "To see what an error did, compare the wrong entry with the right one. If an income or expense account is wrong, profit is wrong. If an asset or liability is wrong, the balance sheet is wrong. Often both.",
+      "hinglish": "Galat entry ko sahi se milao — P&L wala account galat to profit galat, asset/liability galat to balance sheet galat.",
+      "technical": "An error's effect is the difference between the entry recorded and the entry that should have been recorded. Errors affecting nominal accounts misstate profit (and therefore closing capital/retained earnings); errors affecting real and personal accounts misstate assets or liabilities. Inventory errors reverse in the following period because closing stock becomes opening stock. Under Ind AS 8, material prior-period errors are corrected retrospectively.",
+      "example": "Sahyadri Pharma Ltd forgot to record March electricity of ₹85,000 (unpaid). Profit is overstated by ₹85,000 and current liabilities are understated by ₹85,000. Correcting entry:",
+      "entry": {
+        "lines": ["dr electricity 85000", "cr outstanding_expenses 85000"],
+        "narration": "Being March electricity expense not provided, now recorded."
+      },
+      "why": "Audit and FP&A roles constantly ask 'what is the impact on profit and the balance sheet?' Quantifying errors decides whether they are material and need adjusting.",
+      "interview": [
+        {
+          "q": "If closing inventory is overstated by ₹1 lakh, what is the effect on this year's and next year's profit?",
+          "point": "This year's profit is overstated by ₹1 lakh and next year's is understated by ₹1 lakh.",
+          "explanation": "Higher closing stock lowers this year's cost of goods sold, raising profit and assets. Next year the same figure is opening stock, raising cost of goods sold and lowering profit. Over two years the total profit is correct.",
+          "example": "True closing stock ₹4 lakh recorded as ₹5 lakh: gross profit this year +₹1 lakh; next year COGS +₹1 lakh.",
+          "conclusion": "So inventory errors are self-correcting over two periods but still misstate each year — and retained earnings at the first year end.",
+          "cross": [
+            { "q": "Does it affect tax?", "a": "Yes — tax for the first year is overpaid and reverses next year; if material, deferred tax and interest consequences may arise." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l4-er-01", "type": "mcq", "q": "Outstanding wages of ₹{A} were not recorded at year end. The effect is…", "vars": { "A": [5000, 50000, 1000] }, "options": ["Profit overstated and liabilities understated by ₹{A}", "Profit understated and liabilities overstated by ₹{A}", "Profit overstated and assets overstated by ₹{A}", "No effect on profit"], "answer": 0, "explain": "The expense is missing, so profit is too high; the amount owed is missing, so liabilities are too low." },
+    { "id": "l4-er-02", "type": "mcq", "q": "Purchase of machinery for ₹{A} was debited to Purchases A/c. The effect is…", "vars": { "A": [50000, 300000, 10000] }, "options": ["Profit understated and assets understated", "Profit overstated and assets overstated", "Profit understated and liabilities overstated", "No effect"], "answer": 0, "explain": "A capital item was charged as an expense: profit falls and the machine is missing from assets (ignoring depreciation)." },
+    { "id": "l4-er-03", "type": "mcq", "q": "Repairs of ₹{A} were debited to the Building account. The effect is…", "vars": { "A": [10000, 80000, 5000] }, "options": ["Profit overstated and assets overstated", "Profit understated and assets understated", "Profit overstated and liabilities understated", "No effect on profit"], "answer": 0, "explain": "A revenue expense was capitalised, so expenses are too low (profit too high) and assets too high." },
+    { "id": "l4-er-04", "type": "mcq", "q": "Depreciation of ₹{A} was not charged. The effect is…", "vars": { "A": [10000, 100000, 5000] }, "options": ["Profit overstated and fixed assets overstated", "Profit understated and fixed assets understated", "Only the balance sheet is wrong", "Only profit is wrong"], "answer": 0, "explain": "The expense and the reduction in asset value are both missing." },
+    { "id": "l4-er-05", "type": "mcq", "q": "Prepaid insurance of ₹{A} was not adjusted. The effect is…", "vars": { "A": [2000, 20000, 500] }, "options": ["Profit understated and assets understated", "Profit overstated and assets overstated", "Profit overstated and liabilities understated", "No effect"], "answer": 0, "explain": "The whole premium stayed as an expense: profit is too low and the prepaid asset is missing." },
+    { "id": "l4-er-06", "type": "numeric", "q": "Reported profit was ₹{P}. Later it is found that closing stock was overstated by ₹{X} and outstanding rent of ₹{Y} was not recorded. What is the correct profit?", "vars": { "P": [300000, 800000, 10000], "X": [5000, 40000, 1000], "Y": [5000, 30000, 1000] }, "answer": "P-X-Y", "explain": "Both errors overstated profit: ₹{P} − ₹{X} − ₹{Y} = ₹{=P-X-Y}." },
+    { "id": "l4-er-07", "type": "numeric", "q": "Reported profit ₹{P}. Errors found: furniture ₹{F} bought on the last day of the year was debited to Office Expenses (no depreciation needed for that day), and accrued interest income of ₹{I} was not recorded. What is the correct profit?", "vars": { "P": [200000, 600000, 10000], "F": [10000, 60000, 1000], "I": [2000, 15000, 500] }, "answer": "P+F+I", "explain": "Both errors understated profit: add back ₹{F} wrongly expensed and ₹{I} income missed = ₹{=P+F+I}." },
+    { "id": "l4-er-08", "type": "mcq", "q": "Cash paid to a creditor ₹{A} was debited to the debtor's account. The effect on profit is…", "vars": { "A": [5000, 50000, 1000] }, "options": ["No effect on profit; debtors and creditors both overstated", "Profit overstated", "Profit understated", "Only the trial balance fails"], "answer": 0, "explain": "Both accounts are balance sheet accounts, so profit is unaffected; debtors are too high and creditors too high." },
+    { "id": "l4-er-09", "type": "mcq", "q": "Closing stock of this year is understated by ₹{A}. The effect on NEXT year's profit is…", "vars": { "A": [10000, 100000, 5000] }, "options": ["Overstated by ₹{A}", "Understated by ₹{A}", "No effect", "Overstated by twice ₹{A}"], "answer": 0, "explain": "Next year's opening stock is too low, so next year's cost of goods sold is too low and profit too high." },
+    { "id": "l4-er-10", "type": "impact", "q": "Correcting an error: commission of ₹{A} received in cash had been credited to the debtor's account. Pass the impact of the correcting entry (Debtors Dr / To Commission Received).", "vars": { "A": [2000, 20000, 500] }, "lines": ["dr debtors A", "cr commission_received A"], "explain": "Debtors (asset) are restored ↑ and commission income ↑ — profit rises by ₹{A}." }
+  ]
+}

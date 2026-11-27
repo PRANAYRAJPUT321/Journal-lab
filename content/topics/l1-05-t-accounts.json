@@ -1,0 +1,52 @@
+{
+  "id": "l1-taccounts",
+  "level": 1,
+  "order": 5,
+  "title": "T-accounts and balancing",
+  "summary": "Debits on the left, credits on the right; the difference is the balance, carried down (c/d) and brought down (b/d).",
+  "cheats": [
+    "Left side = Debit (Dr), right side = Credit (Cr)",
+    "Balance = bigger side total − smaller side total",
+    "'Balance c/d' is written on the smaller side; 'Balance b/d' on the opposite side next period",
+    "Debit balance: assets, expenses, drawings. Credit balance: liabilities, capital, income",
+    "Credit balance in Bank A/c = bank overdraft (a liability)"
+  ],
+  "concepts": [
+    {
+      "id": "c-taccount",
+      "title": "Posting to a T-account and finding the balance",
+      "simple": "A T-account is a ledger account drawn like the letter T. Increases and decreases go on opposite sides. Add both sides, take the difference, and that is the closing balance.",
+      "hinglish": "Dono side ka total nikalo; jo side bhari hai, balance usi naam ka — Dr balance ya Cr balance.",
+      "technical": "A T-account shows the account title on top, debit entries on the left and credit entries on the right, each with date, particulars ('To…' on the debit side, 'By…' on the credit side) and amount. Balancing: total both sides, write the difference as 'Balance c/d' on the side with the smaller total so that both totals agree, then bring it down on the opposite side as 'Balance b/d'. A debit balance b/d means the debit side was larger.",
+      "example": "Cash A/c: To Balance b/d ₹20,000, To Sales ₹15,000; By Rent ₹8,000, By Salaries ₹12,000. Debits ₹35,000 − credits ₹20,000 = debit balance ₹15,000 (By Balance c/d ₹15,000).",
+      "entry": {
+        "lines": ["dr cash 15000", "cr sales 15000"],
+        "narration": "Being goods sold for cash (posted to Cash A/c debit side as 'To Sales A/c')."
+      },
+      "why": "Every figure in the trial balance is a closing balance from a T-account. Asset, liability and capital balances carry forward to the balance sheet; income and expense balances close to the P&L.",
+      "interview": [
+        {
+          "q": "How do you balance a ledger account?",
+          "point": "Total both sides, put the difference on the smaller side as 'Balance c/d', and bring it down on the other side as 'Balance b/d'.",
+          "explanation": "The difference is the account's net position. Writing it on the smaller side makes both totals equal, and bringing it down starts the next period with the correct opening balance.",
+          "example": "Creditors A/c: credits ₹90,000, debits ₹65,000 → write 'To Balance c/d ₹25,000' on the debit side; next period 'By Balance b/d ₹25,000' — a credit balance (amount owed).",
+          "conclusion": "So the balance's side tells you its nature: debit balances are assets or expenses; credit balances are liabilities, capital or income.",
+          "cross": [
+            { "q": "Are nominal accounts balanced and carried forward?", "a": "No. Income and expense accounts are closed by transfer to the P&L (trading) account at year end; only real and personal accounts carry balances forward." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l1-ta-01", "type": "taccount", "q": "Post the items below to the Cash A/c and find the closing balance.", "account": "cash", "vars": { "A": [20000, 50000, 1000], "B": [10000, 30000, 1000], "C": [2000, 8000, 500], "D": [5000, 15000, 1000], "E": [5000, 20000, 1000] }, "opening": ["dr", "A"], "postings": [["dr", "To Capital A/c", "B"], ["cr", "By Rent A/c", "C"], ["cr", "By Purchases A/c", "D"], ["dr", "To Sales A/c", "E"]], "explain": "Debits = ₹{A} + ₹{B} + ₹{E} = ₹{=A+B+E}. Credits = ₹{C} + ₹{D} = ₹{=C+D}. Debit balance = ₹{=A+B+E-C-D}." },
+    { "id": "l1-ta-02", "type": "taccount", "q": "Post the items below to the Creditors A/c (Trade Payables) and find the closing balance.", "account": "creditors", "vars": { "A": [30000, 60000, 1000], "B": [10000, 25000, 1000], "C": [10000, 30000, 1000], "D": [1000, 4000, 500] }, "opening": ["cr", "A"], "postings": [["dr", "To Bank A/c (payment)", "B"], ["cr", "By Purchases A/c (credit purchases)", "C"], ["dr", "To Purchase Returns A/c", "D"]], "explain": "Credits = ₹{A} + ₹{C} = ₹{=A+C}. Debits = ₹{B} + ₹{D} = ₹{=B+D}. Credit balance (amount still owed) = ₹{=A+C-B-D}." },
+    { "id": "l1-ta-03", "type": "taccount", "q": "Post the items below to the Debtors A/c and find the closing balance.", "account": "debtors", "vars": { "A": [40000, 80000, 1000], "B": [20000, 40000, 1000], "C": [10000, 30000, 1000], "D": [1000, 5000, 500], "E": [5000, 15000, 1000] }, "opening": ["dr", "A"], "postings": [["dr", "To Sales A/c (credit sales)", "B"], ["cr", "By Cash A/c", "C"], ["cr", "By Sales Returns A/c", "D"], ["cr", "By Bank A/c", "E"]], "explain": "Debits = ₹{=A+B}. Credits = ₹{=C+D+E}. Debit balance (still receivable) = ₹{=A+B-C-D-E}." },
+    { "id": "l1-ta-04", "type": "taccount", "q": "Post the items below to {owner}'s Capital A/c and find the closing balance.", "account": "capital", "vars": { "A": [200000, 500000, 10000], "B": [10000, 50000, 5000], "C": [5000, 40000, 1000] }, "opening": ["cr", "A"], "postings": [["cr", "By Cash A/c (additional capital)", "B"], ["dr", "To Drawings A/c (transfer)", "C"]], "explain": "Credits = ₹{=A+B}; debits = ₹{C}. Credit balance = ₹{=A+B-C}." },
+    { "id": "l1-ta-05", "type": "taccount", "q": "Post the items below to the Bank A/c and find the closing balance. Careful — it may be an overdraft.", "account": "bank", "vars": { "A": [5000, 10000, 500], "B": [5000, 10000, 500], "C": [13000, 20000, 1000], "D": [8000, 12000, 1000] }, "opening": ["dr", "A"], "postings": [["dr", "To Debtors A/c", "B"], ["cr", "By Rent A/c", "C"], ["cr", "By Salaries A/c", "D"]], "explain": "Debits = ₹{=A+B}; credits = ₹{=C+D}. Credits are larger, so the balance is a credit balance of ₹{=C+D-A-B} — a bank overdraft, shown as a liability (borrowings)." },
+    { "id": "l1-ta-06", "type": "taccount", "q": "Post the items below to the Rent A/c and find the balance to be transferred to the P&L.", "account": "rent", "vars": { "A": [8000, 20000, 1000], "B": [8000, 20000, 1000] }, "opening": null, "postings": [["dr", "To Cash A/c (April rent)", "A"], ["dr", "To Bank A/c (May rent)", "B"]], "explain": "Only debits: ₹{A} + ₹{B} = ₹{=A+B} debit balance, transferred to the P&L as an expense." },
+    { "id": "l1-ta-07", "type": "mcq", "q": "A debit balance in a ledger account means…", "options": ["Total debits are more than total credits", "Total credits are more than total debits", "The account is a liability", "The account must be closed"], "answer": 0, "explain": "The balance takes the name of the larger side. A debit balance is typical of assets and expenses." },
+    { "id": "l1-ta-08", "type": "mcq", "q": "'Balance c/d' is written on…", "options": ["The side with the smaller total", "The side with the larger total", "Always the debit side", "Always the credit side"], "answer": 0, "explain": "Writing the difference on the smaller side makes both totals equal. It is then brought down on the opposite side." },
+    { "id": "l1-ta-09", "type": "taccount", "q": "Post the items below to the Sales A/c and find the closing balance.", "account": "sales", "vars": { "A": [30000, 90000, 1000], "B": [20000, 80000, 1000], "C": [1000, 6000, 500] }, "opening": null, "postings": [["cr", "By Cash A/c (cash sales)", "A"], ["cr", "By Debtors A/c (credit sales)", "B"], ["dr", "To Debtors A/c (return transferred)", "C"]], "explain": "Credits = ₹{=A+B}; debits = ₹{C}. Credit balance = ₹{=A+B-C}, transferred to the trading/P&L account. (In practice returns are kept in a separate Sales Returns A/c.)" }
+  ]
+}

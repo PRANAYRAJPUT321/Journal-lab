@@ -1,0 +1,23 @@
+{
+  "name": "Journal Lab — learn journal entries",
+  "short_name": "Journal Lab",
+  "description": "Learn accounting principles and journal entries from zero to Ind AS and fund accounting. Daily practice, mock tests and interview prep. Built by Pranay.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "en-IN",
+  "categories": ["education", "finance", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today's 10", "short_name": "Today", "url": "./#/daily", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mock test", "short_name": "Mock", "url": "./#/mock", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

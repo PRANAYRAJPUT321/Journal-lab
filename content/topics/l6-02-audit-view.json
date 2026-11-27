@@ -1,0 +1,63 @@
+{
+  "id": "l6-audit",
+  "level": 6,
+  "order": 2,
+  "title": "Audit view: entries and assertions",
+  "summary": "Every entry makes claims (assertions): it happened, it is complete, it is in the right period, at the right value and correctly presented. Auditors test the assertion most at risk.",
+  "cheats": [
+    "Occurrence / Existence: recorded transactions happened; assets and liabilities exist → vouch from books to documents",
+    "Completeness: everything that happened is recorded → trace from documents to books; search for unrecorded liabilities",
+    "Cut-off: recorded in the correct period → test transactions around year end",
+    "Accuracy / Valuation: right amounts; assets at proper value (NRV, ECL, impairment)",
+    "Classification / Presentation: right account and disclosed properly (capital vs revenue, current vs non-current)",
+    "Rights and obligations: the entity owns the asset / owes the liability"
+  ],
+  "concepts": [
+    {
+      "id": "c-assertions",
+      "title": "Financial statement assertions",
+      "simple": "When a company shows ₹10 lakh of debtors, it is claiming the customers exist, the amount is right, all of them are included, they belong to this year and they are shown in the right place. An auditor checks the claim that is most likely to be wrong.",
+      "hinglish": "Har number ek daava hai — hai bhi, poora bhi, sahi period ka, sahi value ka, sahi jagah — auditor ise check karta hai.",
+      "technical": "SA 315 (Revised) groups assertions into those about classes of transactions and events (occurrence, completeness, accuracy, cut-off, classification, presentation) and about account balances (existence, rights and obligations, completeness, accuracy/valuation and allocation, classification, presentation). Auditors identify risks of material misstatement at the assertion level and design procedures accordingly: vouching (books → evidence) tests occurrence/existence; tracing (evidence → books) tests completeness; cut-off testing examines transactions either side of the period end; confirmations, physical verification, recalculation and analytical procedures provide further evidence.",
+      "example": "Iyer Enterprises recorded a ₹4,50,000 sale on 31 March, but the delivery challan shows goods dispatched on 2 April. Cut-off (and occurrence for FY 2025-26) fails; the sale must be reversed to next year.",
+      "entry": {
+        "lines": ["dr sales 450000", "cr debtors 450000"],
+        "narration": "Being sale recorded before dispatch reversed for cut-off; to be recognised in April."
+      },
+      "why": "Audit associates spend their days linking entries to assertions. In interviews, 'Which assertion does this test address?' is a standard question for Big 4 and internal audit roles.",
+      "usgaap": "PCAOB AS 1105 and AICPA AU-C 315 use the same assertion framework for US audits.",
+      "interview": [
+        {
+          "q": "How would you test the completeness of trade payables?",
+          "point": "Search for unrecorded liabilities by tracing from outside evidence into the books.",
+          "explanation": "Completeness risk for liabilities is understatement, so start from sources outside the payables ledger: payments made after year end, unpaid invoices received after year end, goods received notes before year end, and supplier statements. Check each relates to the right period and is recorded.",
+          "example": "A ₹2 lakh payment on 10 April for goods received on 28 March must be in March payables; if not, it is an unrecorded liability.",
+          "conclusion": "So for completeness, the direction of testing is from evidence to books, the opposite of vouching.",
+          "cross": [
+            { "q": "Which assertion does physical verification of inventory test?", "a": "Existence primarily (and, with condition checks, valuation)." },
+            { "q": "What does a debtor confirmation test?", "a": "Existence (and rights) of receivables; it is weaker for valuation because a customer may confirm but still not pay." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l6-au-01", "type": "mcq", "q": "An auditor selects entries from the sales ledger and checks them to invoices and dispatch records. Which assertion is mainly tested?", "options": ["Occurrence", "Completeness", "Presentation", "Rights and obligations"], "answer": 0, "explain": "Vouching from the books to evidence checks that recorded sales actually happened." },
+    { "id": "l6-au-02", "type": "mcq", "q": "The auditor reviews payments made in April to find March expenses not recorded. Which assertion?", "options": ["Completeness", "Occurrence", "Valuation", "Existence"], "answer": 0, "explain": "This is a search for unrecorded liabilities — completeness." },
+    { "id": "l6-au-03", "type": "mcq", "q": "Goods dispatched on 2 April were billed and recorded as sales on 31 March. Which assertion is breached?", "options": ["Cut-off", "Classification", "Rights and obligations", "Completeness"], "answer": 0, "explain": "The sale is recorded in the wrong period." },
+    { "id": "l6-au-04", "type": "mcq", "q": "Old, slow-moving inventory is carried at cost although it can only be sold below cost. Which assertion is affected?", "options": ["Valuation", "Existence", "Occurrence", "Cut-off"], "answer": 0, "explain": "Inventory should be at the lower of cost and NRV — a valuation issue." },
+    { "id": "l6-au-05", "type": "mcq", "q": "A loan repayable within 6 months is shown under non-current borrowings. Which assertion?", "options": ["Classification / presentation", "Existence", "Completeness", "Occurrence"], "answer": 0, "explain": "The amount is right but in the wrong category — classification and presentation." },
+    { "id": "l6-au-06", "type": "mcq", "q": "Machinery held under an operating arrangement belonging to a supplier is shown as the company's PPE. Which assertion fails?", "options": ["Rights and obligations", "Cut-off", "Accuracy", "Completeness"], "answer": 0, "explain": "The company does not own or control the asset." },
+    { "id": "l6-au-07", "type": "error", "q": "You are vouching these year-end entries (year ends 31 March). Find the entry that does not match its document, then write the correct entry.", "vars": { "A": [100000, 500000, 10000], "B": [20000, 80000, 5000], "C": [50000, 200000, 10000] }, "set": [
+      { "text": "Invoice dated 30 March: credit sale to {customer} ₹{A}; goods delivered 30 March", "lines": ["dr debtors A", "cr sales A"] },
+      { "text": "Invoice dated 28 March: repairs to factory roof ₹{B}, paid by bank", "lines": ["dr building B", "cr bank B"] },
+      { "text": "Bank advice 31 March: term loan instalment ₹{C} (principal only) paid", "lines": ["dr loan C", "cr bank C"] }
+    ], "bad": 1, "lines": ["dr repairs B", "cr bank B"], "narration": "Being roof repairs (revenue expenditure) paid.", "explain": "Routine repairs restore, not improve, the asset — they are an expense. Capitalising them breaches classification and overstates assets and profit." },
+    { "id": "l6-au-08", "type": "error", "q": "While vouching March entries you find these. Which one is wrong? Then write the correct entry.", "vars": { "A": [20000, 90000, 5000], "B": [5000, 30000, 1000], "C": [10000, 60000, 5000] }, "set": [
+      { "text": "Salary register for March ₹{A}; paid on 31 March by bank", "lines": ["dr salary A", "cr bank A"] },
+      { "text": "Electricity bill for March ₹{B}, received 5 April, unpaid at year end", "lines": ["dr electricity B", "cr outstanding_expenses B"] },
+      { "text": "Advance of ₹{C} paid by bank to a supplier on 31 March for goods to be delivered in April", "lines": ["dr purchases C", "cr bank C"] }
+    ], "bad": 2, "lines": ["dr advance_to_supplier C", "cr bank C"], "narration": "Being advance paid to supplier for goods to be received in April.", "explain": "No goods were received, so it is not a purchase. It is an advance (asset) — booking it as purchases fails occurrence/cut-off and understates profit and assets." },
+    { "id": "l6-au-09", "type": "mcq", "q": "Which procedure gives the best evidence about the EXISTENCE of cash in hand?", "options": ["Surprise physical cash count", "Reviewing the cash book total", "Analytical review of cash expenses", "Management representation"], "answer": 0, "explain": "Physically counting cash directly tests existence; the others are weaker or indirect." }
+  ]
+}

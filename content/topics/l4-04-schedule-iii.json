@@ -1,0 +1,174 @@
+{
+ "id": "l4-schedule-iii",
+ "level": 4,
+ "order": 4,
+ "title": "Schedule III presentation basics",
+ "summary": "Companies present the balance sheet as Equity and Liabilities vs Assets, each split into non-current and current; the P&L shows revenue from operations, other income, expenses by nature, and tax.",
+ "cheats": [
+  "Balance sheet (Division II, Ind AS): Assets (non-current, current) = Equity (share capital, other equity) + Liabilities (non-current, current)",
+  "Current = expected to be settled/realised within 12 months or the operating cycle",
+  "Securities premium, general reserve, retained earnings → Other equity",
+  "Calls in arrears → deducted from subscribed share capital (note)",
+  "Bank overdraft, current maturities of long-term debt → current borrowings",
+  "P&L: Revenue from operations, Other income, Expenses (materials, purchases, change in inventories, employee benefits, finance costs, depreciation, other), Tax, OCI",
+  "Proposed dividend after the year end → disclosed in notes, not a liability (Ind AS 10)"
+ ],
+ "concepts": [
+  {
+   "id": "c-schedule-iii",
+   "title": "The format companies must use",
+   "simple": "Indian companies cannot design their own balance sheet format. Schedule III of the Companies Act, 2013 fixes the headings and order, so every company's statements look alike and are easy to compare.",
+   "hinglish": "Company ka balance sheet kis format mein banega — Schedule III tay karta hai.",
+   "technical": "Schedule III prescribes the form of the balance sheet and statement of profit and loss: Division I for companies following Accounting Standards (AS), Division II for Ind AS companies (non-NBFC), and Division III for Ind AS NBFCs. The balance sheet is vertical, classifying assets and liabilities as current or non-current based on the operating cycle (assumed 12 months if not identifiable). Additional disclosures include ageing of trade receivables and payables, MSME dues, title deeds of immovable property, ratios and their variance explanations, and CSR spend.",
+   "example": "Lotus Technologies Ltd's ₹10 crore term loan repayable ₹2 crore per year: ₹8 crore under non-current borrowings and ₹2 crore (current maturities) under current borrowings.",
+   "why": "Analysts, lenders and placement interviewers read statements in this format. Misclassifying current and non-current items distorts the current ratio and working capital.",
+   "interview": [
+    {
+     "q": "How do you decide whether a liability is current or non-current under Schedule III?",
+     "point": "It is current if it is expected to be settled in the normal operating cycle, held for trading, due within 12 months, or the company has no right at the reporting date to defer settlement for at least 12 months.",
+     "explanation": "The test looks at contractual terms and rights on the balance sheet date, not management's intention to refinance later. Breach of a loan covenant that makes the loan repayable on demand makes it current unless the lender agreed a grace period before the year end.",
+     "example": "A loan due in 9 months is current even if the company plans to roll it over; a loan with a breached covenant becomes current.",
+     "conclusion": "So the classification depends on rights at the reporting date, which drives the current ratio.",
+     "cross": [
+      {
+       "q": "Is a proposed dividend a liability at year end?",
+       "a": "No. Under Ind AS 10 (and revised AS 4) a dividend declared after the reporting date is a non-adjusting event, disclosed in the notes."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "l4-s3-01",
+   "type": "mcq",
+   "q": "Under Schedule III (Division II), securities premium is shown under…",
+   "options": [
+    "Other equity",
+    "Share capital",
+    "Non-current liabilities",
+    "Other income"
+   ],
+   "answer": 0,
+   "explain": "Reserves and surplus, including securities premium and retained earnings, are shown under Other equity."
+  },
+  {
+   "id": "l4-s3-02",
+   "type": "mcq",
+   "q": "A bank overdraft is presented as…",
+   "options": [
+    "Current borrowings (financial liabilities)",
+    "A deduction from cash and cash equivalents on the face of the balance sheet",
+    "Non-current borrowings",
+    "Other equity"
+   ],
+   "answer": 0,
+   "explain": "It is a short-term borrowing under current liabilities. (In the cash flow statement, overdrafts repayable on demand may be included in cash and cash equivalents under Ind AS 7.)"
+  },
+  {
+   "id": "l4-s3-03",
+   "type": "mcq",
+   "q": "The instalment of a long-term loan due within the next 12 months is shown as…",
+   "options": [
+    "Current borrowings (current maturities of long-term debt)",
+    "Non-current borrowings",
+    "Trade payables",
+    "Other income"
+   ],
+   "answer": 0,
+   "explain": "The portion due within 12 months is reclassified as current."
+  },
+  {
+   "id": "l4-s3-04",
+   "type": "mcq",
+   "q": "Interest earned on fixed deposits by a manufacturing company is shown in the P&L as…",
+   "options": [
+    "Other income",
+    "Revenue from operations",
+    "Finance costs (net)",
+    "Exceptional items"
+   ],
+   "answer": 0,
+   "explain": "It is not from the company's main operations. For a bank or NBFC, interest would be revenue from operations."
+  },
+  {
+   "id": "l4-s3-05",
+   "type": "mcq",
+   "q": "Calls in arrears are presented…",
+   "options": [
+    "As a deduction from subscribed share capital in the share capital note",
+    "As a current asset",
+    "As a current liability",
+    "In the P&L"
+   ],
+   "answer": 0,
+   "explain": "Called-up capital is shown less calls unpaid to arrive at paid-up capital."
+  },
+  {
+   "id": "l4-s3-06",
+   "type": "mcq",
+   "q": "The operating cycle of a company cannot be identified. For current/non-current classification it is assumed to be…",
+   "options": [
+    "12 months",
+    "24 months",
+    "6 months",
+    "The life of the longest asset"
+   ],
+   "answer": 0,
+   "explain": "Schedule III assumes 12 months when the normal operating cycle is not clearly identifiable."
+  },
+  {
+   "id": "l4-s3-07",
+   "type": "mcq",
+   "q": "Which disclosure is required by Schedule III (amended 2021) for trade receivables?",
+   "options": [
+    "Ageing schedule by period outstanding, including disputed and undisputed amounts",
+    "Names of every customer",
+    "Monthly sales by product",
+    "Customer-wise GST numbers"
+   ],
+   "answer": 0,
+   "explain": "The 2021 amendments added ageing schedules for trade receivables and trade payables (and MSME dues)."
+  },
+  {
+   "id": "l4-s3-08",
+   "type": "mcq",
+   "q": "Dividend proposed by the Board after the balance sheet date is…",
+   "options": [
+    "Disclosed in the notes, not recognised as a liability",
+    "Recognised as a current liability",
+    "Deducted from retained earnings at year end",
+    "Shown as an expense in the P&L"
+   ],
+   "answer": 0,
+   "explain": "No obligation exists at the reporting date, so it is a non-adjusting event (Ind AS 10)."
+  },
+  {
+   "id": "l4-s3-09",
+   "type": "mcq",
+   "q": "Under Ind AS, items such as remeasurement of defined benefit plans are shown in…",
+   "options": [
+    "Other comprehensive income (OCI)",
+    "Revenue from operations",
+    "Other income",
+    "Exceptional items"
+   ],
+   "answer": 0,
+   "explain": "Schedule III Division II has a separate OCI section below profit for the year."
+  },
+  {
+   "id": "l4-s3-10",
+   "type": "mcq",
+   "q": "Which of these is a non-current asset?",
+   "options": [
+    "Capital work-in-progress",
+    "Trade receivables due in 30 days",
+    "Inventories",
+    "Cash and cash equivalents"
+   ],
+   "answer": 0,
+   "explain": "Capital work-in-progress is PPE under construction — non-current."
+  }
+ ]
+}

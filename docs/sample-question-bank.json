@@ -1,0 +1,29 @@
+{
+  "title": "My fund accounting questions",
+  "level": 6,
+  "accounts": [
+    { "id": "custody_fee_payable", "name": "Custody Fee Payable A/c", "type": "liability" }
+  ],
+  "questions": [
+    {
+      "question": "The fund accrues custody fees of ₹12,000 for the month.",
+      "entry": [
+        { "account": "Fund Administration Expense", "debit": 12000 },
+        { "account": "custody_fee_payable", "credit": 12000 }
+      ],
+      "explanation": "Custody fees are a fund expense accrued monthly; the unpaid amount is a liability that reduces NAV."
+    },
+    {
+      "question": "Dividend income on equities held by a fund is recognised on…",
+      "options": ["Ex-dividend date", "Record date", "Payment date", "Declaration date"],
+      "answer": "A",
+      "explanation": "The fund is entitled to the dividend and the share trades without it from the ex-date."
+    },
+    {
+      "question": "NAV is ₹51 crore and 3 crore units are outstanding. What is NAV per unit?",
+      "type": "numeric",
+      "answer": 17,
+      "explanation": "NAV per unit = 51 ÷ 3 = ₹17."
+    }
+  ]
+}

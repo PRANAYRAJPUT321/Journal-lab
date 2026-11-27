@@ -1,0 +1,326 @@
+{
+ "id": "l2-gst",
+ "level": 2,
+ "order": 5,
+ "title": "GST: input, output and set-off",
+ "summary": "GST paid on purchases → Input CGST/SGST/IGST (asset). GST charged on sales → Output CGST/SGST/IGST (liability). Set off input against output and pay the balance.",
+ "cheats": [
+  "Intra-state (same state): CGST + SGST, each = half the rate",
+  "Inter-state (different states): IGST = full rate",
+  "Purchase: Purchases Dr + Input CGST Dr + Input SGST Dr / To Creditor (total)",
+  "Sale: Debtor Dr (total) / To Sales + To Output CGST + To Output SGST",
+  "Set-off: Output CGST Dr / To Input CGST (same for SGST, IGST)",
+  "Pay balance: Output CGST Dr + Output SGST Dr / To Bank",
+  "IGST credit is used first against IGST, then against CGST and/or SGST in any order (Rule 88A), and must be fully used before CGST/SGST credits. CGST credit cannot pay SGST, and SGST credit cannot pay CGST"
+ ],
+ "concepts": [
+  {
+   "id": "c-gst",
+   "title": "Recording GST",
+   "simple": "GST you pay on purchases can usually be recovered, so it is an asset called input tax credit. GST you collect on sales belongs to the government, so it is a liability called output tax. Each month you subtract input from output and pay the difference.",
+   "hinglish": "Kharid pe diya GST = Input (wapas milega, asset); bikri pe liya GST = Output (sarkar ka, liability); farak bhar do.",
+   "technical": "GST is a destination-based tax under the CGST Act, 2017 and the respective SGST/IGST Acts. On an intra-state supply, CGST and SGST are levied at half the rate each; on an inter-state supply, IGST is levied at the full rate. Eligible GST on inward supplies is debited to Input tax accounts (assets); GST on outward supplies is credited to Output tax accounts (liabilities). Credit is utilised as per Sections 49 and 49A: IGST credit is used first against IGST and then against CGST and/or SGST in any order and proportion (Rule 88A), and must be exhausted before CGST/SGST credits are used; CGST and SGST credits cannot be cross-utilised. The remaining liability is paid through the electronic cash ledger. GST is not part of revenue or of cost when credit is available.",
+   "example": "Mehta & Sons, Ahmedabad (Gujarat) buys goods for ₹1,00,000 + 18% GST from a Gujarat supplier and sells them in Gujarat for ₹1,50,000 + 18% GST. Input CGST/SGST ₹9,000 each; output CGST/SGST ₹13,500 each; net payable ₹4,500 each.",
+   "entry": {
+    "lines": [
+     "dr debtors 177000",
+     "cr sales 150000",
+     "cr output_cgst 13500",
+     "cr output_sgst 13500"
+    ],
+    "narration": "Being goods sold within Gujarat @ 18% GST (CGST 9% + SGST 9%)."
+   },
+   "why": "Sales and purchases are shown net of GST in the P&L. Net input credit sits under 'balances with government authorities' (assets) and net output tax under 'duties and taxes' (current liabilities). Auditors reconcile books with GSTR-1, GSTR-3B and GSTR-2B.",
+   "usgaap": "The US has no GST; state sales tax collected is a liability and is excluded from revenue under both Ind AS 115 and ASC 606.",
+   "interview": [
+    {
+     "q": "How do you account for GST on a purchase and a sale, and what happens at month end?",
+     "point": "Input GST is an asset, output GST is a liability, and at month end input is set off against output and the balance is paid.",
+     "explanation": "On purchase, the eligible GST is debited to Input CGST/SGST (or IGST) instead of Purchases. On sale, GST is credited to Output accounts instead of Sales. At month end, pass set-off entries (Output Dr / To Input) using IGST credit first (against IGST, then CGST/SGST), then pay the net liability (Output Dr / To Bank) while filing GSTR-3B.",
+     "example": "Output CGST ₹13,500 and input CGST ₹9,000 → Output CGST Dr ₹9,000 / To Input CGST ₹9,000, then Output CGST Dr ₹4,500 / To Bank ₹4,500. Same for SGST.",
+     "conclusion": "So GST passes through the business: it never hits revenue or expense when credit is available.",
+     "cross": [
+      {
+       "q": "When is GST added to the cost of an asset or expense?",
+       "a": "When input tax credit is blocked or ineligible — e.g. under Section 17(5), such as certain motor vehicles or food and beverages — the GST becomes part of the cost."
+      },
+      {
+       "q": "Can CGST credit be used to pay SGST?",
+       "a": "No. CGST credit pays CGST and then IGST; SGST credit pays SGST and then IGST. IGST credit pays IGST first and then CGST/SGST in any order."
+      },
+      {
+       "q": "What if input exceeds output?",
+       "a": "The excess stays as an input credit balance (asset) and is carried forward; refunds apply only in limited cases such as exports or an inverted duty structure."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "l2-gs-01",
+   "type": "entry",
+   "q": "Purchased goods on credit from {supplier} (same state) for ₹{A} plus GST @ {R}%.",
+   "vars": {
+    "A": [
+     10000,
+     200000,
+     1000
+    ],
+    "R": {
+     "pick": [
+      5,
+      12,
+      18,
+      28
+     ]
+    }
+   },
+   "lines": [
+    "dr purchases A",
+    "dr input_cgst A*R/200",
+    "dr input_sgst A*R/200",
+    "cr creditors A*(100+R)/100"
+   ],
+   "narration": "Being goods purchased from {supplier} @ {R}% GST (CGST {=R/2}% + SGST {=R/2}%).",
+   "explain": "Intra-state → CGST and SGST at {=R/2}% each = ₹{=A*R/200} each. The supplier is owed the invoice total ₹{=A*(100+R)/100}. Purchases are recorded net of GST because credit is available."
+  },
+  {
+   "id": "l2-gs-02",
+   "type": "entry",
+   "q": "Sold goods on credit to {customer} (same state) for ₹{A} plus GST @ {R}%.",
+   "vars": {
+    "A": [
+     10000,
+     200000,
+     1000
+    ],
+    "R": {
+     "pick": [
+      5,
+      12,
+      18,
+      28
+     ]
+    }
+   },
+   "lines": [
+    "dr debtors A*(100+R)/100",
+    "cr sales A",
+    "cr output_cgst A*R/200",
+    "cr output_sgst A*R/200"
+   ],
+   "narration": "Being goods sold to {customer} @ {R}% GST.",
+   "explain": "Sales are ₹{A} (net of GST). Output CGST and SGST are ₹{=A*R/200} each. The customer owes ₹{=A*(100+R)/100}."
+  },
+  {
+   "id": "l2-gs-03",
+   "type": "entry",
+   "q": "Sold goods for ₹{A} plus IGST @ {R}% to {customer} in another state, on credit.",
+   "vars": {
+    "A": [
+     10000,
+     200000,
+     1000
+    ],
+    "R": {
+     "pick": [
+      5,
+      12,
+      18,
+      28
+     ]
+    }
+   },
+   "lines": [
+    "dr debtors A*(100+R)/100",
+    "cr sales A",
+    "cr output_igst A*R/100"
+   ],
+   "narration": "Being inter-state sale to {customer} @ {R}% IGST.",
+   "explain": "Inter-state → IGST at the full {R}% = ₹{=A*R/100}. No CGST/SGST."
+  },
+  {
+   "id": "l2-gs-04",
+   "type": "entry",
+   "q": "Bought goods from an out-of-state supplier, {supplier}, for ₹{A} plus IGST @ {R}%, paid by bank.",
+   "vars": {
+    "A": [
+     10000,
+     150000,
+     1000
+    ],
+    "R": {
+     "pick": [
+      5,
+      12,
+      18
+     ]
+    }
+   },
+   "lines": [
+    "dr purchases A",
+    "dr input_igst A*R/100",
+    "cr bank A*(100+R)/100"
+   ],
+   "narration": "Being inter-state purchase @ {R}% IGST paid by bank.",
+   "explain": "IGST ₹{=A*R/100} is input credit (asset). Bank pays ₹{=A*(100+R)/100}."
+  },
+  {
+   "id": "l2-gs-05",
+   "type": "entry",
+   "q": "Month end: Output CGST is ₹{O} and Input CGST is ₹{I}. Pass the entry to set off the CGST input credit.",
+   "vars": {
+    "I": [
+     5000,
+     30000,
+     500
+    ],
+    "O": "I+5000"
+   },
+   "lines": [
+    "dr output_cgst I",
+    "cr input_cgst I"
+   ],
+   "narration": "Being input CGST set off against output CGST.",
+   "explain": "Use the full input CGST ₹{I} against output CGST. The remaining ₹{=O-I} is paid in cash."
+  },
+  {
+   "id": "l2-gs-06",
+   "type": "entry",
+   "q": "After set-off, net GST payable is CGST ₹{C} and SGST ₹{C}. Pay it by bank through the electronic cash ledger.",
+   "vars": {
+    "C": [
+     1000,
+     20000,
+     250
+    ]
+   },
+   "lines": [
+    "dr output_cgst C",
+    "dr output_sgst C",
+    "cr bank C*2"
+   ],
+   "narration": "Being net GST liability for the month paid.",
+   "explain": "Paying clears the liabilities: debit Output CGST and Output SGST ₹{C} each; Bank ↓ ₹{=C*2}."
+  },
+  {
+   "id": "l2-gs-07",
+   "type": "numeric",
+   "q": "Output CGST ₹{OC}, Output SGST ₹{OC}. Input CGST ₹{IC}, Input SGST ₹{IC}. What is the total GST to be paid in cash this month?",
+   "vars": {
+    "IC": [
+     5000,
+     20000,
+     500
+    ],
+    "OC": [
+     25000,
+     50000,
+     500
+    ]
+   },
+   "answer": "(OC-IC)*2",
+   "explain": "CGST payable = ₹{OC} − ₹{IC} = ₹{=OC-IC}; SGST the same. Total cash payment = ₹{=(OC-IC)*2}."
+  },
+  {
+   "id": "l2-gs-08",
+   "type": "mcq",
+   "q": "Input CGST credit can be used to pay…",
+   "options": [
+    "CGST and IGST only",
+    "SGST only",
+    "CGST, SGST and IGST",
+    "IGST only"
+   ],
+   "answer": 0,
+   "explain": "CGST credit can pay CGST and then IGST, but never SGST. Similarly, SGST credit cannot pay CGST."
+  },
+  {
+   "id": "l2-gs-09",
+   "type": "mcq",
+   "q": "A seller in Maharashtra sells goods to a buyer in Karnataka. Which GST applies?",
+   "options": [
+    "IGST",
+    "CGST + SGST",
+    "CGST only",
+    "SGST only"
+   ],
+   "answer": 0,
+   "explain": "The supplier and the place of supply are in different states, so it is an inter-state supply — IGST."
+  },
+  {
+   "id": "l2-gs-10",
+   "type": "mcq",
+   "q": "How is Input CGST classified in the balance sheet?",
+   "options": [
+    "Current asset (balances with government authorities)",
+    "Current liability (duties and taxes)",
+    "Expense in the P&L",
+    "Part of revenue"
+   ],
+   "answer": 0,
+   "explain": "Input tax credit can be used to pay tax, so it is an asset until used."
+  },
+  {
+   "id": "l2-gs-11",
+   "type": "entry",
+   "q": "Paid ₹{A} plus GST @ 18% (same state) for office repairs by bank. Input tax credit is available.",
+   "vars": {
+    "A": [
+     5000,
+     50000,
+     1000
+    ]
+   },
+   "lines": [
+    "dr repairs A",
+    "dr input_cgst A*0.09",
+    "dr input_sgst A*0.09",
+    "cr bank A*1.18"
+   ],
+   "narration": "Being repairs bill paid @ 18% GST.",
+   "explain": "GST on services is also input credit. Repairs ₹{A}; CGST and SGST ₹{=A*0.09} each; Bank ₹{=A*1.18}."
+  },
+  {
+   "id": "l2-gs-12",
+   "type": "mcq",
+   "q": "IGST input credit of ₹{A} is available, and the month has CGST and SGST liability but no IGST liability. Under Section 49A, how is the IGST credit used?",
+   "vars": {
+    "A": [
+     10000,
+     40000,
+     1000
+    ]
+   },
+   "options": [
+    "Against CGST and/or SGST in any order or proportion — and before any CGST/SGST credit is used",
+    "Only against SGST",
+    "It cannot be used; it lapses",
+    "It must be refunded in cash"
+   ],
+   "answer": 0,
+   "explain": "Under Section 49A and Rule 88A, IGST credit is used first against IGST and the balance against CGST and SGST in any order or proportion. IGST credit must be fully used before CGST or SGST credits are used."
+  },
+  {
+   "id": "l2-gs-13",
+   "type": "impact",
+   "q": "Sold goods for cash ₹{A} plus 18% GST (same state). Show the effect.",
+   "vars": {
+    "A": [
+     10000,
+     100000,
+     1000
+    ]
+   },
+   "lines": [
+    "dr cash A*1.18",
+    "cr sales A",
+    "cr output_cgst A*0.09",
+    "cr output_sgst A*0.09"
+   ],
+   "explain": "Cash (asset) ↑ by ₹{=A*1.18}; Sales (income) ↑ by ₹{A}; Output GST (liability) ↑ by ₹{=A*0.18}."
+  }
+ ]
+}

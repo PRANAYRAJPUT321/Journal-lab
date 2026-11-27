@@ -1,0 +1,55 @@
+{
+  "id": "l3-accrued-advance",
+  "level": 3,
+  "order": 2,
+  "title": "Accrued income and income received in advance",
+  "summary": "Income earned but not received → Accrued Income (asset). Income received but not earned → Income Received in Advance (liability).",
+  "cheats": [
+    "Accrued income: Accrued Income A/c Dr / To Income A/c",
+    "Received next year: Bank A/c Dr / To Accrued Income A/c",
+    "Income received in advance: Income A/c Dr / To Income Received in Advance A/c",
+    "Advance from customer for goods: Bank A/c Dr / To Advance from Customer A/c (not Sales)",
+    "Income to P&L = Received + Closing accrued − Opening accrued − Closing advance + Opening advance"
+  ],
+  "concepts": [
+    {
+      "id": "c-accrued-income",
+      "title": "Recognise income when earned",
+      "simple": "Income belongs to the period in which you earn it. Interest earned on a fixed deposit up to 31 March is this year's income even if the bank pays it later. Rent your tenant paid in advance for April is next year's income, so it is a liability today.",
+      "hinglish": "Kamaai tab maano jab kamaayi — mila ya nahi, farak nahi; advance mila to woh abhi liability hai.",
+      "technical": "Under the accrual basis, income is recognised when earned and measurable. Accrued income (income receivable) is recognised as a current asset with a credit to income. Income received in advance (unearned income; under Ind AS 115 a contract liability) is a performance obligation not yet satisfied, recognised as a liability and transferred to income as it is earned.",
+      "example": "Narmada Cements Ltd holds a ₹10,00,000 fixed deposit at 7.2% p.a. from 1 January 2026. At 31 March 2026, interest of ₹18,000 (3 months) has accrued but will be credited only on maturity.",
+      "entry": {
+        "lines": ["dr accrued_income 18000", "cr interest_income 18000"],
+        "narration": "Being interest accrued on fixed deposit for January–March 2026."
+      },
+      "why": "Accrued income raises profit and other current assets; income received in advance lowers profit and adds to current liabilities. Auditors test both for cut-off and Ind AS 115 compliance.",
+      "usgaap": "US GAAP uses the same treatment; unearned revenue is a contract liability under ASC 606.",
+      "interview": [
+        {
+          "q": "A customer pays ₹1.2 lakh in March for a 12-month service starting 1 April. How do you record it?",
+          "point": "It is a liability (income received in advance / contract liability), not revenue.",
+          "explanation": "On 31 March no service has been delivered, so nothing has been earned. The cash creates an obligation to perform. From April, ₹10,000 per month moves from the liability to revenue as the service is delivered.",
+          "example": "March: Bank Dr ₹1,20,000 / To Contract Liability ₹1,20,000. Each month: Contract Liability Dr ₹10,000 / To Service Income ₹10,000.",
+          "conclusion": "So revenue follows performance, not cash — the core of accrual accounting and Ind AS 115.",
+          "cross": [
+            { "q": "Is GST payable on the advance?", "a": "For services, GST is payable on receipt of advance (time of supply). For goods, GST on advances was removed by Notification 66/2017." },
+            { "q": "What is accrued income called in an IT services company?", "a": "Often 'unbilled revenue' — revenue earned for work done that has not been invoiced yet. It is a contract asset if the right to bill depends on more than time passing." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l3-ai-01", "type": "entry", "q": "Interest of ₹{A} has accrued on a fixed deposit but has not been received at year end.", "vars": { "A": [2000, 60000, 500] }, "lines": ["dr accrued_income A", "cr interest_income A"], "narration": "Being interest accrued on fixed deposit.", "explain": "Interest is earned → credit Interest Income. It is receivable → debit Accrued Income (Interest Receivable is accepted too)." },
+    { "id": "l3-ai-02", "type": "entry", "q": "Commission of ₹{A} earned during the year is yet to be received.", "vars": { "A": [5000, 50000, 1000] }, "lines": ["dr accrued_income A", "cr commission_received A"], "narration": "Being commission earned but not received.", "explain": "Accrued Income (asset) ↑ → debit; Commission Received (income) ↑ → credit." },
+    { "id": "l3-ai-03", "type": "entry", "q": "Rent received during the year includes ₹{A} for the next year. Pass the adjusting entry.", "vars": { "A": [5000, 60000, 1000] }, "lines": ["dr rent_received A", "cr income_received_in_advance A"], "narration": "Being rent received in advance carried forward.", "explain": "₹{A} is not yet earned. Reduce income (debit Rent Received) and show a liability (credit Income Received in Advance)." },
+    { "id": "l3-ai-04", "type": "entry", "q": "Received ₹{A} by bank from {customer} as an advance against goods to be delivered next month.", "vars": { "A": [10000, 200000, 5000] }, "lines": ["dr bank A", "cr advance_from_customer A"], "narration": "Being advance received from {customer} against future supply.", "explain": "No goods have been delivered, so it is not a sale. It is a liability until delivery." },
+    { "id": "l3-ai-05", "type": "entry", "q": "Accrued commission of ₹{A} from last year was received by bank this year.", "vars": { "A": [5000, 40000, 1000] }, "lines": ["dr bank A", "cr accrued_income A"], "narration": "Being accrued commission of last year received.", "explain": "The income was recognised last year. The receipt clears the receivable — do not credit Commission again." },
+    { "id": "l3-ai-06", "type": "numeric", "q": "Interest received during the year ₹{R}. Accrued interest at the start ₹{O}; at the end ₹{C}. What interest income goes to the P&L?", "vars": { "R": [50000, 200000, 5000], "O": [2000, 10000, 500], "C": [3000, 15000, 500] }, "answer": "R+C-O", "explain": "Income = received ₹{R} + closing accrued ₹{C} − opening accrued ₹{O} (last year's income received now) = ₹{=R+C-O}." },
+    { "id": "l3-ai-07", "type": "mcq", "q": "Income received in advance is shown in the balance sheet as…", "options": ["A current liability", "A current asset", "Part of revenue", "Part of capital"], "answer": 0, "explain": "It is an obligation to deliver goods or services in future — a liability (a contract liability under Ind AS 115)." },
+    { "id": "l3-ai-08", "type": "impact", "q": "At year end, interest of ₹{A} on investments has accrued but not been received. Show the effect.", "vars": { "A": [2000, 30000, 500] }, "lines": ["dr accrued_income A", "cr interest_income A"], "explain": "Asset ↑ and income ↑." },
+    { "id": "l3-ai-09", "type": "impact", "q": "Of the subscription fees received this year, ₹{A} relates to next year. Show the effect of the adjustment.", "vars": { "A": [5000, 50000, 1000] }, "lines": ["dr service_income A", "cr income_received_in_advance A"], "explain": "Income ↓ and liability ↑. Profit falls by ₹{A}." },
+    { "id": "l3-ai-10", "type": "mcq", "q": "An IT company has completed work worth ₹{A} but will invoice the client next month. At year end it records…", "vars": { "A": [100000, 900000, 50000] }, "options": ["Accrued income (unbilled revenue) and revenue", "Income received in advance", "Nothing until the invoice is raised", "A contingent asset in the notes"], "answer": 0, "explain": "The performance obligation is satisfied, so revenue is earned. The right to consideration not yet invoiced is unbilled revenue (accrued income)." }
+  ]
+}

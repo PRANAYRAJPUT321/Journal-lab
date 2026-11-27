@@ -1,0 +1,55 @@
+{
+  "id": "l5-inventory",
+  "level": 5,
+  "order": 3,
+  "title": "Inventory: FIFO vs weighted average (Ind AS 2)",
+  "summary": "Inventory is measured at the lower of cost and NRV. Cost formula: FIFO or weighted average (LIFO is not allowed under Ind AS).",
+  "cheats": [
+    "Cost = purchase price + import duties (non-recoverable) + freight + other costs to bring to present location and condition",
+    "Excluded from cost: abnormal waste, storage (unless necessary), admin overheads, selling costs, recoverable GST",
+    "FIFO: earliest costs go to COGS; closing stock at latest prices",
+    "Weighted average: (cost of opening + purchases) ÷ units available",
+    "Perpetual system sale: Debtor Dr / To Sales and COGS Dr / To Inventory",
+    "Write-down to NRV: COGS (or write-down expense) Dr / To Inventory",
+    "LIFO not permitted under Ind AS 2; allowed under US GAAP"
+  ],
+  "concepts": [
+    {
+      "id": "c-inventory",
+      "title": "Which cost leaves with the goods sold?",
+      "simple": "When identical goods are bought at different prices, you need a rule for which price goes to cost of sales. FIFO assumes the oldest goods are sold first. Weighted average uses the average price of everything available.",
+      "hinglish": "FIFO = pehle aaya, pehle gaya; Weighted average = sabka ausat rate.",
+      "technical": "Ind AS 2 requires inventories to be measured at the lower of cost and net realisable value. Cost comprises costs of purchase, conversion and other costs incurred to bring inventories to their present location and condition. For interchangeable items, cost is assigned using FIFO or the weighted average cost formula, applied consistently to inventories of similar nature and use; LIFO is prohibited. Write-downs to NRV are recognised as an expense in the period and reversed (limited to the original write-down) if NRV later rises.",
+      "example": "Narmada Cements Ltd: opening 100 bags @ ₹300, purchase 200 bags @ ₹330, sold 250 bags. FIFO COGS = 100 × 300 + 150 × 330 = ₹79,500; closing 50 × 330 = ₹16,500. Weighted average = ₹96,000 ÷ 300 = ₹320; COGS ₹80,000; closing ₹16,000.",
+      "entry": {
+        "lines": ["dr cogs 79500", "cr inventory 79500"],
+        "narration": "Being cost of 250 bags sold recognised on FIFO basis (perpetual system)."
+      },
+      "why": "The formula changes cost of goods sold, gross margin and closing inventory. In rising prices FIFO gives higher profit and higher closing stock than weighted average.",
+      "usgaap": "US GAAP (ASC 330) permits LIFO; US companies using LIFO for tax must also use it for books (LIFO conformity rule).",
+      "interview": [
+        {
+          "q": "In a period of rising prices, compare FIFO and weighted average on profit and closing stock.",
+          "point": "FIFO gives higher profit and higher closing stock; weighted average gives slightly lower figures.",
+          "explanation": "Under FIFO, older and cheaper costs go to COGS while the newest costs stay in inventory. Weighted average blends old and new, so COGS is higher than FIFO when prices rise.",
+          "example": "Opening 100 @ ₹300, buy 200 @ ₹330, sell 250: FIFO COGS ₹79,500 vs weighted average ₹80,000.",
+          "conclusion": "So FIFO shows a balance sheet closer to current cost; weighted average smooths price changes.",
+          "cross": [
+            { "q": "Why is LIFO banned under Ind AS/IFRS?", "a": "It can leave very old, unrepresentative costs in the balance sheet and allows profit management by timing purchases." },
+            { "q": "Is the NRV test item by item?", "a": "Usually item by item or for groups of similar items — not on total inventory, which would hide losses." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-in-01", "type": "numeric", "q": "Opening stock 100 units @ ₹{A}. Purchased 200 units @ ₹{B}. Sold 250 units. Using FIFO, what is the cost of goods sold?", "vars": { "A": [100, 200, 10], "D": [10, 40, 10], "B": "A+D" }, "answer": "100*A+150*B", "explain": "FIFO: first 100 @ ₹{A} = ₹{=100*A}, next 150 @ ₹{B} = ₹{=150*B}. COGS = ₹{=100*A+150*B}." },
+    { "id": "l5-in-02", "type": "numeric", "q": "Opening stock 100 units @ ₹{A}. Purchased 200 units @ ₹{B}. Sold 250 units. Using the periodic weighted average method, what is the value of closing stock?", "vars": { "A": [90, 210, 30], "D": [30, 60, 30], "B": "A+D" }, "answer": "50*(100*A+200*B)/300", "explain": "Average cost = (₹{=100*A} + ₹{=200*B}) ÷ 300 = ₹{=(100*A+200*B)/300}. Closing 50 units = ₹{=50*(100*A+200*B)/300}." },
+    { "id": "l5-in-03", "type": "numeric", "q": "Opening stock 100 units @ ₹{A}. Purchased 200 units @ ₹{B}. Sold 250 units. Using FIFO, what is the value of closing stock?", "vars": { "A": [100, 200, 10], "D": [10, 40, 10], "B": "A+D" }, "answer": "50*B", "explain": "Under FIFO the 50 units left are from the latest purchase: 50 × ₹{B} = ₹{=50*B}." },
+    { "id": "l5-in-04", "type": "entry", "q": "Inventory costing ₹{C} has a net realisable value of ₹{N} at year end. Pass the write-down entry.", "vars": { "C": [100000, 500000, 10000], "X": [5000, 50000, 5000], "N": "C-X" }, "lines": ["dr cogs C-N", "cr inventory C-N"], "alts": [["dr impairment_loss C-N", "cr inventory C-N"]], "narration": "Being inventory written down to net realisable value.", "explain": "Lower of cost (₹{C}) and NRV (₹{N}) is ₹{N}. Write-down ₹{=C-N} is an expense (usually in cost of materials/COGS)." },
+    { "id": "l5-in-05", "type": "entry", "q": "Under a perpetual system, goods costing ₹{C} were sold on credit to {customer} for ₹{S}. Pass the cost entry only.", "vars": { "C": [20000, 200000, 5000], "M": [5000, 50000, 5000], "S": "C+M" }, "lines": ["dr cogs C", "cr inventory C"], "narration": "Being cost of goods sold recorded.", "explain": "A perpetual system needs two entries on sale: revenue (Debtor Dr / To Sales ₹{S}) and cost (COGS Dr / To Inventory ₹{C}). This is the cost entry." },
+    { "id": "l5-in-06", "type": "mcq", "q": "Which cost formula is NOT permitted under Ind AS 2?", "options": ["LIFO", "FIFO", "Weighted average", "Specific identification for non-interchangeable items"], "answer": 0, "explain": "LIFO is prohibited under Ind AS 2 (and IAS 2); it is allowed under US GAAP." },
+    { "id": "l5-in-07", "type": "mcq", "q": "Which of these is INCLUDED in the cost of inventory under Ind AS 2?", "options": ["Freight inward to bring goods to the warehouse", "Selling and distribution costs", "Abnormal wastage", "GST for which input credit is available"], "answer": 0, "explain": "Costs to bring inventory to its present location and condition are included. Selling costs, abnormal waste and recoverable taxes are excluded." },
+    { "id": "l5-in-08", "type": "mcq", "q": "In a period of rising prices, compared with weighted average, FIFO gives…", "options": ["Higher closing stock and higher profit", "Lower closing stock and lower profit", "Higher closing stock and lower profit", "Same profit"], "answer": 0, "explain": "FIFO leaves the newest (higher) costs in closing stock and charges older (lower) costs to COGS." }
+  ]
+}

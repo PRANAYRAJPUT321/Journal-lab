@@ -1,0 +1,52 @@
+{
+  "id": "l5-impairment",
+  "level": 5,
+  "order": 9,
+  "title": "Impairment of assets (Ind AS 36)",
+  "summary": "If an asset's carrying amount exceeds its recoverable amount (higher of fair value less costs of disposal and value in use), write it down and recognise an impairment loss.",
+  "cheats": [
+    "Recoverable amount = higher of FVLCD and VIU",
+    "Impairment loss = Carrying amount − Recoverable amount (if positive)",
+    "Entry: Impairment Loss Dr / To Asset (or Accumulated Impairment)",
+    "Test when there are indicators; goodwill and indefinite-life intangibles at least annually",
+    "Reversal allowed (except goodwill), up to the carrying amount had no impairment been recognised",
+    "Future depreciation is based on the new (impaired) carrying amount"
+  ],
+  "concepts": [
+    {
+      "id": "c-ind-as-36",
+      "title": "Is the asset worth what the books say?",
+      "simple": "An asset should not be shown at more than the money it can bring in — by selling it or by using it. If it is worth less, you reduce its value and record the drop as a loss.",
+      "hinglish": "Asset ki book value uski asli kamaai ki kshamta se zyada ho to farak ko loss maano.",
+      "technical": "Ind AS 36 requires an entity to assess at each reporting date whether there is any indication of impairment (external: market value decline, adverse changes, higher interest rates, market cap below net assets; internal: obsolescence, physical damage, worse performance). If so, the recoverable amount — the higher of fair value less costs of disposal (FVLCD) and value in use (VIU, the present value of future cash flows) — is estimated for the asset or its cash-generating unit (CGU). An impairment loss is recognised in profit or loss (or as a revaluation decrease) when the carrying amount exceeds the recoverable amount. Goodwill is tested annually and its impairment is never reversed; other reversals are limited to the depreciated historical carrying amount.",
+      "example": "Aravalli Motors Ltd's paint shop: carrying amount ₹6 crore; FVLCD ₹4.2 crore; VIU ₹4.8 crore. Recoverable amount ₹4.8 crore; impairment loss ₹1.2 crore.",
+      "entry": {
+        "lines": ["dr impairment_loss 12000000", "cr machinery 12000000"],
+        "narration": "Being paint shop written down to recoverable amount (value in use) — Ind AS 36."
+      },
+      "why": "Impairment losses reduce profit and asset values; large write-downs signal that past investments are not earning their cost of capital — a red flag for analysts and a key audit matter.",
+      "usgaap": "US GAAP (ASC 360) first tests recoverability with undiscounted cash flows and then measures loss as carrying amount minus fair value; reversals of impairment are prohibited for assets held and used.",
+      "interview": [
+        {
+          "q": "How is recoverable amount determined and why the higher of the two?",
+          "point": "Recoverable amount is the higher of fair value less costs of disposal and value in use.",
+          "explanation": "A rational owner would either sell the asset or keep using it, whichever gives more. So the asset is impaired only if both options give less than its carrying amount.",
+          "example": "Carrying ₹100, FVLCD ₹70, VIU ₹85 → recoverable ₹85 → impairment ₹15.",
+          "conclusion": "So impairment measures the shortfall against the best available use of the asset.",
+          "cross": [
+            { "q": "What is a CGU?", "a": "The smallest identifiable group of assets generating cash inflows largely independent of other assets; used when an individual asset's cash flows cannot be estimated." },
+            { "q": "Can goodwill impairment be reversed?", "a": "No, never under Ind AS 36." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l5-im-01", "type": "numeric", "q": "Carrying amount ₹{C}; fair value less costs of disposal ₹{F}; value in use ₹{V}. What is the impairment loss?", "vars": { "C": [800000, 2000000, 50000], "F": "round(C*0.6)", "V": "round(C*0.75)" }, "answer": "C-max(F,V)", "explain": "Recoverable amount = higher of ₹{F} and ₹{V} = ₹{=max(F,V)}. Loss = ₹{C} − ₹{=max(F,V)} = ₹{=C-max(F,V)}." },
+    { "id": "l5-im-02", "type": "entry", "q": "A machine with carrying amount ₹{C} has a recoverable amount of ₹{R}. Record the impairment (credit the asset or accumulated depreciation/impairment).", "vars": { "C": [500000, 2000000, 50000], "X": [50000, 300000, 10000], "R": "C-X" }, "lines": ["dr impairment_loss C-R", "cr machinery C-R"], "alts": [["dr impairment_loss C-R", "cr accumulated_depreciation C-R"]], "narration": "Being machine written down to recoverable amount.", "explain": "Impairment loss = ₹{C} − ₹{R} = ₹{=C-R}, charged to the P&L." },
+    { "id": "l5-im-03", "type": "numeric", "q": "Carrying amount ₹{C}; FVLCD ₹{F}; VIU ₹{V}. What is the impairment loss? (Enter 0 if none.)", "vars": { "C": [500000, 1500000, 50000], "F": "round(C*0.9)", "V": "round(C*1.1)" }, "answer": "max(0,C-max(F,V))", "explain": "Recoverable amount = ₹{=max(F,V)}, which exceeds the carrying amount ₹{C}. No impairment." },
+    { "id": "l5-im-04", "type": "mcq", "q": "Which asset must be tested for impairment at least annually, even without indicators?", "options": ["Goodwill acquired in a business combination", "Land", "Inventory", "Trade receivables"], "answer": 0, "explain": "Goodwill and intangibles with indefinite lives (or not yet available for use) are tested annually." },
+    { "id": "l5-im-05", "type": "mcq", "q": "After an impairment loss on a machine, future depreciation is based on…", "options": ["The revised (impaired) carrying amount over the remaining life", "The original cost", "The recoverable amount at acquisition", "Nothing — depreciation stops"], "answer": 0, "explain": "Depreciation is adjusted prospectively to allocate the revised carrying amount over the remaining useful life." },
+    { "id": "l5-im-06", "type": "mcq", "q": "Which is an external indicator of impairment?", "options": ["Market capitalisation below the carrying amount of net assets", "Routine maintenance done", "Sales growth higher than budget", "A new office opened"], "answer": 0, "explain": "Ind AS 36 lists this as an external indicator. Physical damage and obsolescence are internal indicators." }
+  ]
+}

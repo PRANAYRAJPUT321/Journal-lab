@@ -1,0 +1,54 @@
+{
+  "id": "l2-discounts",
+  "level": 2,
+  "order": 2,
+  "title": "Trade discount vs cash discount",
+  "summary": "Trade discount is never recorded (entry at net price). Cash discount is recorded as Discount Allowed (expense) or Discount Received (income).",
+  "cheats": [
+    "Trade discount: not recorded — record purchase/sale at list price less trade discount",
+    "Customer pays early: Cash/Bank Dr + Discount Allowed Dr / To Debtor",
+    "We pay supplier early: Creditor Dr / To Cash/Bank + To Discount Received",
+    "Trade discount first, cash discount on the net amount",
+    "GST is charged on the price after trade discount shown on the invoice"
+  ],
+  "concepts": [
+    {
+      "id": "c-discounts",
+      "title": "Two kinds of discount",
+      "simple": "A trade discount is a price cut on the list price, usually for buying in bulk. It is never written in the books. A cash discount is a reward for paying quickly, and it is recorded.",
+      "hinglish": "Trade discount = bill pe hi kam kar diya, books mein nahi aata; cash discount = jaldi payment ka inaam, books mein aata hai.",
+      "technical": "Trade discount is a reduction from the catalogue (list) price allowed at the time of sale; the transaction is recorded at the net invoice value, so no separate account is used. Cash discount is allowed for prompt settlement; the seller debits Discount Allowed (an expense) and the buyer credits Discount Received (an income). Under Ind AS 115, a settlement discount the seller expects to give is variable consideration and may reduce revenue rather than be shown as an expense.",
+      "example": "Patel Textiles lists cloth at ₹1,00,000, allows 10% trade discount and 2% cash discount if paid within 7 days. Sale recorded at ₹90,000. Customer pays in 5 days: receives ₹88,200, discount allowed ₹1,800.",
+      "entry": {
+        "lines": ["dr bank 88200", "dr discount_allowed 1800", "cr debtors 90000"],
+        "narration": "Being amount received from customer within 7 days; 2% cash discount allowed."
+      },
+      "why": "Discount allowed reduces profit in the P&L (or reduces revenue under Ind AS 115). Recording a trade discount separately would overstate both sales and expenses.",
+      "usgaap": "US GAAP (ASC 606) also treats expected prompt-payment discounts as variable consideration that reduces revenue.",
+      "interview": [
+        {
+          "q": "Why is trade discount not recorded in the books but cash discount is?",
+          "point": "Trade discount is part of setting the price; cash discount is a separate financing decision after the sale.",
+          "explanation": "The trade discount is agreed before the sale, so the invoice already shows the net price — the real transaction value. A cash discount depends on when the customer pays, so it is a later event recorded when it happens.",
+          "example": "List price ₹50,000, 20% trade discount → sale recorded at ₹40,000. If the customer pays early and gets 2% cash discount, Discount Allowed ₹800 is recorded.",
+          "conclusion": "So recording only the cash discount keeps sales at the true price and shows the cost of collecting early.",
+          "cross": [
+            { "q": "On which amount is the cash discount calculated?", "a": "On the amount actually due after trade discount (and normally on the amount paid, per the terms)." },
+            { "q": "How does Ind AS 115 view cash discount?", "a": "As variable consideration: if the seller expects customers to take it, revenue is recognised net of the expected discount." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l2-di-01", "type": "entry", "q": "Sold goods on credit to {customer}: list price ₹{L}, trade discount {T}%.", "vars": { "L": [20000, 200000, 10000], "T": { "pick": [5, 10, 15, 20] } }, "lines": ["dr debtors L*(100-T)/100", "cr sales L*(100-T)/100"], "narration": "Being goods sold on credit to {customer} at list price less {T}% trade discount.", "explain": "Trade discount is not recorded. The sale is recorded at ₹{L} − {T}% = ₹{=L*(100-T)/100}." },
+    { "id": "l2-di-02", "type": "entry", "q": "{customer} owes ₹{A}. They paid by bank transfer within the discount period and were allowed a {C}% cash discount.", "vars": { "A": [10000, 100000, 1000], "C": { "pick": [1, 2, 3] } }, "lines": ["dr bank A*(100-C)/100", "dr discount_allowed A*C/100", "cr debtors A"], "narration": "Being amount received from {customer}; {C}% cash discount allowed.", "explain": "The full ₹{A} is cleared from the debtor. Bank receives ₹{=A*(100-C)/100}; the ₹{=A*C/100} given up is Discount Allowed (expense)." },
+    { "id": "l2-di-03", "type": "entry", "q": "We owe {supplier} ₹{A}. We paid by cheque in full settlement after deducting a {C}% cash discount.", "vars": { "A": [10000, 100000, 1000], "C": { "pick": [1, 2, 3] } }, "lines": ["dr creditors A", "cr bank A*(100-C)/100", "cr discount_received A*C/100"], "narration": "Being amount paid to {supplier} in full settlement; {C}% cash discount received.", "explain": "The liability of ₹{A} is cleared (debit creditor). Bank pays ₹{=A*(100-C)/100} and Discount Received (income) is ₹{=A*C/100}." },
+    { "id": "l2-di-04", "type": "entry", "q": "Purchased goods from {supplier} for cash: list price ₹{L}, trade discount {T}% and cash discount {C}% on the net amount.", "vars": { "L": [20000, 100000, 10000], "T": { "pick": [10, 20] }, "C": { "pick": [2, 5] }, "N": "L*(100-T)/100" }, "lines": ["dr purchases N", "cr cash N*(100-C)/100", "cr discount_received N*C/100"], "narration": "Being goods purchased for cash less trade and cash discount.", "explain": "Net of trade discount = ₹{N} (recorded as purchases). Cash discount {C}% of ₹{N} = ₹{=N*C/100} (Discount Received). Cash paid = ₹{=N*(100-C)/100}." },
+    { "id": "l2-di-05", "type": "mcq", "q": "Which statement about trade discount is correct?", "options": ["It is deducted on the invoice and not recorded separately in the books", "It is debited to Discount Allowed A/c", "It is credited to Discount Received A/c", "It is shown as an expense in the P&L"], "answer": 0, "explain": "Trade discount only fixes the transaction price; the entry is passed at the net amount." },
+    { "id": "l2-di-06", "type": "mcq", "q": "Discount allowed to customers for prompt payment is…", "options": ["An expense (or a reduction of revenue under Ind AS 115)", "An income", "A liability", "An asset"], "answer": 0, "explain": "Traditionally, Discount Allowed is an expense in the P&L. Under Ind AS 115, an expected settlement discount reduces revenue." },
+    { "id": "l2-di-07", "type": "numeric", "q": "List price ₹{L}, trade discount {T}%, cash discount {C}%. How much cash does the customer pay if they take both discounts?", "vars": { "L": [20000, 200000, 10000], "T": { "pick": [10, 20] }, "C": { "pick": [2, 5] } }, "answer": "L*(100-T)/100*(100-C)/100", "explain": "After trade discount: ₹{=L*(100-T)/100}. Less {C}% cash discount: ₹{=L*(100-T)/100*(100-C)/100}." },
+    { "id": "l2-di-08", "type": "mcq", "q": "True or false: GST on a tax invoice is calculated after deducting a trade discount shown on the invoice.", "options": ["True", "False"], "answer": 0, "explain": "True. Under Section 15 of the CGST Act, a discount given before or at the time of supply and recorded on the invoice is excluded from the transaction value." },
+    { "id": "l2-di-09", "type": "error", "q": "A sale at list price ₹{L} less {T}% trade discount was recorded as shown. Write the correct entry.", "vars": { "L": [20000, 100000, 10000], "T": { "pick": [10, 20] } }, "wrong": ["dr debtors L*(100-T)/100", "dr discount_allowed L*T/100", "cr sales L"], "lines": ["dr debtors L*(100-T)/100", "cr sales L*(100-T)/100"], "narration": "Being goods sold on credit less trade discount.", "explain": "Trade discount must not be recorded. Sales and debtor are both recorded at the net ₹{=L*(100-T)/100}; Discount Allowed is only for cash discounts." }
+  ]
+}

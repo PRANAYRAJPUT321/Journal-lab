@@ -1,0 +1,60 @@
+{
+  "id": "l4-principles",
+  "level": 4,
+  "order": 2,
+  "title": "Accounting principles and concepts",
+  "summary": "Accrual, matching, going concern, consistency, prudence, materiality, business entity, money measurement, revenue recognition — the rules behind every entry.",
+  "cheats": [
+    "Accrual: record when earned/incurred, not when cash moves",
+    "Matching: expenses in the same period as the revenue they help earn",
+    "Going concern: assume the business continues → assets at cost less depreciation, not break-up value",
+    "Consistency: same methods year to year; changes disclosed",
+    "Prudence: do not overstate assets or income; provide for probable losses",
+    "Materiality: apply rules strictly to amounts that matter to users",
+    "Business entity: owner separate from business",
+    "Money measurement: only events measurable in money are recorded",
+    "Revenue recognition (Ind AS 115): when control of goods/services passes to the customer"
+  ],
+  "concepts": [
+    {
+      "id": "c-principles",
+      "title": "Why we record things the way we do",
+      "simple": "Accounting principles are the common rules that make every company's books comparable. They decide when to record income, how to value assets, and what to leave out.",
+      "hinglish": "Yeh rules sab companies ke accounts ko ek jaisa aur bharosemand banate hain.",
+      "technical": "The Conceptual Framework for Financial Reporting under Ind AS identifies going concern as the underlying assumption and accrual basis as fundamental; qualitative characteristics are relevance and faithful representation, enhanced by comparability, verifiability, timeliness and understandability. Traditional Indian GAAP (AS 1) recognises prudence, substance over form and materiality as considerations in selecting policies. Ind AS 1 requires materiality-based presentation, and Ind AS 8 governs consistency and changes in policies.",
+      "example": "A ₹600 stapler is expensed immediately even though it lasts years — materiality. A ₹6 crore machine is capitalised and depreciated — matching and going concern.",
+      "entry": {
+        "lines": ["dr office_expenses 600", "cr cash 600"],
+        "narration": "Being stapler purchased; expensed on grounds of materiality."
+      },
+      "why": "Interviewers use principles to test judgement: 'Why is closing stock at lower of cost and NRV?' (prudence) or 'Why record salary owed in March?' (accrual/matching).",
+      "interview": [
+        {
+          "q": "Explain the going concern concept and what happens if it fails.",
+          "point": "Going concern assumes the entity will continue operating for the foreseeable future (at least 12 months).",
+          "explanation": "That assumption justifies carrying assets at cost less depreciation and classifying items as current and non-current. If going concern is not appropriate, statements are prepared on a different basis (such as liquidation/realisable values) and this fact is disclosed. Auditors assess it under SA 570.",
+          "example": "A company with large losses, defaulted loans and a lender recalling credit may face 'material uncertainty related to going concern' — reported in the audit report.",
+          "conclusion": "So going concern is the foundation for the whole historical-cost balance sheet.",
+          "cross": [
+            { "q": "Is prudence still a principle under Ind AS?", "a": "The Conceptual Framework reintroduced prudence as caution in judgements under uncertainty, but it does not permit deliberate understatement or hidden reserves." },
+            { "q": "What is substance over form?", "a": "Recording the economic reality rather than the legal form — e.g. a lease that transfers use of an asset creates a right-of-use asset and lease liability even though legal title stays with the lessor." }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "l4-pr-01", "type": "mcq", "q": "Salary for March is paid on 5 April. It is recorded as an expense in March because of the…", "options": ["Accrual concept", "Money measurement concept", "Business entity concept", "Going concern concept"], "answer": 0, "explain": "Expenses are recorded when incurred, not when paid." },
+    { "id": "l4-pr-02", "type": "mcq", "q": "Closing stock is valued at the lower of cost and net realisable value because of…", "options": ["Prudence (conservatism)", "Consistency", "Materiality", "Business entity"], "answer": 0, "explain": "Expected losses are recognised, but unrealised gains are not — prudence." },
+    { "id": "l4-pr-03", "type": "mcq", "q": "Fixed assets are shown at cost less depreciation rather than their break-up value because of…", "options": ["Going concern", "Money measurement", "Matching", "Dual aspect"], "answer": 0, "explain": "The business is assumed to continue, so assets are valued for continued use, not forced sale." },
+    { "id": "l4-pr-04", "type": "mcq", "q": "A company uses FIFO for inventory every year and does not switch methods to show higher profit. This follows…", "options": ["Consistency", "Prudence", "Materiality", "Revenue recognition"], "answer": 0, "explain": "Consistency allows comparison across periods. A change is allowed only if required by a standard or it gives more relevant information (Ind AS 8), with disclosure." },
+    { "id": "l4-pr-05", "type": "mcq", "q": "A ₹300 calculator expected to last 3 years is written off as an expense immediately. Which concept allows this?", "options": ["Materiality", "Going concern", "Consistency", "Dual aspect"], "answer": 0, "explain": "The amount is too small to affect users' decisions, so strict capitalisation is unnecessary." },
+    { "id": "l4-pr-06", "type": "mcq", "q": "The skill and loyalty of a company's employees are not shown in the balance sheet because of the…", "options": ["Money measurement concept", "Going concern concept", "Matching concept", "Accrual concept"], "answer": 0, "explain": "Only events that can be measured reliably in money are recorded." },
+    { "id": "l4-pr-07", "type": "mcq", "q": "Under Ind AS 115, revenue from a sale of goods is recognised when…", "options": ["Control of the goods passes to the customer", "Cash is received", "The order is received", "The invoice is printed"], "answer": 0, "explain": "Revenue is recognised when (or as) a performance obligation is satisfied by transferring control." },
+    { "id": "l4-pr-08", "type": "mcq", "q": "Depreciation on a machine is charged over the years it helps earn revenue. This applies the…", "options": ["Matching concept", "Money measurement concept", "Business entity concept", "Materiality concept"], "answer": 0, "explain": "The cost is matched with the revenues of the periods that benefit." },
+    { "id": "l4-pr-09", "type": "mcq", "q": "Every transaction has two equal effects. This is the…", "options": ["Dual aspect concept", "Accrual concept", "Going concern concept", "Cost concept"], "answer": 0, "explain": "Dual aspect is the basis of double entry and the accounting equation." },
+    { "id": "l4-pr-10", "type": "mcq", "q": "True or false: under prudence, a business should create hidden reserves by deliberately understating profits.", "options": ["True", "False"], "answer": 1, "explain": "False. Prudence means caution, not deliberate understatement; hidden reserves violate faithful representation." },
+    { "id": "l4-pr-11", "type": "mcq", "q": "Land bought for ₹50 lakh five years ago is now worth ₹90 lakh. Under the historical cost concept (cost model) it is shown at…", "options": ["₹50 lakh", "₹90 lakh", "₹70 lakh (average)", "Not shown"], "answer": 0, "explain": "Under the cost model, assets are carried at cost (land is not depreciated). Ind AS 16 allows a revaluation model as a policy choice, but the cost concept records ₹50 lakh." },
+    { "id": "l4-pr-12", "type": "mcq", "q": "An entity sells goods on 30 March but the customer takes delivery (control) on 3 April. Revenue belongs to…", "options": ["April (next year)", "March (this year)", "Split between the two", "Whichever month cash is received"], "answer": 0, "explain": "Control transfers on delivery in April, so revenue is recognised then — a classic cut-off point." }
+  ]
+}
